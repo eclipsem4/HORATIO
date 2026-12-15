@@ -1,0 +1,29 @@
+{
+  "name": "horatio",
+  "productName": "Horatio",
+  "version": "1.0.0",
+  "description": "Horatio: a professional photo studio for Windows",
+  "author": "Horatio",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --arm64"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.horatio.app",
+    "productName": "Horatio",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "app/**", "build/icon.png", "package.json"],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }, { "target": "portable", "arch": ["x64", "arm64"] }]
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Horatio" },
+    "portable": { "artifactName": "Horatio-Portable-${version}-${arch}.exe" },
+    "artifactName": "Horatio-Setup-${version}-${arch}.${ext}"
+  }
+}
