@@ -30,10 +30,18 @@ jobs:
         with:
           name: Horatio-Windows-ARM64
           path: dist/*-arm64.exe
-      - name: Attach to the release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Read the version
+        id: ver
+        shell: bash
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Publish a release with the downloads
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: Horatio ${{ steps.ver.outputs.v }}
+          body: |
+            Windows builds for ARM64 and x64 (installer and portable).
+            Install over the old version: your photos and settings stay.
           files: |
             dist/*-x64.exe
             dist/*-arm64.exe
