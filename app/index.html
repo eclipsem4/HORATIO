@@ -37,6 +37,10 @@
 .alogo{overflow:visible}
 #splash{contain:layout paint;will-change:opacity}
 #splash .sp-stage,#splash .wm span,#splash .streak{will-change:transform,opacity}
+
+.brand span{background:linear-gradient(100deg,var(--t1) 0,var(--t1) 42%,#f0b45c 50%,var(--t1) 58%,var(--t1) 100%);background-size:260% 100%;background-position:115% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:wmShine 9s ease-in-out 2.4s infinite}
+@keyframes wmShine{0%{background-position:115% 0}22%,100%{background-position:-15% 0}}
+@media (prefers-reduced-motion:reduce){.brand span{animation:none;background:none;color:var(--t1);-webkit-text-fill-color:currentColor}}
 .brand .alogo,.brand .orb{width:100%;height:100%;color:var(--t1);display:block}
 .blogo{position:relative;width:24px;height:24px;flex:none;display:inline-block;border-radius:50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .blogo::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,rgba(240,180,92,.34) 0,rgba(240,180,92,.12) 42%,rgba(240,180,92,0) 70%);opacity:0;pointer-events:none;animation:blHalo 5s ease-in-out 1.6s infinite}
@@ -9668,6 +9672,104 @@ function wire() {
     };
   }
 }
+
+// ---- library backup: one .horatiolib file holds every saved photo, its edits, saved looks and settings ----
+const LIBX = {
+  MAGIC: 'HORATIOLIB1',
+  b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); },
+  async all(st) { const k = await libTx(st, 'readonly', o => o.getAllKeys()), v = await libTx(st, 'readonly', o => o.getAll()); return (k || []).map((key, i) => [key, v[i]]); },
+  async build() {
+    const blobs = [], self = this;
+    const ser = v => {
+      if (v instanceof Blob) { blobs.push(v); return { $b: blobs.length - 1 }; }
+      if (v instanceof Uint8Array) return { $u8: self.b64(v) };
+      if (v instanceof Date) return { $d: +v };
+      if (Array.isArray(v)) return v.map(ser);
+      if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) { const x = v[k]; if (typeof x !== 'function' && x !== undefined) o[k] = ser(x); } return o; }
+      return v;
+    };
+    const items = [];
+    for (const [k, v] of await this.all('photos')) {
+      if (!v || v.fsrc) continue;
+      items.push({ s: 'photos', k, v: ser(v) });
+      const bk = v.blob || v.id; let b = null; try { b = await libTx('blobs', 'readonly', o => o.get(bk)); } catch (e) {}
+      if (b instanceof Blob) items.push({ s: 'blobs', k: bk, v: ser(b) });
+    }
+    for (const [k, v] of await this.all('looks')) if (v) items.push({ s: 'looks', k, v: ser(v) });
+    const prefs = {}; try { const pre = STORE_SLUG + '.'; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pre) && !/\.(lastPhoto|force|saveDir)$/.test(k)) prefs[k.slice(pre.length)] = localStorage.getItem(k); } } catch (e) {}
+    const head = new TextEncoder().encode(JSON.stringify({ app: 'horatio', v: 1, date: new Date().toISOString(), items, prefs, blobs: blobs.map(b => ({ size: b.size, type: b.type })) }));
+    const len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, head.length, true);
+    return { blob: new Blob([new TextEncoder().encode(this.MAGIC), len, head, ...blobs], { type: 'application/octet-stream' }), photos: items.filter(i => i.s === 'photos').length };
+  },
+  async parse(file) {
+    const M = this.MAGIC.length, head = new Uint8Array(await file.slice(0, M + 4).arrayBuffer());
+    if (new TextDecoder().decode(head.subarray(0, M)) !== this.MAGIC) throw new Error('This is not a Horatio library file');
+    const hl = new DataView(head.buffer, head.byteOffset + M, 4).getUint32(0, true);
+    if (!hl || hl > 200 * 1048576) throw new Error('This library file looks damaged');
+    const hdr = JSON.parse(await file.slice(M + 4, M + 4 + hl).text());
+    if (!hdr || hdr.app !== 'horatio' || !Array.isArray(hdr.items)) throw new Error('This is not a Horatio library file');
+    let off = M + 4 + hl; const offs = (hdr.blobs || []).map(b => { const o = off; off += b.size; return o; });
+    if (off > file.size) throw new Error('This library file is incomplete');
+    const de = v => {
+      if (Array.isArray(v)) return v.map(de);
+      if (v && typeof v === 'object') {
+        if ('$b' in v) { const m = hdr.blobs[v.$b]; return file.slice(offs[v.$b], offs[v.$b] + m.size, m.type); }
+        if ('$u8' in v) { const s = atob(v.$u8), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+        if ('$d' in v) return new Date(v.$d);
+        const o = {}; for (const k of Object.keys(v)) o[k] = de(v[k]); return o;
+      }
+      return v;
+    };
+    return { hdr, de };
+  }
+};
+async function libExport(ret) {
+  if (!LIB.db) { toast('Nothing is saved on this device yet, so there is nothing to export.', 3200); return null; }
+  if (!S.lib.length) { toast('Your library is empty.', 2400); return null; }
+  busy(true, 'Packing your library', 0.2);
+  try {
+    const r = await LIBX.build();
+    if (ret) return r;
+    const d = new Date(), name = 'Horatio-Library-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.horatiolib';
+    if (S.downloads) await S.downloads.save({ filename: name, data: r.blob });
+    toast('Library saved: ' + r.photos + (r.photos === 1 ? ' photo' : ' photos') + ' in ' + name, 4200);
+    return r;
+  } catch (e) { console.warn(e); toast('Could not export the library', 3200); return null; }
+  finally { busy(false); }
+}
+async function libImport(file) {
+  if (!LIB.db) { toast('This device is not letting Horatio store photos, so a library cannot be imported.', 3600); return null; }
+  busy(true, 'Reading library file', 0.2);
+  try {
+    const { hdr, de } = await LIBX.parse(file);
+    const have = new Set(S.lib.map(i => i.dbid)), haveLooks = new Set((await LIBX.all('looks')).map(x => String(x[0])));
+    let added = 0, skipped = 0; const fresh = new Set(), newRecs = [];
+    for (const it of hdr.items) {
+      if (!it || typeof it.k !== 'string' && typeof it.k !== 'number') continue;
+      if (it.s === 'photos') {
+        const r = de(it.v); if (!r || !r.id || !r.w || !r.h) continue;
+        if (have.has(r.id)) { skipped++; continue; }
+        await dbPut('photos', r); have.add(r.id); fresh.add(r.blob || r.id); newRecs.push(r); added++;
+      } else if (it.s === 'blobs') {
+        if (!fresh.has(it.k)) continue;
+        const b = de(it.v); if (b instanceof Blob) await dbPut('blobs', b, it.k);
+      } else if (it.s === 'looks') {
+        if (haveLooks.has(String(it.k))) continue; const r = de(it.v); if (r) { await dbPut('looks', r); haveLooks.add(String(it.k)); }
+      }
+    }
+    for (const r of newRecs) { try { S.lib.push(imgFromRec(r)); } catch (e) { console.warn('skipped a damaged record', e); } }
+    S.lib.sort((a, b) => (b.lib.added || 0) - (a.lib.added || 0));
+    try { const p = hdr.prefs || {}; for (const k of Object.keys(p)) { if (/^[\w-]+$/.test(k) && localStorage.getItem(STORE_SLUG + '.' + k) == null && typeof p[k] === 'string') localStorage.setItem(STORE_SLUG + '.' + k, p[k]); } } catch (e) {}
+    try { await loadSavedLooks(); } catch (e) {}
+    renderLibrary(); syncLibButton();
+    toast('Imported ' + added + (added === 1 ? ' photo' : ' photos') + (skipped ? ', ' + skipped + ' already here' : ''), 4200);
+    return { added, skipped };
+  } catch (e) { console.warn(e); toast(String(e && e.message || 'Could not import this file'), 4200); return null; }
+  finally { busy(false); }
+}
+function libImportPick() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.horatiolib'; i.onchange = () => { if (i.files && i.files[0]) libImport(i.files[0]); }; i.click(); }
+setTimeout(() => { if (window.__app) window.__app.libx = { libExport, libImport }; }, 0);
+
 function openMenu() {
   const old = $('#menu'); if (old) { old.remove(); return; }
   const m = el('div'); m.id = 'menu'; m.style.right = 'max(8px, env(safe-area-inset-right, 0px))'; m.style.top = '50px';
@@ -9687,6 +9789,9 @@ function openMenu() {
   }
   sep();
   [['simple', 'Open in Simple'], ['pro', 'Open in Pro']].forEach(([id, label]) => { const on = modeDefault() === id, b = it('check', label, () => { store.set('modeDefault', id); toast((id === 'simple' ? 'Simple' : 'Pro') + ' will open first from now on. You can still switch any time.', 3200); }, 'm-def-' + id); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('role', 'menuitemradio'); b.querySelector('svg').style.opacity = on ? '1' : '0'; if (on) b.style.color = 'var(--t1)'; });
+  sep();
+  it('export', 'Export library', () => libExport(), 'm-libexp');
+  it('plus', 'Import library', libImportPick, 'm-libimp');
   sep();
   it('sound', SFX.on ? 'Sound off' : 'Sound on', () => setSound(!SFX.on));
   it('contrast', appEl.dataset.theme === 'light' ? 'Dark theme' : 'Light theme', () => setTheme(appEl.dataset.theme === 'light' ? 'dark' : 'light'));

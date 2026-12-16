@@ -1,0 +1,37 @@
+name: Build Microsoft Store package
+
+# Run this by hand (Actions > Build Microsoft Store package > Run workflow).
+# It never runs on a normal push, so it does not slow the regular builds.
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: 'Package/Identity/Name from Partner Center (e.g. 12345Name.Horatio)'
+        required: false
+      publisher:
+        description: 'Package/Identity/Publisher from Partner Center (e.g. CN=XXXXXXXX-XXXX-...)'
+        required: false
+      publisher_name:
+        description: 'Publisher display name from Partner Center'
+        required: false
+
+jobs:
+  store:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist:store
+        env:
+          STORE_IDENTITY_NAME: ${{ inputs.identity_name }}
+          STORE_PUBLISHER: ${{ inputs.publisher }}
+          STORE_PUBLISHER_NAME: ${{ inputs.publisher_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Horatio-Store-Packages
+          path: dist/*.appx
+          if-no-files-found: error

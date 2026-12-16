@@ -1,0 +1,33 @@
+# Microsoft Store listing (copy and paste into Partner Center)
+
+**Name:** Horatio
+**Category:** Photo & video (Photo editing)
+**Privacy policy URL:** https://github.com/eclipsem4/HORATIO/blob/main/PRIVACY.md
+**Price:** Free
+
+## Short description (max 100 characters)
+A professional photo studio: develop, retouch, layer and export, all on your own computer.
+
+## Description
+Horatio is a photo studio for Windows that keeps everything on your computer.
+
+- Library: import photos, rate, label, sort into albums, rename and save projects inside the app.
+- Develop: exposure, contrast, highlights, shadows, whites, blacks, colour, vibrance, curves, grain, vignette and more, with before/after.
+- Masks: brush, linear and radial masks, sky and subject selection.
+- Layers: text, shapes, photo layers with crop and adjustments, and Edit points to reshape any shape.
+- Looks and light leaks: presets, saved looks and film-style effects.
+- Simple and Pro modes: a calm, quick editor or the full set of controls. Ultra is coming soon.
+- Backup: Export and Import your whole library in one file.
+- Private: no account, no tracking. Your photos never leave your device.
+- Runs natively on Intel/AMD and on Windows on ARM.
+
+## What's new in this version
+- Export and Import library backup.
+- Ultra mode placeholder, animated logo and wordmark.
+- Faster start: opens straight to your Library.
+
+## Keywords
+photo editor, photo studio, RAW, develop, layers, retouch, thumbnails, banners
+
+## Screenshots needed
+At least 1 (recommended 4+) at 1366x768 or larger: Library, Develop (Pro), Layers with Edit points, Simple mode.
