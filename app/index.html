@@ -37,28 +37,29 @@
 #splash{contain:layout paint;will-change:opacity}
 #splash .sp-stage,#splash .wm span,#splash .streak{will-change:transform,opacity}
 .brand .alogo{width:22px;height:22px;color:var(--t1);flex:none}
-.alogo .al-ring{stroke-dasharray:100;stroke-dashoffset:100;animation:alRing 1s cubic-bezier(.65,0,.2,1) .25s forwards}
-.alogo .al-wipe{transform-box:fill-box;transform-origin:0 50%;animation:alWipe .75s cubic-bezier(.6,0,.2,1) .7s both}
+.alogo .al-ring{stroke-dasharray:100;stroke-dashoffset:100;animation:alRing .7s cubic-bezier(.65,0,.2,1) .05s forwards}
+.alogo .al-wipe{transform-box:fill-box;transform-origin:0 50%;animation:alWipe .5s cubic-bezier(.6,0,.2,1) .4s both}
 .alogo .al-dot,.alogo .al-rip{transform-box:fill-box;transform-origin:center}
-.alogo .al-dot{animation:alDot .55s cubic-bezier(.2,1.6,.4,1) 1.2s both}
-.alogo .al-rip{animation:alRip 1s ease-out 1.25s both}
+.alogo .al-dot{animation:alDot .45s cubic-bezier(.2,1.6,.4,1) .8s both}
+.alogo .al-rip{animation:alRip .8s ease-out .85s both}
 @keyframes alRing{to{stroke-dashoffset:0}}
 @keyframes alWipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes alDot{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes alRip{0%{transform:scale(1);opacity:.9}100%{transform:scale(6.5);opacity:0}}
-#splash{position:fixed;inset:0;z-index:1000;background:#09090a;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#f4f1ea;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s}
-#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 50% 46%,rgba(240,180,92,.10),transparent 70%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65));animation:spBloom 2.2s ease both}
+#splash{position:fixed;inset:0;z-index:1000;background:#09090a;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#f4f1ea;transition:opacity .45s ease .2s,visibility .65s}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 50% 46%,rgba(240,180,92,.10),transparent 70%),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65));animation:spBloom 1.1s ease both}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
-#splash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform .9s cubic-bezier(.4,0,.2,1)}
-#splash.out .sp-stage{transform:scale(1.06)}
+#splash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .28s ease}
+#splash.out .sp-stage{transform:scale(1.04);opacity:0}
+#splash.out .sp-bar,#splash.out .streak{opacity:0;transition:opacity .2s}
 #splash .alogo{width:104px;height:104px;color:#f4f1ea}
-#splash .streak{position:absolute;left:50%;top:50%;width:min(86vw,900px);height:3px;margin:-1.5px 0 0 calc(min(86vw,900px)/-2);background:linear-gradient(90deg,transparent,rgba(255,236,205,.95) 50%,transparent);transform-origin:center;opacity:0;animation:spStreak 1.15s cubic-bezier(.3,.6,.2,1) .1s both;pointer-events:none}
+#splash .streak{position:absolute;left:50%;top:50%;width:min(86vw,900px);height:3px;margin:-1.5px 0 0 calc(min(86vw,900px)/-2);background:linear-gradient(90deg,transparent,rgba(255,236,205,.95) 50%,transparent);transform-origin:center;opacity:0;animation:spStreak .8s cubic-bezier(.3,.6,.2,1) 0s both;pointer-events:none}
 #splash .wm{display:flex;font:600 21px Inter,system-ui,sans-serif;letter-spacing:.52em;padding-left:.52em;text-transform:uppercase;margin-top:4px}
-#splash .wm span{display:inline-block;opacity:0;transform:translateY(.6em);animation:spLtr .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1s + var(--i)*.065s)}
-#splash .sp-rule{height:1px;width:0;background:linear-gradient(90deg,transparent,rgba(244,241,234,.55),transparent);animation:spRule 1s cubic-bezier(.2,.8,.2,1) 1.5s forwards}
-#splash .tg{font:400 10.5px Inter,system-ui,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#85827c;text-transform:uppercase;opacity:0;animation:spFade .9s ease 1.85s forwards}
+#splash .wm span{display:inline-block;opacity:0;transform:translateY(.6em);animation:spLtr .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.55s + var(--i)*.05s)}
+#splash .sp-rule{height:1px;width:0;background:linear-gradient(90deg,transparent,rgba(244,241,234,.55),transparent);animation:spRule .7s cubic-bezier(.2,.8,.2,1) 1s forwards}
+#splash .tg{font:400 10.5px Inter,system-ui,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#85827c;text-transform:uppercase;opacity:0;animation:spFade .6s ease 1.15s forwards}
 #splash .sp-bar{position:absolute;left:50%;bottom:8vh;width:128px;height:1px;margin-left:-64px;background:rgba(244,241,234,.12);overflow:hidden}
-#splash .sp-bar i{display:block;height:100%;background:#f4f1ea;transform-origin:left;animation:spBar 2.7s cubic-bezier(.55,.1,.25,1) both}
+#splash .sp-bar i{display:block;height:100%;background:#f4f1ea;transform-origin:left;animation:spBar 2s cubic-bezier(.55,.1,.25,1) both}
 @keyframes spStreak{0%{transform:scaleX(0);opacity:0}25%{opacity:1}100%{transform:scaleX(1);opacity:0}}
 @keyframes spBloom{from{opacity:0}to{opacity:1}}
 @keyframes spLtr{to{opacity:1;transform:none}}
@@ -242,6 +243,10 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stro
   .lgroups{grid-template-columns:1fr}
 }
 /* ---------- top bar ---------- */
+#app.lib-on #top>*{display:none!important}
+#app.lib-on #top>#mode-seg{display:flex!important}
+#app.lib-on #top>.brand,#app.lib-on #top>.sp{display:flex!important}
+#app.lib-on #top>#b-more{display:inline-flex!important}
 #top{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 var(--gutr) 0 var(--gut);background:var(--bg1);border-bottom:1px solid #000;position:relative;z-index:5}
 .brand{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--t1);margin-right:10px;display:flex;align-items:center;gap:8px}
 .brand i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#bdbdbd 55%,#6a6a6a);box-shadow:0 0 10px rgba(255,255,255,.35);display:block}
@@ -507,7 +512,7 @@ aside{background:var(--bg1);display:flex;flex-direction:column;min-height:0;min-
 .frow>span{color:var(--t2)}
 .frow.sm{grid-template-columns:76px minmax(0,1fr);margin:0 0 6px;min-height:28px}
 .frow.wrap .seg{flex-wrap:wrap}
-.frow.wrap .seg button{flex:1 0 28%}
+.frow.wrap .seg button{flex:1 0 30%;white-space:normal;line-height:1.15;min-height:26px;padding:3px 6px}
 .srow.pro{padding:0;justify-content:flex-start}
 .srow.pro .sw{width:22px;height:22px}
 .tlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}
@@ -4421,7 +4426,7 @@ function buildDevelop() {
   const fx = el('div'); fx.dataset.gl = '1';
   fx.appendChild(sub('Film damage')); ['dust', 'scratches'].forEach(k => fx.appendChild(pslider(k)));
   fx.appendChild(sub('Light leak')); fx.appendChild(pslider('leak', { label: 'Amount', name: 'Light leak' }));
-  const lr = el('div', 'frow sm'); lr.append(el('span', null, 'Shape'), seg(LEAK_NAMES.map((n, i) => [i, n.split(' ')[0]]), () => P.leakType, v => { P.leakType = v; if (!P.leak) P.leak = 60; invalidate(2); syncAll(); commit('Leak: ' + LEAK_NAMES[v]); })); fx.appendChild(lr);
+  const lr = el('div', 'frow sm wrap'); lr.append(el('span', null, 'Shape'), seg(LEAK_NAMES.map((n, i) => [i, n]), () => P.leakType, v => { P.leakType = v; if (!P.leak) P.leak = 60; invalidate(2); syncAll(); commit('Leak: ' + LEAK_NAMES[v]); })); fx.appendChild(lr);
   fx.appendChild(pslider('leakRot', { name: 'Leak angle' }));
   const lm = el('div', 'frow sm'); lm.append(el('span', null, 'Blend'), seg([[0, 'Screen'], [1, 'Add'], [2, 'Soft light']], () => P.leakMode, v => { P.leakMode = v; invalidate(2); commit('Leak blend'); })); fx.appendChild(lm);
   fx.appendChild(sub('Blur')); ['tilt', 'tiltPos', 'tiltWidth', 'tiltAngle', 'motion', 'motionAngle'].forEach(k => fx.appendChild(pslider(k)));
@@ -5074,7 +5079,7 @@ function buildCtlPane(host, tool) {
   if (tool === 'color') note.textContent = 'Or drag on a colour in the photo';
   host.appendChild(pane); pick(S.sctl[tool]); return pane;
 }
-const LEAK_NAMES = ['Edge', 'Corner burn', 'Prism', 'Flare', 'Long edge', 'Two edges'];
+const LEAK_NAMES = ['Edge', 'Corner', 'Prism', 'Flare', 'Long edge', 'Two edges'];
 const LEAK_SW = ['linear-gradient(90deg,#2a1a12,#c8501a 70%,#ffd08a)', 'radial-gradient(circle at 100% 100%,#fff3d8,#e0303c 40%,#2a1414 80%)', 'linear-gradient(135deg,#222 20%,#e04a4a,#e8d040,#40c070,#4080e0,#222 80%)', 'radial-gradient(circle at 75% 25%,#fff1cc,#d08a40 35%,#241a14 70%)', 'linear-gradient(90deg,#2a1a12 20%,#ff8a2a 60%,#fff 95%)', 'linear-gradient(90deg,#ffb04a,#2a1a12 35%,#2a1a12 65%,#ff4a1a)'];
 function setPaint(on) {
   S.paintOn = on; if (on) { hint(coarse ? 'Paint with a finger. Light brightens, Shadow darkens.' : 'Paint on the photo. Light brightens, Shadow darkens. A pen’s pressure sets the strength.', 4200); }
@@ -5098,6 +5103,7 @@ function buildCropPane(host) {
 }
 
 // ---- modes ---------------------------------------------------------------------------------------
+const modeDefault = () => { const d = store.get('modeDefault', null); return d === 'simple' || d === 'pro' ? d : (isPhone() ? 'simple' : 'pro'); };
 function setMode(m, quiet) {
   if (m !== 'simple' && m !== 'pro') m = 'pro';
   const prev = appEl.dataset.mode; appEl.dataset.mode = m; store.set('mode', m);
@@ -8918,7 +8924,7 @@ S.lySel = null; S.lyGuide = null;
 
 function lyNew(type, o) {
   const dim = { rect: [0.36, 0.22], ellipse: [0.3, 0.3], triangle: [0.3, 0.26], star: [0.28, 0.27], line: [0.4, 0.02], arrow: [0.4, 0.04], text: [0.3, 0.1], image: [0.4, 0.3] }[type] || [0.3, 0.3];
-  const L = Object.assign({ id: lyId(), type, name: '', x: 0.5, y: 0.5, w: dim[0], h: dim[1], rot: 0, op: 100, blend: 'normal', vis: true, lock: false, fill: '#ffffff', stroke: '#000000', sw: 0, radius: 0, fh: false, fv: false, shadow: false }, o || {});
+  const L = Object.assign({ id: lyId(), type, name: '', x: 0.5, y: 0.5, w: dim[0], h: dim[1], rot: 0, op: 100, blend: 'normal', vis: true, lock: false, fill: '#ffffff', stroke: '#000000', sw: 0, radius: 0, fh: false, fv: false, shadow: false, pts: null, cl: 0, cr: 0, ct: 0, cb: 0, ab: 0, ac: 0, as: 0, aw: 0, ah: 0, abl: 0, ag: 0, ase: 0, ainv: false }, o || {});
   if (type === 'line' || type === 'arrow') { L.fill = ''; L.stroke = '#ffffff'; L.sw = 0.8; }
   if (type === 'text') { L.t = 'Your text'; L.font = 'sans'; L.fs = 0.08; }
   if (type === 'star') L.fill = '#f2c14e';
@@ -8933,6 +8939,8 @@ function lyClean(arr) { // anything that arrives from outside (a link, storage) 
     x: num(l.x, -2, 3, 0.5), y: num(l.y, -2, 3, 0.5), w: num(l.w, 0.005, 6, 0.3), h: num(l.h, 0.002, 6, 0.3), rot: num(l.rot, -360, 360, 0), op: num(l.op, 0, 100, 100),
     blend: LY_BLENDS.some(b => b[0] === l.blend) ? l.blend : 'normal', vis: l.vis !== false, lock: !!l.lock, fill: l.fill === '' ? '' : col(l.fill, '#ffffff'), stroke: col(l.stroke, '#000000'),
     sw: num(l.sw, 0, 20, 0), radius: num(l.radius, 0, 100, 0), fh: !!l.fh, fv: !!l.fv, shadow: !!l.shadow, src: l.src, ar: num(l.ar, 0.05, 20, 1),
+    pts: Array.isArray(l.pts) && l.pts.length >= 3 && l.type !== 'text' && l.type !== 'line' && l.type !== 'arrow' ? l.pts.slice(0, 64).map(p => { const v = (a) => Array.isArray(a) ? [num(a[0], -3, 3, 0), num(a[1], -3, 3, 0)] : null; p = p || {}; return { x: num(p.x, -3, 3, 0), y: num(p.y, -3, 3, 0), a: v(p.a), b: v(p.b), s: !!p.s }; }) : null,
+    cl: num(l.cl, 0, 0.95, 0), cr: num(l.cr, 0, 0.95, 0), ct: num(l.ct, 0, 0.95, 0), cb: num(l.cb, 0, 0.95, 0), ab: num(l.ab, -100, 100, 0), ac: num(l.ac, -100, 100, 0), as: num(l.as, -100, 100, 0), aw: num(l.aw, -100, 100, 0), ah: num(l.ah, -180, 180, 0), abl: num(l.abl, 0, 100, 0), ag: num(l.ag, 0, 100, 0), ase: num(l.ase, 0, 100, 0), ainv: !!l.ainv,
     t: typeof l.t === 'string' ? l.t.slice(0, 200) : 'Text', font: TEXT_FONTS.some(f => f[0] === l.font) ? l.font : 'sans', fs: num(l.fs, 0.005, 0.6, 0.08)
   }));
 }
@@ -8949,12 +8957,13 @@ function lyDraw(x, L, ph, blend) { // ph: the photo rectangle [x, y, w, h] in th
   if (L.shadow) { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = u * 0.014; x.shadowOffsetX = 0; x.shadowOffsetY = u * 0.007; }
   x.scale(L.fh ? -1 : 1, L.fv ? -1 : 1); x.lineJoin = 'round'; x.lineCap = 'round';
   const fillIt = () => { if (L.fill) { x.fillStyle = L.fill; x.fill(); } }, strokeIt = () => { if (sw > 0) { x.strokeStyle = L.stroke; x.lineWidth = sw; x.stroke(); } };
+  if (L.pts && L.type !== 'image' && L.type !== 'text' && L.type !== 'line' && L.type !== 'arrow') { x.beginPath(); lyPathPts(x, L.pts, W, H); fillIt(); strokeIt(); x.restore(); return; }
   switch (L.type) {
     case 'image': {
-      const im = LYIMG.get(L.src); if (!im) break; const r = Math.min(W, H) / 2 * L.radius / 100;
-      if (L.shadow) { x.beginPath(); rrect(x, -W / 2, -H / 2, W, H, r); x.fillStyle = '#000'; x.fill(); }
-      x.save(); x.shadowColor = 'transparent'; x.beginPath(); rrect(x, -W / 2, -H / 2, W, H, r); x.clip(); x.drawImage(im.cv, -W / 2, -H / 2, W, H); x.restore();
-      if (sw > 0) { x.shadowColor = 'transparent'; x.beginPath(); rrect(x, -W / 2, -H / 2, W, H, r); strokeIt(); } break; }
+      const im = LYIMG.get(L.src); if (!im) break; const r = Math.min(W, H) / 2 * L.radius / 100, bp = () => { x.beginPath(); if (L.pts) lyPathPts(x, L.pts, W, H); else rrect(x, -W / 2, -H / 2, W, H, r); };
+      if (L.shadow) { bp(); x.fillStyle = '#000'; x.fill(); }
+      x.save(); x.shadowColor = 'transparent'; bp(); x.clip(); const pr = lyProc(L, im); x.drawImage(pr.cv, pr.sx, pr.sy, pr.sw, pr.sh, -W / 2, -H / 2, W, H); x.restore();
+      if (sw > 0) { x.shadowColor = 'transparent'; bp(); strokeIt(); } break; }
     case 'rect': x.beginPath(); rrect(x, -W / 2, -H / 2, W, H, Math.min(W, H) / 2 * L.radius / 100); fillIt(); strokeIt(); break;
     case 'ellipse': x.beginPath(); x.ellipse(0, 0, W / 2, H / 2, 0, 0, Math.PI * 2); fillIt(); strokeIt(); break;
     case 'triangle': x.beginPath(); x.moveTo(0, -H / 2); x.lineTo(W / 2, H / 2); x.lineTo(-W / 2, H / 2); x.closePath(); fillIt(); strokeIt(); break;
@@ -8967,6 +8976,134 @@ function lyDraw(x, L, ph, blend) { // ph: the photo rectangle [x, y, w, h] in th
       ls.forEach((s, j) => { const yy = (j - (ls.length - 1) / 2) * px * 1.2; if (sw > 0) { x.strokeStyle = L.stroke; x.lineWidth = sw * 2; x.strokeText(s, 0, yy); } if (L.fill) { x.fillStyle = L.fill; x.fillText(s, 0, yy); } }); break; }
   }
   x.restore();
+}
+
+// ---- photo layers: crop and adjustments (the screen and the export share these) ----
+const lyAr = L => (L.ar || 1) * (1 - (L.cl || 0) - (L.cr || 0)) / Math.max(0.05, 1 - (L.ct || 0) - (L.cb || 0));
+const lyAdjOn = L => !!(L.ab || L.ac || L.as || L.aw || L.ah || L.abl || L.ag || L.ase || L.ainv);
+function lyProc(L, im) { // the cropped (and, if asked, adjusted) pixels of a photo layer
+  const cv = im.cv, sx = (L.cl || 0) * cv.width, sy = (L.ct || 0) * cv.height, sw = Math.max(1, cv.width * (1 - (L.cl || 0) - (L.cr || 0))), sh = Math.max(1, cv.height * (1 - (L.ct || 0) - (L.cb || 0)));
+  if (!lyAdjOn(L)) return { cv, sx, sy, sw, sh };
+  const key = [L.src, L.cl, L.cr, L.ct, L.cb, L.ab, L.ac, L.as, L.aw, L.ah, L.abl, L.ag, L.ase, L.ainv].join(',');
+  im.pc = im.pc || {}; const hit = im.pc[L.id]; if (hit && hit.key === key) return hit.r;
+  const k = Math.min(1, 1800 / Math.max(sw, sh)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+  const g = c.getContext('2d', { willReadFrequently: !!L.aw }), fl = [];
+  if (L.ab) fl.push('brightness(' + (1 + L.ab / 100).toFixed(3) + ')'); if (L.ac) fl.push('contrast(' + (1 + L.ac / 100).toFixed(3) + ')'); if (L.as) fl.push('saturate(' + (1 + L.as / 100).toFixed(3) + ')');
+  if (L.ah) fl.push('hue-rotate(' + L.ah + 'deg)'); if (L.ag) fl.push('grayscale(' + (L.ag / 100).toFixed(3) + ')'); if (L.ase) fl.push('sepia(' + (L.ase / 100).toFixed(3) + ')'); if (L.ainv) fl.push('invert(1)');
+  const bl = L.abl ? L.abl / 100 * 0.04 * Math.max(c.width, c.height) : 0; if (bl) fl.push('blur(' + bl.toFixed(2) + 'px)');
+  if (fl.length) g.filter = fl.join(' ');
+  const m = Math.ceil(bl * 1.5); g.drawImage(cv, sx, sy, sw, sh, -m, -m, c.width + 2 * m, c.height + 2 * m); g.filter = 'none';
+  if (L.aw) { try { const d = g.getImageData(0, 0, c.width, c.height), a = d.data, t = L.aw / 100; for (let i = 0; i < a.length; i += 4) { a[i] = Math.max(0, Math.min(255, a[i] + 42 * t)); a[i + 1] = Math.max(0, Math.min(255, a[i + 1] + 8 * t)); a[i + 2] = Math.max(0, Math.min(255, a[i + 2] - 42 * t)); } g.putImageData(d, 0, 0); } catch (e) {} }
+  const r = { cv: c, sx: 0, sy: 0, sw: c.width, sh: c.height }; im.pc[L.id] = { key, r }; return r;
+}
+function lyCropSet(L, n) { // new crop insets (fractions of the whole photo); what stays visible keeps its place and size on the picture
+  const o = { cl: L.cl || 0, cr: L.cr || 0, ct: L.ct || 0, cb: L.cb || 0 }, c = Object.assign({}, o, n);
+  for (const k of ['cl', 'cr', 'ct', 'cb']) c[k] = clamp(c[k], 0, 0.9);
+  if (c.cl + c.cr > 0.92) { if (n.cl != null && n.cr == null) c.cl = 0.92 - c.cr; else c.cr = 0.92 - c.cl; } if (c.ct + c.cb > 0.92) { if (n.ct != null && n.cb == null) c.ct = 0.92 - c.cb; else c.cb = 0.92 - c.ct; }
+  const sW = L.w / Math.max(0.05, 1 - o.cl - o.cr), sH = L.h / Math.max(0.05, 1 - o.ct - o.cb);
+  let dx = ((c.cl + (1 - c.cl - c.cr) / 2) - (o.cl + (1 - o.cl - o.cr) / 2)) * sW, dy = ((c.ct + (1 - c.ct - c.cb) / 2) - (o.ct + (1 - o.ct - o.cb) / 2)) * sH;
+  if (L.fh) dx = -dx; if (L.fv) dy = -dy; const th = L.rot * Math.PI / 180, ph = viewRect(), asp = ph[3] / ph[2];
+  L.x += dx * Math.cos(th) - dy * Math.sin(th); L.y += (dx * Math.sin(th) + dy * Math.cos(th)) / asp;
+  L.w = sW * (1 - c.cl - c.cr); L.h = sH * (1 - c.ct - c.cb); L.cl = c.cl; L.cr = c.cr; L.ct = c.ct; L.cb = c.cb;
+}
+function lyCropRatio(L, r) { // r = width / height of the cropped photo; null = whole photo
+  if (!r) { lyCropSet(L, { cl: 0, cr: 0, ct: 0, cb: 0 }); return; }
+  const a = L.ar || 1; let fw = 1, fh = 1; if (r > a) fh = a / r; else fw = r / a;
+  lyCropSet(L, { cl: (1 - fw) / 2, cr: (1 - fw) / 2, ct: (1 - fh) / 2, cb: (1 - fh) / 2 });
+}
+S.lyCrop = null; S.lyEP = null; S.lyPt = -1;
+
+// ---- Edit points: any shape, like Edit Shape > Edit Points in Word (shapes and photo layers) ----
+const LY_K = 0.5523;
+function lyPathPts(x, pts, W, H) { // a closed path through the points, with optional bezier handles; pts are fractions of the box
+  const n = pts.length; if (n < 2) return; x.moveTo(pts[0].x * W, pts[0].y * H);
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n];
+    if (p.b || q.a) x.bezierCurveTo((p.x + (p.b ? p.b[0] : 0)) * W, (p.y + (p.b ? p.b[1] : 0)) * H, (q.x + (q.a ? q.a[0] : 0)) * W, (q.y + (q.a ? q.a[1] : 0)) * H, q.x * W, q.y * H); else x.lineTo(q.x * W, q.y * H); }
+  x.closePath();
+}
+const lyP = (x, y, a, b, s) => ({ x, y, a: a || null, b: b || null, s: !!s });
+const lyPoly = (n, r, rot) => Array.from({ length: n }, (_, i) => { const a = (rot == null ? -Math.PI / 2 : rot) + i * 2 * Math.PI / n; return lyP(Math.cos(a) * r, Math.sin(a) * r); });
+const LY_PRESETS = {
+  Heart: () => [lyP(0, -0.28, [-0.05, -0.2], [0.05, -0.2]), lyP(0.25, -0.5, [-0.15, 0], [0.15, 0], 1), lyP(0.5, -0.2, [0, -0.2], [0, 0.2], 1), lyP(0, 0.5, [0.3, -0.25], [-0.3, -0.25]), lyP(-0.5, -0.2, [0, 0.2], [0, -0.2], 1), lyP(-0.25, -0.5, [-0.15, 0], [0.15, 0], 1)],
+  Diamond: () => [lyP(0, -0.5), lyP(0.5, 0), lyP(0, 0.5), lyP(-0.5, 0)],
+  Triangle: () => [lyP(0, -0.5), lyP(0.5, 0.5), lyP(-0.5, 0.5)],
+  Hexagon: () => lyPoly(6, 0.5, 0),
+  Pentagon: () => lyPoly(5, 0.5),
+  Star: () => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.2 : 0.5; return lyP(Math.cos(a) * r, Math.sin(a) * r); }),
+  Arrow: () => [lyP(-0.5, -0.15), lyP(0.1, -0.15), lyP(0.1, -0.4), lyP(0.5, 0), lyP(0.1, 0.4), lyP(0.1, 0.15), lyP(-0.5, 0.15)],
+  Cross: () => { const w = 0.17; return [[-w, -0.5], [w, -0.5], [w, -w], [0.5, -w], [0.5, w], [w, w], [w, 0.5], [-w, 0.5], [-w, w], [-0.5, w], [-0.5, -w], [-w, -w]].map(q => lyP(q[0], q[1])); },
+  Blob: () => [0.5, 0.42, 0.5, 0.45, 0.4, 0.48].map((r, i, a) => { const t = -Math.PI / 2 + i * 2 * Math.PI / a.length, h = r * 0.36; return lyP(Math.cos(t) * r, Math.sin(t) * r, [Math.sin(t) * h, -Math.cos(t) * h], [-Math.sin(t) * h, Math.cos(t) * h], 1); })
+};
+function lyPtsFor(L) { // the layer's present shape as editable points
+  const t = L.type;
+  if (t === 'ellipse') { const k = LY_K * 0.5; return [lyP(0, -0.5, [-k, 0], [k, 0], 1), lyP(0.5, 0, [0, -k], [0, k], 1), lyP(0, 0.5, [k, 0], [-k, 0], 1), lyP(-0.5, 0, [0, k], [0, -k], 1)]; }
+  if (t === 'triangle') return LY_PRESETS.Triangle(); if (t === 'star') return LY_PRESETS.Star();
+  const rr = Math.min(L.w, L.h) / 2 * (L.radius || 0) / 100, rx = rr / Math.max(0.001, L.w), ry = rr / Math.max(0.001, L.h);
+  if (rx < 0.002) return [lyP(-0.5, -0.5), lyP(0.5, -0.5), lyP(0.5, 0.5), lyP(-0.5, 0.5)];
+  const kx = rx * LY_K, ky = ry * LY_K;
+  return [lyP(-0.5 + rx, -0.5, [-kx, 0]), lyP(0.5 - rx, -0.5, null, [kx, 0]), lyP(0.5, -0.5 + ry, [0, -ky]), lyP(0.5, 0.5 - ry, null, [0, ky]), lyP(0.5 - rx, 0.5, [kx, 0]), lyP(-0.5 + rx, 0.5, null, [-kx, 0]), lyP(-0.5, 0.5 - ry, [0, ky]), lyP(-0.5, -0.5 + ry, null, [0, -ky])];
+}
+const lyEPok = L => L && (L.type === 'rect' || L.type === 'ellipse' || L.type === 'triangle' || L.type === 'star' || L.type === 'image');
+const lyBez = (p, q, t) => { const u = 1 - t, c1 = [p.x + (p.b ? p.b[0] : 0), p.y + (p.b ? p.b[1] : 0)], c2 = [q.x + (q.a ? q.a[0] : 0), q.y + (q.a ? q.a[1] : 0)];
+  return [u * u * u * p.x + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * q.x, u * u * u * p.y + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * q.y]; };
+function lyEPmap(L, ph) { // box fractions <-> screen pixels for this layer
+  const g = lyGeom(L, ph), c = Math.cos(g.th), s = Math.sin(g.th), fx = L.fh ? -1 : 1, fy = L.fv ? -1 : 1, H = g.H0 || g.H;
+  return { g, toW: (u, v) => { const lx = u * g.W * fx, ly = v * H * fy; return [g.cx + lx * c - ly * s, g.cy + lx * s + ly * c]; }, toN: (X, Y) => { const dx = X - g.cx, dy = Y - g.cy, lx = dx * c + dy * s, ly = -dx * s + dy * c; return [lx / (g.W * fx), ly / (H * fy)]; } };
+}
+function lyFitBox(L) { // after editing the points of a shape, the box hugs the shape again
+  if (!L.pts || L.type === 'image') return; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; const n = L.pts.length;
+  for (let i = 0; i < n; i++) { const p = L.pts[i], q = L.pts[(i + 1) % n]; for (let k = 0; k <= 16; k++) { const v = lyBez(p, q, k / 16); a = Math.min(a, v[0]); b = Math.max(b, v[0]); c = Math.min(c, v[1]); d = Math.max(d, v[1]); } }
+  const sw = Math.max(0.02, b - a), sh = Math.max(0.02, d - c), cx0 = (a + b) / 2, cy0 = (c + d) / 2; if (Math.abs(sw - 1) < 1e-3 && Math.abs(sh - 1) < 1e-3 && Math.abs(cx0) < 1e-3 && Math.abs(cy0) < 1e-3) return;
+  let dx = cx0 * L.w, dy = cy0 * L.h; if (L.fh) dx = -dx; if (L.fv) dy = -dy; const th = L.rot * Math.PI / 180, ph = viewRect(), asp = ph[3] / ph[2];
+  L.x += dx * Math.cos(th) - dy * Math.sin(th); L.y += (dx * Math.sin(th) + dy * Math.cos(th)) / asp; L.w *= sw; L.h *= sh;
+  L.pts.forEach(p => { p.x = (p.x - cx0) / sw; p.y = (p.y - cy0) / sh; if (p.a) p.a = [p.a[0] / sw, p.a[1] / sh]; if (p.b) p.b = [p.b[0] / sw, p.b[1] / sh]; });
+}
+function lyPtType(L, i, type) {
+  const n = L.pts.length, p = L.pts[i], pr = L.pts[(i + n - 1) % n], nx = L.pts[(i + 1) % n];
+  if (type === 'straight') { p.a = p.b = null; p.s = false; }
+  else if (type === 'smooth') { let tx = nx.x - pr.x, ty = nx.y - pr.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl; const len = 0.3 * Math.min(Math.hypot(nx.x - p.x, nx.y - p.y), Math.hypot(pr.x - p.x, pr.y - p.y)); p.a = [-tx * len, -ty * len]; p.b = [tx * len, ty * len]; p.s = true; }
+  else { if (!p.a && !p.b) { p.a = [(pr.x - p.x) / 3, (pr.y - p.y) / 3]; p.b = [(nx.x - p.x) / 3, (nx.y - p.y) / 3]; } p.s = false; }
+}
+function lySplitSeg(p, q, t) { // adds a point on the outline without changing its shape
+  const p0 = [p.x, p.y], p1 = [p.x + (p.b ? p.b[0] : 0), p.y + (p.b ? p.b[1] : 0)], p2 = [q.x + (q.a ? q.a[0] : 0), q.y + (q.a ? q.a[1] : 0)], p3 = [q.x, q.y], M = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const a = M(p0, p1), b = M(p1, p2), c = M(p2, p3), d = M(a, b), e = M(b, c), f = M(d, e), bez = !!(p.b || q.a);
+  const np = { x: f[0], y: f[1], a: bez ? [d[0] - f[0], d[1] - f[1]] : null, b: bez ? [e[0] - f[0], e[1] - f[1]] : null, s: bez };
+  if (bez) { p.b = [a[0] - p.x, a[1] - p.y]; q.a = [c[0] - q.x, c[1] - q.y]; } return np;
+}
+function lyEPStart(L) { if (!lyEPok(L)) return; if (!L.pts) L.pts = lyPtsFor(L); S.lyEP = L.id; S.lyPt = -1; S.lyCrop = null; syncAll(); schedule(); commit('Edit points'); }
+function lyEPEnd() { S.lyEP = null; S.lyPt = -1; syncAll(); schedule(); }
+function lyEPDel() {
+  const L = lySelL(); if (!L || !L.pts || S.lyEP !== L.id || S.lyPt < 0) return false; if (L.lock) { toast('This layer is locked'); return true; }
+  if (L.pts.length <= 3) { toast('A shape needs at least 3 points'); return true; } L.pts.splice(S.lyPt, 1); S.lyPt = -1; lyFitBox(L); syncAll(); schedule(); commit('Delete point'); return true;
+}
+let lyEPLast = null;
+function lyEPDown(e, L, x, y, ph) { // true when the pointer did something with the points
+  const m = lyEPmap(L, ph), pts = L.pts, n = pts.length, R = coarse ? 18 : 9; let hit = null;
+  if (S.lyPt >= 0 && pts[S.lyPt]) { const p = pts[S.lyPt]; for (const k of ['a', 'b']) if (p[k]) { const w = m.toW(p.x + p[k][0], p.y + p[k][1]); if (Math.hypot(x - w[0], y - w[1]) <= R) { hit = { k, i: S.lyPt }; break; } } }
+  if (!hit) for (let i = n - 1; i >= 0; i--) { const w = m.toW(pts[i].x, pts[i].y); if (Math.hypot(x - w[0], y - w[1]) <= R) { hit = { k: 'pt', i }; break; } }
+  if (!hit) { let best = 8 + (coarse ? 8 : 0); for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; for (let k = 0; k < 24; k++) { const v = lyBez(p, q, (k + 0.5) / 24), w = m.toW(v[0], v[1]), dd = Math.hypot(x - w[0], y - w[1]); if (dd < best) { best = dd; hit = { k: 'seg', i, t: (k + 0.5) / 24 }; } } } }
+  if (!hit) return false;
+  e.preventDefault(); e.stopImmediatePropagation(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (L.lock) { toast('This layer is locked'); return true; }
+  let i = hit.i, kind = hit.k, commitNow = false;
+  if (kind === 'seg') { const np = lySplitSeg(pts[i], pts[(i + 1) % n], hit.t); pts.splice(i + 1, 0, np); i = i + 1; kind = 'pt'; commitNow = true; lyEPLast = null; }
+  else if (kind === 'pt') { const now = performance.now(); if (lyEPLast && lyEPLast[0] === i && now - lyEPLast[1] < 400) { lyPtType(L, i, pts[i].s || pts[i].a || pts[i].b ? 'straight' : 'smooth'); S.lyPt = i; lyEPLast = null; if (L.type !== 'image') lyFitBox(L); syncAll(); schedule(); commit('Point type'); return true; } lyEPLast = [i, now]; }
+  S.lyPt = i; const w = m.toN(x, y), p = pts[i], base = kind === 'pt' ? [p.x, p.y] : [p.x + p[kind][0], p.y + p[kind][1]];
+  lyDrag = { pid: e.pointerId, mode: 'ep', kind, i, id: L.id, x0: x, y0: y, moved: false, commit: commitNow, off: [base[0] - w[0], base[1] - w[1]], label: commitNow ? 'Add point' : 'Edit points' };
+  try { viewEl.setPointerCapture(e.pointerId); } catch (er) {} syncAll(); schedule(); return true;
+}
+function lyEPMove(d, L, x, y, ph, e) {
+  if (!L.pts || !L.pts[d.i]) return; const m = lyEPmap(L, ph), w = m.toN(x, y), p = L.pts[d.i]; let u = w[0] + d.off[0], v = w[1] + d.off[1];
+  if (L.type === 'image' && d.kind === 'pt') { u = clamp(u, -0.5, 0.5); v = clamp(v, -0.5, 0.5); }
+  if (d.kind === 'pt') { p.x = u; p.y = v; }
+  else { const o = [u - p.x, v - p.y]; if (e.altKey) p.s = false; p[d.kind] = o; if (p.s) p[d.kind === 'a' ? 'b' : 'a'] = [-o[0], -o[1]]; }
+}
+function lyEPOverlay(x, L, g) {
+  const m = lyEPmap(L, viewRect()), pts = L.pts, n = pts.length; x.save(); x.translate(g.cx, g.cy); x.rotate(g.th); x.scale(L.fh ? -1 : 1, L.fv ? -1 : 1); x.beginPath(); lyPathPts(x, pts, g.W, g.H0 || g.H);
+  x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = 3.5; x.stroke(); x.strokeStyle = '#f0b45c'; x.lineWidth = 1.5; x.stroke(); x.restore();
+  const hs = coarse ? 6 : 4.5, sel = S.lyPt >= 0 ? pts[S.lyPt] : null;
+  if (sel) for (const k of ['a', 'b']) if (sel[k]) { const p0 = m.toW(sel.x, sel.y), p1 = m.toW(sel.x + sel[k][0], sel.y + sel[k][1]); x.beginPath(); x.moveTo(p0[0], p0[1]); x.lineTo(p1[0], p1[1]); x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 1; x.stroke(); x.beginPath(); x.arc(p1[0], p1[1], hs, 0, 7); x.fillStyle = '#f0b45c'; x.fill(); x.strokeStyle = 'rgba(0,0,0,.75)'; x.stroke(); }
+  for (let i = 0; i < n; i++) { const w = m.toW(pts[i].x, pts[i].y), on = i === S.lyPt; x.beginPath(); if (pts[i].s) x.arc(w[0], w[1], hs + 0.5, 0, 7); else x.rect(w[0] - hs, w[1] - hs, hs * 2, hs * 2); x.fillStyle = on ? '#f0b45c' : '#fff'; x.fill(); x.strokeStyle = 'rgba(0,0,0,.8)'; x.lineWidth = 1; x.stroke(); }
 }
 function lyExport(x, ph, p) { // called by composeFrame, with the photo already drawn
   const ls = (p.layers || []).filter(l => l.vis !== false); if (!ls.length) return;
@@ -9018,13 +9155,19 @@ function lyOverlay(x) { // drawn on the overlay canvas, after the frame and the 
   if (S.lyGuide) { x.save(); x.strokeStyle = '#ff4fa3'; x.lineWidth = 1; x.setLineDash([5, 4]); x.beginPath();
     if (S.lyGuide.v) { x.moveTo(ph[0] + ph[2] / 2, ph[1]); x.lineTo(ph[0] + ph[2] / 2, ph[1] + ph[3]); } if (S.lyGuide.h) { x.moveTo(ph[0], ph[1] + ph[3] / 2); x.lineTo(ph[0] + ph[2], ph[1] + ph[3] / 2); } x.stroke(); x.restore(); }
   const L = lySelL(); if (!L || !L.vis) return; const g = lyGeom(L, ph), q = [g.pts[0], g.pts[2], g.pts[4], g.pts[6]];
+  if (S.lyEP === L.id && L.pts) { lyEPOverlay(x, L, g); return; }
+  const cropping = S.lyCrop === L.id && L.type === 'image' && LYIMG.has(L.src);
+  if (cropping) { const im = LYIMG.get(L.src), cl = L.cl || 0, cr = L.cr || 0, ct = L.ct || 0, cb = L.cb || 0, Wf = g.W / (1 - cl - cr), Hf = g.H / (1 - ct - cb), fx = (0.5 - (cl + (1 - cl - cr) / 2)) * Wf, fy = (0.5 - (ct + (1 - ct - cb) / 2)) * Hf;
+    x.save(); x.translate(g.cx, g.cy); x.rotate(g.th); x.scale(L.fh ? -1 : 1, L.fv ? -1 : 1);
+    x.beginPath(); x.rect(fx - Wf / 2, fy - Hf / 2, Wf, Hf); x.rect(-g.W / 2, -g.H / 2, g.W, g.H); x.clip('evenodd'); x.globalAlpha = 0.5; x.drawImage(im.cv, fx - Wf / 2, fy - Hf / 2, Wf, Hf); x.globalAlpha = 1; x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(fx - Wf / 2, fy - Hf / 2, Wf, Hf); x.restore();
+    x.save(); x.translate(g.cx, g.cy); x.rotate(g.th); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1; x.beginPath(); for (let i = 1; i < 3; i++) { x.moveTo(-g.W / 2 + g.W * i / 3, -g.H / 2); x.lineTo(-g.W / 2 + g.W * i / 3, g.H / 2); x.moveTo(-g.W / 2, -g.H / 2 + g.H * i / 3); x.lineTo(g.W / 2, -g.H / 2 + g.H * i / 3); } x.stroke(); x.restore(); }
   x.save(); x.lineJoin = 'round'; x.beginPath(); q.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath();
   x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 3; x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 1; x.stroke();
   if (!L.lock) {
-    x.beginPath(); x.moveTo(g.pts[1][0], g.pts[1][1]); x.lineTo(g.rot[0], g.rot[1]); x.strokeStyle = '#fff'; x.stroke();
+    if (!cropping) { x.beginPath(); x.moveTo(g.pts[1][0], g.pts[1][1]); x.lineTo(g.rot[0], g.rot[1]); x.strokeStyle = '#fff'; x.stroke(); }
     const hs = coarse ? 7 : 4.5;
     for (let i = 0; i < 8; i++) { if (L.type === 'text' && (!LY_H[i][0] || !LY_H[i][1])) continue; const p = g.pts[i]; x.fillStyle = '#fff'; x.strokeStyle = 'rgba(0,0,0,.7)'; x.lineWidth = 1; x.fillRect(p[0] - hs, p[1] - hs, hs * 2, hs * 2); x.strokeRect(p[0] - hs + .5, p[1] - hs + .5, hs * 2 - 1, hs * 2 - 1); }
-    x.beginPath(); x.arc(g.rot[0], g.rot[1], hs + 1, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = 'rgba(0,0,0,.7)'; x.stroke();
+    if (!cropping) { x.beginPath(); x.arc(g.rot[0], g.rot[1], hs + 1, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = 'rgba(0,0,0,.7)'; x.stroke(); }
   } else { const p = g.pts[0]; x.fillStyle = 'rgba(0,0,0,.7)'; x.fillRect(p[0] - 1, p[1] - 18, 24, 18); x.fillStyle = '#fff'; x.font = '10px Inter, sans-serif'; x.textBaseline = 'middle'; x.fillText('Locked', p[0] + 2, p[1] - 9); }
   x.restore();
 }
@@ -9034,14 +9177,15 @@ function lyDown(e) {
   if (S.tool !== 'layers' || !S.cur || lyDrag || e.target.closest('#ask,#toolbar2,#scope,#b-claude,#cta,#ghosttip,#crit,#reward,#cap,#invite,#readout')) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   const [x, y] = vpos(e), ph = viewRect(), sel = lySelL(); let mode = null, L = null, h = null;
-  if (sel && sel.vis) { h = lyHandleAt(sel, ph, x, y); if (h != null) { mode = 'handle'; L = sel; } }
+  if (S.lyEP && sel && sel.id === S.lyEP && sel.pts && sel.vis) { if (lyEPDown(e, sel, x, y, ph)) return; if (S.lyPt >= 0) { S.lyPt = -1; syncAll(); schedule(); } const o = lyPick(x, y, ph); if (!(o && o.id !== sel.id)) return; }
+  if (sel && sel.vis) { h = lyHandleAt(sel, ph, x, y); if (S.lyCrop === sel.id && h === 'rot') h = null; if (h != null) { mode = (S.lyCrop === sel.id && sel.type === 'image') ? 'crop' : 'handle'; L = sel; } }
   if (!mode) { L = lyPick(x, y, ph); if (L) mode = 'move'; }
   if (!mode) { if (S.lySel) { S.lySel = null; syncAll(); schedule(); } return; }   // empty space: deselect, and let the view pan as usual
   e.preventDefault(); e.stopImmediatePropagation(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-  if (L.id !== S.lySel) { S.lySel = L.id; syncAll(); }
+  if (L.id !== S.lySel) { S.lySel = L.id; S.lyCrop = null; syncAll(); }
   if (L.lock) { toast('This layer is locked'); schedule(); return; }
   const g = lyGeom(L, ph);
-  lyDrag = { pid: e.pointerId, mode, h, id: L.id, x0: x, y0: y, moved: false, lx0: L.x, ly0: L.y, rot0: L.rot, th0: g.th, cx0: g.cx, cy0: g.cy, W0: g.W, H0: g.H0 || g.H, fs0: L.fs, a0: Math.atan2(y - g.cy, x - g.cx) };
+  lyDrag = { pid: e.pointerId, mode, h, id: L.id, x0: x, y0: y, moved: false, cl0: L.cl || 0, cr0: L.cr || 0, ct0: L.ct || 0, cb0: L.cb || 0, lx0: L.x, ly0: L.y, rot0: L.rot, th0: g.th, cx0: g.cx, cy0: g.cy, W0: g.W, H0: g.H0 || g.H, fs0: L.fs, a0: Math.atan2(y - g.cy, x - g.cx) };
   try { viewEl.setPointerCapture(e.pointerId); } catch (er) {}
   schedule();
 }
@@ -9055,6 +9199,15 @@ function lyMove(e) {
     let nx = d.lx0 + (x - d.x0) / ph[2], ny = d.ly0 + (y - d.y0) / ph[3];
     if (!e.altKey) { const sx = 7 / ph[2], sy = 7 / ph[3]; if (Math.abs(nx - 0.5) < sx) { nx = 0.5; S.lyGuide = { v: true, h: !!(S.lyGuide && S.lyGuide.h) }; } if (Math.abs(ny - 0.5) < sy) { ny = 0.5; S.lyGuide = { v: !!(S.lyGuide && S.lyGuide.v), h: true }; } }
     L.x = nx; L.y = ny; d.label = 'Move ' + L.name;
+  } else if (d.mode === 'ep') { lyEPMove(d, L, x, y, ph, e);
+  } else if (d.mode === 'crop') {
+    const c = Math.cos(d.th0), s = Math.sin(d.th0), dx = x - d.cx0, dy = y - d.cy0, mx = dx * c + dy * s, my = -dx * s + dy * c, [sx, sy] = LY_H[d.h];
+    const Wf = d.W0 / Math.max(0.05, 1 - d.cl0 - d.cr0), Hf = d.H0 / Math.max(0.05, 1 - d.ct0 - d.cb0), n = {};
+    if (sx === -1) { const v = (mx + d.W0 / 2) / Wf; if (!L.fh) n.cl = d.cl0 + v; else n.cr = d.cr0 + v; }
+    if (sx === 1) { const v = (d.W0 / 2 - mx) / Wf; if (!L.fh) n.cr = d.cr0 + v; else n.cl = d.cl0 + v; }
+    if (sy === -1) { const v = (my + d.H0 / 2) / Hf; if (!L.fv) n.ct = d.ct0 + v; else n.cb = d.cb0 + v; }
+    if (sy === 1) { const v = (d.H0 / 2 - my) / Hf; if (!L.fv) n.cb = d.cb0 + v; else n.ct = d.ct0 + v; }
+    lyCropSet(L, n); d.label = 'Crop ' + L.name;
   } else if (d.h === 'rot') {
     let r = d.rot0 + (Math.atan2(y - d.cy0, x - d.cx0) - d.a0) * 180 / Math.PI; r = ((r + 540) % 360) - 180; if (e.shiftKey) r = Math.round(r / 15) * 15; L.rot = Math.round(r * 10) / 10; d.label = 'Rotate ' + L.name;
   } else {
@@ -9072,7 +9225,8 @@ function lyMove(e) {
 function lyUp(e) {
   if (!lyDrag || e.pointerId !== lyDrag.pid) return; e.stopImmediatePropagation(); const d = lyDrag; lyDrag = null; S.lyGuide = null;
   try { viewEl.releasePointerCapture(e.pointerId); } catch (er) {}
-  if (d.moved) { commit(d.label || 'Edit layer'); syncAll(); } schedule();
+  if (d.mode === 'ep' && d.moved) { const L = lyById(d.id); if (L) lyFitBox(L); }
+  if (d.moved || d.commit) { commit(d.label || 'Edit layer'); syncAll(); } schedule();
 }
 function lyHover(p) {
   const L = lySelL(), ph = viewRect(); let c = 'default';
@@ -9104,6 +9258,14 @@ async function lyAddFiles(files) {
     } catch (e) { toast('Could not read that image'); }
   }
 }
+function lyReplace() {
+  const L = lySelL(); if (!L || L.type !== 'image') return; const inp = el('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; document.body.appendChild(inp);
+  inp.onchange = async () => { const f = inp.files[0]; inp.remove(); if (!f || !/^image\//.test(f.type)) return; try {
+    const bm = await createImageBitmap(f), k = Math.min(1, 2048 / Math.max(bm.width, bm.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(bm.width * k)); cv.height = Math.max(1, Math.round(bm.height * k));
+    cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height); if (bm.close) bm.close(); const id = 'img' + Date.now().toString(36) + (lyN++).toString(36); LYIMG.set(id, { cv }); lyImgVer++;
+    const q = lyById(L.id); if (!q) return; const ar = cv.width / cv.height, a = q.w * 1; q.src = id; q.ar = ar; q.cl = q.cr = q.ct = q.cb = 0; q.h = q.w / ar; syncAll(); schedule(); commit('Replace photo'); } catch (e) { toast('Could not read that image'); } };
+  inp.click();
+}
 function lyDelete() { const L = lySelL(); if (!L) return false; if (L.lock) { toast('This layer is locked'); return true; } const ls = LYS(), i = ls.indexOf(L); ls.splice(i, 1); S.lySel = ls.length ? ls[Math.min(i, ls.length - 1)].id : null; syncAll(); schedule(); commit('Delete ' + L.name); return true; }
 function lyDup() { const L = lySelL(); if (!L) return; const c = JSON.parse(JSON.stringify(L)); c.id = lyId(); c.name = L.name.replace(/ copy( \d+)?$/, '') + ' copy'; c.x += 0.03; c.y += 0.03 * 0.7; c.lock = false; const ls = LYS(); ls.splice(ls.indexOf(L) + 1, 0, c); S.lySel = c.id; syncAll(); schedule(); commit('Duplicate ' + L.name); }
 function lyOrder(how) { const ls = LYS(), L = lySelL(); if (!L) return; const i = ls.indexOf(L); const j = clamp(how === 'up' ? i + 1 : how === 'down' ? i - 1 : how === 'front' ? ls.length - 1 : 0, 0, ls.length - 1); if (j === i) return; ls.splice(i, 1); ls.splice(j, 0, L); syncAll(); schedule(); commit('Reorder layers'); }
@@ -9117,10 +9279,13 @@ window.addEventListener('keydown', e => {
   if (S.tool === 'frame' && !mod && (k === 'Delete' || k === 'Backspace') && S.textSel >= 0 && P.text[S.textSel]) { P.text.splice(S.textSel, 1); S.textSel = P.text.length - 1; syncAll(); schedule(); commit('Text removed'); e.preventDefault(); e.stopImmediatePropagation(); return; }
   if (S.tool !== 'layers') return;
   const L = lySelL();
-  if (L && !mod && (k === 'Delete' || k === 'Backspace')) h = lyDelete();
+  if (S.lyEP && L && L.id === S.lyEP && !mod && (k === 'Delete' || k === 'Backspace')) { if (S.lyPt >= 0) h = lyEPDel(); else { toast('Click a point first'); h = true; } }
+  else if (L && !mod && (k === 'Delete' || k === 'Backspace')) h = lyDelete();
   else if (L && mod && !e.altKey && k.toLowerCase() === 'j') { lyDup(); h = true; }
   else if (L && mod && (e.code === 'BracketRight' || e.code === 'BracketLeft')) { lyOrder(e.code === 'BracketRight' ? (e.shiftKey ? 'front' : 'up') : (e.shiftKey ? 'back' : 'down')); h = true; }
   else if (L && !mod && k.startsWith('Arrow')) { if (L.lock) { toast('This layer is locked'); h = true; } else { const st = (e.shiftKey ? 0.02 : 0.002); if (k === 'ArrowLeft') L.x -= st; else if (k === 'ArrowRight') L.x += st; else if (k === 'ArrowUp') L.y -= st; else L.y += st; schedule(); commit('Nudge ' + L.name, 'ly-nudge'); h = true; } }
+  else if ((k === 'Escape' || k === 'Enter') && S.lyEP) { lyEPEnd(); h = true; }
+  else if ((k === 'Escape' || k === 'Enter') && S.lyCrop) { S.lyCrop = null; syncAll(); schedule(); h = true; }
   else if (k === 'Escape' && S.lySel) { S.lySel = null; syncAll(); schedule(); h = true; }
   if (h) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
@@ -9129,7 +9294,7 @@ window.addEventListener('keydown', e => {
 function lyThumb(L) {
   const c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d'); x.scale(2, 2);
   if (L.type === 'text') { x.fillStyle = L.fill || '#fff'; x.font = '600 16px Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('T', 12, 13); return c; }
-  const ar = L.type === 'image' ? (L.ar || 1) : (L.type === 'line' || L.type === 'arrow') ? 3 : L.w / Math.max(0.001, L.h), w = ar >= 1 ? 20 : 20 * ar, h = ar >= 1 ? 20 / ar : 20;
+  const ar = L.type === 'image' ? lyAr(L) : (L.type === 'line' || L.type === 'arrow') ? 3 : L.w / Math.max(0.001, L.h), w = ar >= 1 ? 20 : 20 * ar, h = ar >= 1 ? 20 / ar : 20;
   lyDraw(x, Object.assign({}, L, { x: 0.5, y: 0.5, w: w / 24, h: h / 24, rot: 0, op: 100, shadow: false, fh: false, fv: false, sw: (L.type === 'line' || L.type === 'arrow') ? 7 : (L.sw > 0 ? 5 : 0) }), [0, 0, 24, 24], null);
   return c;
 }
@@ -9168,6 +9333,43 @@ function buildLayersSection() {
   const chip = (label, ic, get, fn) => { const c = el('button', 'chip'); c.type = 'button'; if (ic) c.appendChild(icon(ic)); c.appendChild(el('span', null, label)); c.onclick = fn; syncers.push(() => c.classList.toggle('on', !!get())); return c; };
   pr.appendChild(sub('Selected layer'));
   const hdr = el('div', 'lyhdr'); pr.appendChild(hdr); syncers.push(() => { const L = L0(); hdr.textContent = L ? L.name + ' · ' + LY_TYPES[L.type] + (L.lock ? ' · locked' : '') : ''; });
+  // photo layer: crop, adjust, shape
+  const phWrap = el('div'); pr.insertBefore(phWrap, pr.lastChild && pr.lastChild.previousSibling ? null : null);
+  const prow = (parent, label, c) => { const r = el('div', 'frow sm'); r.append(el('span', null, label), c); parent.appendChild(r); return r; };
+  const mkS = (key, label, min, max, def, scale) => slider({ id: 'ly-' + key, label, name: label, min, max, step: 1, def, get: () => L0() ? (L0()[key] || 0) * (scale || 1) : 0, set: v => { const L = L0(); if (L) { L[key] = v / (scale || 1); schedule(); } } });
+  phWrap.appendChild(sub('Photo crop'));
+  const cropBtn = chip('Crop on the photo', 'crop', () => S.lyCrop && L0() && S.lyCrop === L0().id, () => { const L = L0(); if (!L) return; S.lyCrop = S.lyCrop === L.id ? null : L.id; if (S.lyCrop) toast('Drag the edges of the photo to crop it. Enter or Done to finish.', 3600); syncAll(); schedule(); });
+  const rr = el('div', 'row'); rr.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0 6px'; rr.appendChild(cropBtn);
+  [['Original', null], ['1:1', 1], ['4:5', 4 / 5], ['3:2', 3 / 2], ['16:9', 16 / 9], ['9:16', 9 / 16]].forEach(([n, r]) => rr.appendChild(chip(n, null, () => false, () => lyEdit(L => lyCropRatio(L, r), 'Crop ' + n))));
+  phWrap.appendChild(rr);
+  const cropS = [['cl', 'Left'], ['cr', 'Right'], ['ct', 'Top'], ['cb', 'Bottom']].map(([k, n]) => { const sl = slider({ id: 'ly-c' + k, label: 'Crop ' + n.toLowerCase(), name: 'Crop ' + n.toLowerCase(), min: 0, max: 90, step: 1, def: 0, get: () => L0() ? Math.round((L0()[k] || 0) * 100) : 0, set: v => { const L = L0(); if (L) { lyCropSet(L, { [k]: v / 100 }); schedule(); } } }); phWrap.appendChild(sl); return sl; });
+  phWrap.appendChild(sub('Photo adjust'));
+  const adjS = [mkS('ab', 'Brightness', -100, 100, 0), mkS('ac', 'Contrast', -100, 100, 0), mkS('as', 'Saturation', -100, 100, 0), mkS('aw', 'Warmth', -100, 100, 0), mkS('ah', 'Hue', -180, 180, 0), mkS('ag', 'B&W', 0, 100, 0), mkS('ase', 'Sepia', 0, 100, 0), mkS('abl', 'Blur', 0, 100, 0)];
+  adjS.forEach(sl => phWrap.appendChild(sl));
+  const ar2 = el('div', 'row'); ar2.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0 6px';
+  ar2.append(chip('Invert', null, () => L0() && L0().ainv, () => lyEdit(L => { L.ainv = !L.ainv; }, 'Invert')), chip('Reset adjustments', null, () => false, () => lyEdit(L => { Object.assign(L, { ab: 0, ac: 0, as: 0, aw: 0, ah: 0, abl: 0, ag: 0, ase: 0, ainv: false }); }, 'Reset photo adjustments')),
+    chip('Reset crop', null, () => false, () => lyEdit(L => lyCropRatio(L, null), 'Reset crop')), chip('Replace photo', 'image', () => false, () => lyReplace()));
+  phWrap.appendChild(ar2);
+  phWrap.appendChild(sub('Photo shape'));
+  const shr = el('div', 'row'); shr.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0 6px';
+  shr.append(chip('Rectangle', 'rect', () => L0() && L0().radius === 0, () => lyEdit(L => { L.radius = 0; }, 'Photo shape')), chip('Rounded', 'rect', () => L0() && L0().radius > 0 && L0().radius < 100, () => lyEdit(L => { L.radius = 22; }, 'Photo shape')),
+    chip('Circle', 'ellipse', () => L0() && L0().radius >= 100, () => lyEdit(L => { L.radius = 100; if (Math.abs(lyAr(L) - 1) > 0.02) lyCropRatio(L, 1); const m = Math.sqrt(L.w * L.h); L.w = m; L.h = m; }, 'Photo shape')));
+  phWrap.appendChild(shr);
+  pr.insertBefore(phWrap, pr.querySelector('.lyhdr').nextSibling);
+  // edit points
+  const epWrap = el('div'); epWrap.appendChild(sub('Edit points (custom shape)'));
+  const epBtn = chip('Edit points', null, () => S.lyEP && L0() && S.lyEP === L0().id, () => { const L = L0(); if (!L) return; if (S.lyEP === L.id) lyEPEnd(); else lyEPStart(L); });
+  const epRow = el('div', 'row'); epRow.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0 6px'; epRow.appendChild(epBtn);
+  epRow.appendChild(chip('Reset shape', null, () => false, () => lyEdit(L => { L.pts = null; S.lyEP = null; S.lyPt = -1; }, 'Reset shape'))); epWrap.appendChild(epRow);
+  const epTools = el('div', 'row'); epTools.style.cssText = 'flex-wrap:wrap;gap:6px;margin:0 0 6px';
+  const typeOf = () => { const L = L0(), p = L && L.pts && L.pts[S.lyPt]; return !p ? '' : p.s ? 'smooth' : (p.a || p.b) ? 'corner' : 'straight'; };
+  const setT = t => { const L = L0(); if (!L || !L.pts || S.lyPt < 0) { toast('Click a point first'); return; } lyPtType(L, S.lyPt, t); if (L.type !== 'image') lyFitBox(L); syncAll(); schedule(); commit('Point type'); };
+  epTools.append(chip('Straight point', null, () => typeOf() === 'straight', () => setT('straight')), chip('Smooth point', null, () => typeOf() === 'smooth', () => setT('smooth')), chip('Corner point', null, () => typeOf() === 'corner', () => setT('corner')), chip('Delete point', 'trash', () => false, () => { if (S.lyPt < 0) toast('Click a point first'); else lyEPDel(); }));
+  epWrap.appendChild(epTools);
+  const epHint = el('p', 'note', 'Drag a point to move it. Click the outline to add a point. Click a point to see its handles, drag a handle to bend the curve. Double-click a point to switch between smooth and sharp. Delete removes the selected point. Enter or Esc when you are done.'); epWrap.appendChild(epHint);
+  epWrap.appendChild(sub('Quick shapes')); const pre = el('div', 'row'); pre.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0 6px';
+  Object.keys(LY_PRESETS).forEach(nm => pre.appendChild(chip(nm, null, () => false, () => lyEdit(L => { L.pts = LY_PRESETS[nm](); S.lyPt = -1; lyFitBox(L); if (L.type === 'image') { L.pts.forEach(p => { p.x = clamp(p.x, -0.5, 0.5); p.y = clamp(p.y, -0.5, 0.5); }); } }, 'Shape: ' + nm))));
+  epWrap.appendChild(pre); pr.insertBefore(epWrap, phWrap.nextSibling);
   // blending
   const opS = slider({ id: 'ly-op', label: 'Opacity', name: 'Layer opacity', min: 0, max: 100, def: 100, get: () => L0() ? L0().op : 100, set: v => { const L = L0(); if (L) { L.op = v; schedule(); } } }); pr.appendChild(opS);
   const bl = el('select', 'lsel-s'); bl.style.width = '100%'; LY_BLENDS.forEach(([id, n]) => { const o = el('option', null, n); o.value = id; bl.appendChild(o); }); bl.onchange = () => lyEdit(L => { L.blend = bl.value; }, 'Blend mode'); bl.onkeydown = e => e.stopPropagation();
@@ -9181,8 +9383,8 @@ function buildLayersSection() {
   pos.append(chip('Centre H', 'ctrh', () => false, () => lyEdit(L => { L.x = 0.5; }, 'Centre horizontally')), chip('Centre V', 'ctrv', () => false, () => lyEdit(L => { L.y = 0.5; }, 'Centre vertically')),
     chip('Flip H', 'flipx', () => L0() && L0().fh, () => lyEdit(L => { L.fh = !L.fh; }, 'Flip horizontally')), chip('Flip V', 'flipy', () => L0() && L0().fv, () => lyEdit(L => { L.fv = !L.fv; }, 'Flip vertically')));
   const fitRow = el('div', 'row'); fitRow.style.cssText = 'flex-wrap:wrap;gap:6px;margin:0 0 6px';
-  fitRow.append(chip('Fit photo', 'rect', () => false, () => lyEdit(L => { const ph = viewRect(), pa = ph[2] / ph[3], ar = L.ar || 1; L.x = L.y = 0.5; L.rot = 0; L.w = Math.min(1, ar / pa); L.h = L.w / ar; }, 'Fit to photo')),
-    chip('Fill photo', 'rect', () => false, () => lyEdit(L => { const ph = viewRect(), pa = ph[2] / ph[3], ar = L.ar || 1; L.x = L.y = 0.5; L.rot = 0; L.w = Math.max(1, (1 / pa) * ar); L.h = L.w / ar; }, 'Fill photo')));
+  fitRow.append(chip('Fit photo', 'rect', () => false, () => lyEdit(L => { const ph = viewRect(), pa = ph[2] / ph[3], ar = lyAr(L); L.x = L.y = 0.5; L.rot = 0; L.w = Math.min(1, ar / pa); L.h = L.w / ar; }, 'Fit to photo')),
+    chip('Fill photo', 'rect', () => false, () => lyEdit(L => { const ph = viewRect(), pa = ph[2] / ph[3], ar = lyAr(L); L.x = L.y = 0.5; L.rot = 0; L.w = Math.max(1, (1 / pa) * ar); L.h = L.w / ar; }, 'Fill photo')));
   pr.append(pos, fitRow);
   // looks
   pr.appendChild(sub('Appearance'));
@@ -9208,10 +9410,12 @@ function buildLayersSection() {
   syncers.push(() => {
     if (S.lySel && !lyById(S.lySel)) S.lySel = null; lyRenderList(list); const L = L0(); pr.hidden = !L; if (!L) return;
     const t = L.type, isLine = t === 'line' || t === 'arrow', isText = t === 'text', isImg = t === 'image';
-    szS.hidden = isText; fsS.hidden = !isText; rdS.hidden = !(t === 'rect' || isImg); fitRow.hidden = !isImg; fillRow.hidden = isImg || isLine; swS.hidden = false; strokeRow.hidden = isLine ? false : false;
+    epWrap.hidden = !lyEPok(L); if (S.lyEP && (S.lyEP !== L.id || !L.pts)) { S.lyEP = null; S.lyPt = -1; } epTools.hidden = epHint.hidden = S.lyEP !== L.id; epBtn.querySelector('span').textContent = S.lyEP === L.id ? 'Done editing points' : 'Edit points';
+    phWrap.hidden = !isImg; if (S.lyCrop && (S.lyCrop !== L.id || !isImg)) S.lyCrop = null; cropBtn.querySelector('span').textContent = S.lyCrop ? 'Done cropping' : 'Crop on the photo';
+    szS.hidden = isText; fsS.hidden = !isText; rdS.hidden = !((t === 'rect' || isImg) && !L.pts); fitRow.hidden = !isImg; fillRow.hidden = isImg || isLine; swS.hidden = false; strokeRow.hidden = isLine ? false : false;
     swS.querySelector('label').textContent = isLine ? 'Thickness' : isText ? 'Outline' : 'Stroke size'; txWrap.hidden = !isText; foRow.hidden = !isText;
     if (isText && document.activeElement !== ta) ta.value = L.t; if (isText) fo.value = L.font;
-    [opS, rotS, szS, fsS, rdS, swS].forEach(s => s.sync && s.sync());
+    [opS, rotS, szS, fsS, rdS, swS, ...cropS, ...adjS].forEach(s => s.sync && s.sync());
   });
   syncers.push(() => { const m = $('#ly-count'); if (m) m.textContent = LYS().length ? String(LYS().length) : ''; });
 }
@@ -9458,6 +9662,9 @@ function openMenu() {
     it('split', S.splitOn ? 'Hide before / after split' : 'Before / after split', () => setSplit(!S.splitOn)); it('clip', S.clip ? 'Hide clipping warnings' : 'Clipping warnings', () => setClip(S.clip ? 0 : 3));
     it('one', S.zoom == null ? 'Zoom to 100%' : 'Zoom to fit', () => S.zoom == null ? zoom100() : zoomFit());
   }
+  sep();
+  [['simple', 'Open in Simple'], ['pro', 'Open in Pro']].forEach(([id, label]) => { const on = modeDefault() === id, b = it('check', label, () => { store.set('modeDefault', id); toast((id === 'simple' ? 'Simple' : 'Pro') + ' will open first from now on. You can still switch any time.', 3200); }, 'm-def-' + id); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.setAttribute('role', 'menuitemradio'); b.querySelector('svg').style.opacity = on ? '1' : '0'; if (on) b.style.color = 'var(--t1)'; });
+  sep();
   it('sound', SFX.on ? 'Sound off' : 'Sound on', () => setSound(!SFX.on));
   it('contrast', appEl.dataset.theme === 'light' ? 'Dark theme' : 'Light theme', () => setTheme(appEl.dataset.theme === 'light' ? 'dark' : 'light'));
   it('link', 'Share the recipe', openShare); if (!ph) it('keys', 'Keyboard shortcuts', openKeys); it('info', 'About', openAbout);
@@ -9467,7 +9674,7 @@ function setTheme(t) { appEl.dataset.theme = t === 'light' ? 'light' : 'dark'; s
 function boot() {
   setTheme(store.get('theme', 'dark'));
   buildLeft(); buildDevelop(); buildMasks(); buildGeo(); buildFrameSection(); buildLayersSection(); buildTabs(); buildSimple(); wire();
-  setMode(store.get('mode', isPhone() ? 'simple' : 'pro'), true);
+  setMode(modeDefault(), true);
   if (!GL) { document.querySelectorAll('[data-gl]').forEach(e => { e.hidden = true; }); appEl.querySelectorAll('#g-tools [data-tool="brush"],#g-tools [data-tool="linear"],#g-tools [data-tool="radial"],#b-clip,#b-one').forEach(b => { b.hidden = true; }); }
   const tb = performance.now();
   // the three sample photographs decode first (a few tens of ms); the procedural scenes are only a fallback and a test fixture
@@ -9484,7 +9691,9 @@ function boot() {
   // outside claude.ai there is no downloads capability: save with an ordinary file download
   if (!window.claude && !S.downloads) S.downloads = { save: async req => { const u = URL.createObjectURL(req.data), a = document.createElement('a'); a.href = u; a.download = req.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return { status: 'saved' }; } };
   // the splash
-  { const sp = document.getElementById('splash'); if (sp) { const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; const go = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 900); }; setTimeout(go, rm ? 600 : 2700); sp.addEventListener('pointerdown', go); } }
+  { const sp = document.getElementById('splash'); if (sp) { const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; const go = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 800); }; let started = false, minDone = false, rdy = false; const tryGo = () => { if (minDone && rdy) go(); };
+    requestAnimationFrame(() => requestAnimationFrame(() => { started = true; setTimeout(() => { minDone = true; tryGo(); }, rm ? 500 : 2100); }));
+    ready.then(() => { rdy = true; tryGo(); }, () => { rdy = true; tryGo(); }); setTimeout(go, 6000); sp.addEventListener('pointerdown', () => { if (started) go(); }); } }
   const cl = window.claude;
   if (cl && typeof cl.use === 'function') {
     try { cl.use('sample').then(s => { if (s && !S.sample) { S.sample = s; showAsk(true); } }, () => {}); } catch (e) {}
