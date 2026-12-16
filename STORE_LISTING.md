@@ -14,7 +14,7 @@ Horatio is a photo studio for Windows that keeps everything on your computer.
 - Library: import photos, rate, label, sort into albums, rename and save projects inside the app.
 - Develop: exposure, contrast, highlights, shadows, whites, blacks, colour, vibrance, curves, grain, vignette and more, with before/after.
 - Masks: brush, linear and radial masks, sky and subject selection.
-- Layers: text, shapes, photo layers with crop and adjustments, and Edit points to reshape any shape.
+- Layers: text with 14 typefaces and ready-made styles, shapes, photo layers with crop and adjustments, and Edit points to reshape any shape.
 - Looks and light leaks: presets, saved looks and film-style effects.
 - Simple and Pro modes: a calm, quick editor or the full set of controls. Ultra is coming soon.
 - Backup: Export and Import your whole library in one file.
@@ -23,8 +23,9 @@ Horatio is a photo studio for Windows that keeps everything on your computer.
 
 ## What's new in this version
 - Export and Import library backup.
-- Ultra mode placeholder, animated logo and wordmark.
-- Faster start: opens straight to your Library.
+- 14 typefaces and 14 one-tap text styles, a refined colour picker with eyedropper, and a quick typeface list.
+- Colour grading wheels now always draw.
+- Fonts are built in, so everything works offline.
 
 ## Keywords
 photo editor, photo studio, RAW, develop, layers, retouch, thumbnails, banners
