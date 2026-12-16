@@ -9,9 +9,9 @@ Every push builds it automatically on GitHub:
    - **Horatio-Windows-ARM64**: Snapdragon / ARM laptops (Surface Pro X, Copilot+ PCs and similar)
    - **Horatio-Windows-x64**: normal Intel and AMD laptops
    
-   Each has `Horatio-Setup-1.1.0-<arch>.exe` (installer) and `Horatio-Portable-1.1.0-<arch>.exe` (one file, no install).
+   Each has `Horatio-Setup-1.2.0-<arch>.exe` (installer) and `Horatio-Portable-1.2.0-<arch>.exe` (one file, no install).
 
-Tag a version (`git tag v1.1.0 && git push --tags`) and the same files are attached to a GitHub Release.
+Tag a version (`git tag v1.2.0 && git push --tags`) and the same files are attached to a GitHub Release.
 
 ## Run it from source
 ```
