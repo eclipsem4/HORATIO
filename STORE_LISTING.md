@@ -24,6 +24,7 @@ Horatio is a photo studio for Windows that keeps everything on your computer.
 ## What's new in this version
 - Export and Import library backup.
 - 22 typefaces and 24 one-tap text styles with glow, gradient and letter spacing, a refined colour picker with eyedropper, and a quick typeface list.
+- Text styles open from a slim bar, and the typeface list is also in the Frame section.
 - Colour grading wheels now always draw.
 - Fonts are built in, so everything works offline.
 

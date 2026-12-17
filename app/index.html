@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* the Windows app has no Claude connection: hide those controls */#ask,#b-claude,#ghosttip,#crit,#ask-point,#cta,.laskw,[data-claude]{display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/* the Windows app has no the assistant connection: hide those controls */#ask,#b-claude,#ghosttip,#crit,#ask-point,#cta,.laskw,[data-claude]{display:none!important}</style></head><body>
 <title>Horatio - Photo studio</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='t' x1='14' y1='0' x2='50' y2='0' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%2318181b'/><stop offset='.5' stop-color='%238c8a86'/><stop offset='1' stop-color='%23f6f3ec'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='%230c0c0e'/><circle cx='32' cy='32' r='24' fill='none' stroke='%23f6f3ec' stroke-width='2'/><circle cx='32' cy='32' r='16.5' fill='url(%23t)'/><circle cx='49' cy='15' r='3' fill='%23f0b45c'/></svg>">
@@ -65,6 +65,21 @@
 @media (prefers-reduced-motion:reduce){.brand span{animation:none;background:none;color:var(--t1);-webkit-text-fill-color:currentColor}}
 
 .tsty{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+
+.tsty-box{margin:6px 0 4px}
+.tsty-h{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border-radius:10px;background:var(--bg0);border:1px solid var(--ln2);color:var(--t2);font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.tsty-h:hover{border-color:rgba(240,180,92,.55);color:var(--t1)}
+.tsty-h em{margin-left:auto;font:500 10px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--t3);font-style:normal}
+.tsty-h svg{width:13px;height:13px;flex:none;transform:rotate(-90deg);transition:transform .28s cubic-bezier(.2,.8,.2,1);animation:tstyNudge 2.6s ease-in-out 1.2s infinite}
+.tsty-box.open .tsty-h{color:var(--t1);border-color:rgba(240,180,92,.4)}
+.tsty-box.open .tsty-h svg{transform:rotate(0);animation:none}
+@keyframes tstyNudge{0%,60%,100%{translate:0 0}72%{translate:3px 0}84%{translate:0 0}92%{translate:2px 0}}
+.tsty-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1)}
+.tsty-w.open{grid-template-rows:1fr}
+.tsty-w>div{overflow:hidden;min-height:0;opacity:0;transition:opacity .25s ease .05s}
+.tsty-w.open>div{opacity:1}
+.tsty-w .tsty{margin:8px 0 4px}
+@media (prefers-reduced-motion:reduce){.tsty-h svg{animation:none}.tsty-w,.tsty-w>div{transition:none}}
 .tsty-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 5px;border-radius:10px;background:linear-gradient(160deg,#242426,#171718);border:1px solid rgba(255,255,255,.07);cursor:pointer;min-width:0;transition:transform .14s,border-color .14s,background .14s}
 .tsty-b:hover{transform:translateY(-1px);border-color:rgba(240,180,92,.55)}
 .tsty-a{font-size:24px;line-height:1.1;white-space:nowrap}
@@ -72,7 +87,7 @@
 #app[data-theme="light"] .tsty-b{background:linear-gradient(160deg,#4a4a4c,#2c2c2e)}
 .fpk{position:relative;width:100%}
 .fpk-b{width:100%;height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border-radius:9px;background:var(--bg0);border:1px solid var(--ln2);color:var(--t1);cursor:pointer;transition:border-color .14s}
-.fpk-b:hover{border-color:var(--ln3)}.fpk-b svg{width:12px;height:12px;opacity:.6;transform:rotate(90deg);flex:none}
+.fpk-b:hover{border-color:var(--ln3)}.fpk-b svg{width:12px;height:12px;opacity:.6;flex:none}
 .fpk-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .fpk-pop{position:fixed;z-index:3600;max-height:300px;overflow:auto;padding:6px;border-radius:14px;background:rgba(24,24,26,.94);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 50px rgba(0,0,0,.55);animation:hcpIn .16s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
 .fpk-i{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 10px;border-radius:9px;color:#eee;cursor:pointer;text-align:left}
@@ -1069,7 +1084,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
   .lside{max-height:32vh;overflow-y:auto;padding:8px var(--gutr) 8px var(--gut);border-bottom:1px solid var(--ln)}
   .ls-root .ls-tree{display:none}
 }
-/* Claude's result: always one line, docked at the bottom edge; details in a sheet */
+/* the assistant's result: always one line, docked at the bottom edge; details in a sheet */
 #ask-head{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
 #ask.res #ask-head{display:block}
 #ask.res #ask-tx,#ask.res .steps{display:none!important}
@@ -1309,7 +1324,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
         <div id="cta" hidden></div>
         <div class="hud" id="hint" hidden></div>
         <div id="ask" hidden>
-          <div class="in"><button class="ib" id="ask-point" aria-label="Point at something in the photo, then ask" data-tip="Point, then ask"><svg class="i"><use href="#i-target"/></svg></button><input id="ask-in" type="text" placeholder="Ask Claude to retouch this photo" autocomplete="off" enterkeyhint="send" maxlength="400">
+          <div class="in"><button class="ib" id="ask-point" aria-label="Point at something in the photo, then ask" data-tip="Point, then ask"><svg class="i"><use href="#i-target"/></svg></button><input id="ask-in" type="text" placeholder="Ask the assistant to retouch this photo" autocomplete="off" enterkeyhint="send" maxlength="400">
             <button class="ib" id="ask-go" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></div>
           <div class="sug" id="ask-sug" hidden></div>
           <div class="priv" id="ask-priv" hidden></div>
@@ -1320,7 +1335,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
         <div id="lookname"><b></b><span></span></div>
         <div id="readout" hidden></div>
         <div id="badge"></div>
-        <button id="b-claude" type="button" aria-expanded="false" aria-controls="ask" hidden><svg class="i"><use href="#i-sparkle"/></svg><span>Claude</span><i class="gdot" hidden></i></button><button id="ghosttip" type="button" hidden></button><div id="crit" hidden></div>
+        <button id="b-claude" type="button" aria-expanded="false" aria-controls="ask" hidden><svg class="i"><use href="#i-sparkle"/></svg><span>the assistant</span><i class="gdot" hidden></i></button><button id="ghosttip" type="button" hidden></button><div id="crit" hidden></div>
         <div id="invite" hidden></div>
         <div id="cullhud" hidden></div>
       </div>
@@ -2929,7 +2944,7 @@ function recipeDiff(P) { // only what differs from the defaults; painted masks a
   return JSON.parse(JSON.stringify(d, (k, v) => typeof v === 'number' ? rnd(v) : v));
 }
 function encodeRecipe(P) { return b62enc(new TextEncoder().encode(JSON.stringify(recipeDiff(P)))); }
-// Validate anything that arrives from outside (a link, Claude, storage) against the schema; unknown keys are dropped.
+// Validate anything that arrives from outside (a link, the assistant, storage) against the schema; unknown keys are dropped.
 function sanitizeRecipe(d, base) {
   const P = base ? cloneP(base) : newP(); if (!d || typeof d !== 'object') return P;
   const num = (v, lo, hi, def) => { v = Number(v); return Number.isFinite(v) ? clamp(v, lo, hi) : def; };
@@ -3442,7 +3457,7 @@ function persist() {
 }
 const fmtVal = (k, v) => { const d = rangeOf(k)[3]; const s = d ? v.toFixed(d) : String(Math.round(v)); return (v > 0 && rangeOf(k)[0] < 0 ? '+' : '') + s; };
 
-// ---- tweens: sliders that move by themselves (Auto, Claude, paste, looks) ----------------
+// ---- tweens: sliders that move by themselves (Auto, the assistant, paste, looks) ----------------
 let tweens = [];
 function tweenTo(target, ms) { // target: partial recipe of numeric leaves; resolves when done
   cancelTweens(true);
@@ -4664,7 +4679,7 @@ function buildLeft() {
   const pb = el('button', 'btn ln', 'Save'); pb.type = 'button';
   const save = () => { const name = pin.value.trim() || 'Preset ' + (S.presets.length + 1); const d = recipeDiff(P); delete d.geo; delete d.masks; delete d.spots; delete d.frame; delete d.text; S.presets.push({ name, P: d, group: (pgrp.value || '').trim().slice(0, 24) }); store.set('presets', S.presets); pin.value = ''; renderPresets(); toast('Preset saved'); };
   pb.onclick = save; pin.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') save(); });
-  const nmB = ibtn('sparkle', 'Let Claude name it', () => suggestPresetName(pin)); nmB.dataset.claude = '1'; nmB.hidden = !S.sample; nmB.id = 'preset-ai';
+  const nmB = ibtn('sparkle', 'Let the assistant name it', () => suggestPresetName(pin)); nmB.dataset.claude = '1'; nmB.hidden = !S.sample; nmB.id = 'preset-ai';
   f.append(pin, nmB, pb); b.appendChild(f);
   const fg2 = el('div', 'field'), pgrp = el('input'); pgrp.type = 'text'; pgrp.id = 'preset-group'; pgrp.placeholder = 'Group (optional)'; pgrp.maxLength = 24; pgrp.addEventListener('keydown', e => e.stopPropagation()); fg2.appendChild(pgrp); b.appendChild(fg2);
   const fg3 = el('div', 'field'), pimp = el('input'); pimp.type = 'text'; pimp.id = 'preset-import'; pimp.placeholder = 'Paste a preset link to import it'; pimp.maxLength = 4000;
@@ -4991,7 +5006,7 @@ function buildLookPane(host) {
   requestAnimationFrame(() => { SL.pos = Math.max(0, SL.looks.findIndex(L => L.id === P.look)); layoutStrip(); });
   return pane;
 }
-// (re)build the cells: Claude's looks for this photo first when there are any, then the families, then "From a photo"
+// (re)build the cells: the assistant's looks for this photo first when there are any, then the families, then "From a photo"
 function buildCells() {
   const looks = stripLooks(), CW = SL.CW, tr = SL.track;
   SL.cells.forEach(c => c.el.remove()); SL.labs.forEach(l => l.remove()); if (SL.ref) SL.ref.remove();
@@ -5412,9 +5427,13 @@ function buildFramePane(host) {
   const del = el('button', 'chip'); del.type = 'button'; del.appendChild(icon('trash')); del.setAttribute('aria-label', 'Delete text'); del.onclick = () => { if (S.textSel >= 0) { P.text.splice(S.textSel, 1); S.textSel = P.text.length - 1; if (S.textSel < 0) S.fsub = 'style'; syncFrameSub(); schedule(); commit('Text removed'); } };
   r1.append(inp, add, del);
   const r2 = el('div', 'srow');
-  TEXT_FONTS.forEach(([id, name, css]) => { const b = el('button', 'chip', name); b.type = 'button'; b.style.font = css.replace('{s}', '13').replace(/^italic /, 'italic '); b.onclick = () => { const t = P.text[S.textSel]; if (t) { t.font = id; schedule(); syncAll(); commit('Typeface ' + name); } }; syncers.push(() => b.classList.toggle('on', !!P.text[S.textSel] && P.text[S.textSel].font === id)); r2.appendChild(b); });
+  { const fsel = el('select'); TEXT_FONTS.forEach(([id, n]) => { const o = el('option', null, n); o.value = id; fsel.appendChild(o); });
+    fsel.onchange = () => { const t = P.text[S.textSel]; if (t) { t.font = fsel.value; schedule(); syncAll(); commit('Typeface ' + fsel.value); try { document.fonts.load(fontFor(t, 40), t.t || 'A').then(() => schedule()); } catch (e) {} } };
+    const fpw = fontPick(fsel); fpw.style.flex = '1 1 100%'; r2.appendChild(fpw);
+    syncers.push(() => { const t = P.text[S.textSel]; if (t) { fsel.value = t.font; fsel.sync && fsel.sync(); } }); }
   ['#ffffff', '#111111', '#f1e4c8', '#ff8a3a'].forEach(c => { const b = el('button', 'sw'); b.type = 'button'; b.style.cssText = 'width:24px;height:24px;background:' + c; b.setAttribute('aria-label', 'Text colour ' + c); b.onclick = () => { const t = P.text[S.textSel]; if (t) { t.color = c; schedule(); syncAll(); commit('Text colour'); } }; syncers.push(() => b.classList.toggle('on', !!P.text[S.textSel] && P.text[S.textSel].color === c)); r2.appendChild(b); });
-  te.append(r1, r2);
+  const frStyles = styleBox(S2 => { const t = P.text[S.textSel]; if (!t) return; t.font = S2.font; t.color = S2.fill; t.ls = Math.min(0.6, S2.ls); schedule(); syncAll(); commit('Text style: ' + S2.nm); try { document.fonts.load(fontFor(t, 40), t.t || 'A').then(() => schedule()); } catch (e) {} });
+  te.append(r1, r2, frStyles);
   const tsz = dial({ label: 'Text size', min: 2, max: 30, step: 0.5, def: 7, span: 20, tick: 0.5, major: 5, detents: [7], get: () => P.text[S.textSel] ? P.text[S.textSel].size : 7, set: v => { const t = P.text[S.textSel]; if (t) { t.size = v; schedule(); } }, fmt: v => v.toFixed(1) });
   function syncFrameSub() {
     const txt = S.fsub === 'text' && P.text.length; te.hidden = !txt; sr.hidden = !!txt; tsz.hidden = !txt;
@@ -5908,7 +5927,7 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && $('#reward')) { dropReward(); return; }
   if (!typing && !mod && e.key === '/') { e.preventDefault(); toggleClaude(); return; }
   if (!typing && !mod && (e.key === 'k' || e.key === 'K') && appEl.dataset.mode === 'simple') { e.preventDefault(); toggleClaude(); return; }   // in Pro, K stays the brush (the Lightroom key)
-  if (e.key === 'Escape' && (askShown() || !$('#cap').hidden)) { askDismiss(); cap(null); if (S.claudeOpen) toggleClaude(false); return; }   // Escape puts every Claude surface away
+  if (e.key === 'Escape' && (askShown() || !$('#cap').hidden)) { askDismiss(); cap(null); if (S.claudeOpen) toggleClaude(false); return; }   // Escape puts every the assistant surface away
   if (e.key === 'Escape' && S.claudeOpen && S.sample && !typing) { toggleClaude(false); return; }
   if (mod && k === 'z') { if (typing) return; e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { if (typing) return; e.preventDefault(); redo(); return; }
@@ -6265,10 +6284,10 @@ function drawSteer(x) {
 // the first time a look is on in Simple, say once that the photo itself steers it
 syncers.push(() => { if (P.look !== 'none' && appEl.dataset.mode === 'simple' && S.stool === 'looks' && !S.intro && !$('#invite:not([hidden])') && !store.get('steerHint', false)) { store.set('steerHint', true); setTimeout(() => hint('Drag on the photo to steer the look: sideways strength, up and down ' + moodOf(lookById(P.look)).up.toLowerCase() + ' or ' + moodOf(lookById(P.look)).down.toLowerCase(), 3600), 900); } });
 // ============================================================================
-// Claude where a human editor would want a second pair of eyes, and the
-// classical machinery under it that works without Claude:
+// the assistant where a human editor would want a second pair of eyes, and the
+// classical machinery under it that works without the assistant:
 //  - growRegion: edge-aware selection grown from seed points (geodesic
-//    distance in OKLab, guided-filter edges). Claude supplies the seeds from a
+//    distance in OKLab, guided-filter edges). the assistant supplies the seeds from a
 //    small rendition ("the red car"), or you tap the object yourself.
 //  - lookTransfer: the grade of a reference photo, measured statistically and
 //    written into the recipe (curve, grading wheels, colour mixer, grain).
@@ -6278,17 +6297,17 @@ syncers.push(() => { if (P.look !== 'none' && appEl.dataset.mode === 'simple' &&
 const CL = { cool: 0, busy: false };
 const claudeOK = () => !!S.sample;
 function syncClaudeUI() { document.querySelectorAll('[data-claude]').forEach(e => { e.hidden = !S.sample; });
-  const b = $('#b-claude'); if (b) { b.querySelector('span').textContent = S.sample ? 'Claude' : 'Fix it'; b.title = S.sample ? 'Claude: fix it, versions, ideas, or ask (/)' : 'Fix it: an automatic edit worked out here, without Claude'; b.setAttribute('aria-label', S.sample ? 'Claude' : 'Fix it (automatic, without Claude)'); } }
+  const b = $('#b-claude'); if (b) { b.querySelector('span').textContent = S.sample ? 'the assistant' : 'Fix it'; b.title = S.sample ? 'the assistant: fix it, versions, ideas, or ask (/)' : 'Fix it: an automatic edit worked out here'; b.setAttribute('aria-label', S.sample ? 'the assistant' : 'Fix it (automatic)'); } }
 const CL_ERR = {
-  rate_limited: 'Claude is busy for this view. Give it a moment, then try again.',
-  refused: 'Claude would not do that one.',
+  rate_limited: 'the assistant is busy for this view. Give it a moment, then try again.',
+  refused: 'the assistant would not do that one.',
   prompt_too_large: 'That was too much to send in one go.',
   image_rejected: 'That image could not be sent.',
-  images_unavailable: 'This view cannot send images to Claude.',
-  invalid_json: 'Claude’s answer was not usable. Try again.',
-  session_expired: 'Your Claude session has expired. Reload to sign in again.',
-  empty_completion: 'Claude sent an empty answer. Try again.',
-  upstream_error: 'Claude is not answering right now. Try again in a moment.'
+  images_unavailable: 'This view cannot send images to the assistant.',
+  invalid_json: 'the assistant’s answer was not usable. Try again.',
+  session_expired: 'Your the assistant session has expired. Reload to sign in again.',
+  empty_completion: 'the assistant sent an empty answer. Try again.',
+  upstream_error: 'the assistant is not answering right now. Try again in a moment.'
 };
 // one guarded call: limits check for images, a cool-down after rate limits, absence handled once
 async function claudeJSON(prompt, o) {
@@ -6305,13 +6324,13 @@ async function claudeJSON(prompt, o) {
   try { return await sample.json(prompt, opts); }
   catch (e) {
     const code = e && e.code;
-    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { S.sample = null; showAsk(false); syncClaudeUI(); toast('Claude is not available here. Everything else still works.', 3400); }
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { S.sample = null; showAsk(false); syncClaudeUI(); toast('the assistant is not available here. Everything else still works.', 3400); }
     if (code === 'rate_limited') CL.cool = Date.now() + 20000;
     throw e;
   }
 }
 const clMsg = e => (e && e.code === 'cancelled') ? 'Stopped.' : (CL_ERR[e && e.code] || CL_ERR.upstream_error);
-const sendNote = long => 'A ' + long + ' px copy of this photo is sent to Claude. The original stays on this device.';
+const sendNote = long => 'A ' + long + ' px copy of this photo is sent to the assistant. The original stays on this device.';
 const P1000 = v => clamp(Number(v) / 1000, 0, 1);
 
 // ---- edge-aware region growing ---------------------------------------------------------------------
@@ -6395,14 +6414,14 @@ function placeGrown(r, name, adj) {
     step();
   });
 }
-// tap an object (no Claude): one seed where you tap, the border as background
+// tap an object (no the assistant): one seed where you tap, the border as background
 function objectAt(u, v) {
   if (!GL) return; const s = outToSrc(u, v), r = growRegion(S.cur, [s], [], null);
   if (r.cover < 0.004 || r.cover > 0.92) { toast('Could not find a clear object there. Try the middle of it.'); return; }
   placeGrown(r, 'Object').then(() => toast('Selected ' + Math.round(r.cover * 100) + '% of the frame. Paint or erase to refine it.', 2800));
   setTool('view');
 }
-// select by description: Claude looks at a 512 px rendition and returns boxes and points on it
+// select by description: the assistant looks at a 512 px rendition and returns boxes and points on it
 async function selectByDescription(desc, ui) {
   desc = String(desc || '').trim().slice(0, 120); if (!desc || !S.cur || !GL) return null;
   const say = t => { if (ui) ui(t); };
@@ -6414,7 +6433,7 @@ async function selectByDescription(desc, ui) {
       + 'Reply with only JSON: {"found": true or false, "label": "two or three words naming what you selected", "boxes": [[x0, y0, x1, y1]], "inside": [[x, y]], "outside": [[x, y]], "polygon": [[x, y]]}. polygon is optional: an outline of the main instance, 6 to 24 points.\n'
       + 'Coordinates are 0..1000 across the width and down the height, origin top-left. boxes: a tight box around each instance (at most 4). inside: 3 to 8 points clearly on the thing, spread over its parts. outside: 2 to 6 points just beside it that are NOT part of it. If it is not in the photo, found is false and the lists are empty.', { images: blob });
   } catch (e) { say(clMsg(e)); return null; }
-  if (!data || typeof data !== 'object' || data.found === false) { say('Claude did not find ' + desc + ' in this photo.'); return null; }
+  if (!data || typeof data !== 'object' || data.found === false) { say('the assistant did not find ' + desc + ' in this photo.'); return null; }
   const pts = a => (Array.isArray(a) ? a : []).filter(p => Array.isArray(p) && p.length >= 2 && p.every(v => Number.isFinite(Number(v)))).slice(0, 10).map(p => outToSrc(P1000(p[0]), P1000(p[1])));
   const boxes = (Array.isArray(data.boxes) ? data.boxes : []).filter(b => Array.isArray(b) && b.length >= 4 && b.every(v => Number.isFinite(Number(v)))).slice(0, 4).map(b => {
     const a = outToSrc(P1000(Math.min(b[0], b[2])), P1000(Math.min(b[1], b[3]))), c = outToSrc(P1000(Math.max(b[0], b[2])), P1000(Math.max(b[1], b[3])));
@@ -6427,7 +6446,7 @@ async function selectByDescription(desc, ui) {
     const inside = (u, v) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > v) !== (yj > v) && u < (xj - xi) * (v - yi) / (yj - yi + 1e-9) + xi) c = !c; } return c; };
     for (let k = 0; k < 64 && fg.length < 12; k++) { const u = bx[0] + (bx[2] - bx[0]) * ((k % 8) + 0.5) / 8, v = bx[1] + (bx[3] - bx[1]) * (Math.floor(k / 8) + 0.5) / 8; if (inside(u, v) && [[0.02, 0], [-0.02, 0], [0, 0.02], [0, -0.02]].every(([du, dv]) => inside(u + du, v + dv))) fg.push([u, v]); }
   }
-  if (!fg.length && !boxes.length) { say('Claude’s answer had no usable points.'); return null; }
+  if (!fg.length && !boxes.length) { say('the assistant’s answer had no usable points.'); return null; }
   const r = growRegion(S.cur, fg, bg, boxes);
   if (r.cover < 0.002) { say('The selection came out empty. Try describing it differently.'); return null; }
   const label = typeof data.label === 'string' && data.label.trim() ? data.label.trim().slice(0, 32) : desc.slice(0, 32);
@@ -6491,7 +6510,7 @@ async function applyReference(file, ui) {
   __last.reference = { recipe: d };
   return { recipe: d, refCanvas: ref.canvas, ref: ref.st };
 }
-// Claude names and describes the look (or a plain fallback name without Claude)
+// the assistant names and describes the look (or a plain fallback name without the assistant)
 async function nameLook(refCanvas, d) {
   const fallback = () => { const warm = d.grade.mid[1] > 6 && (d.grade.mid[0] < 110 || d.grade.mid[0] > 320), cool = d.grade.mid[1] > 6 && d.grade.mid[0] > 160 && d.grade.mid[0] < 290, faded = d.curve.rgb[0][1] > 0.05; return { name: (d.saturation === -100 ? 'Mono' : warm ? 'Warm' : cool ? 'Cool' : 'Matched') + (faded ? ' matte' : '') + ' look', description: '' }; };
   if (!S.sample) return fallback();
@@ -6515,10 +6534,10 @@ function openReference() {
     const hi0 = S.cur.hi, r = await applyReference(f, t => { msg.textContent = t; });
     if (!r) return;
     r.refCanvas.style.cssText = 'width:100%;height:auto;display:block;border-radius:4px'; cvHost.appendChild(r.refCanvas);
-    msg.textContent = 'Tone curve, grading wheels, colour mixer, grain and vignette were measured from the reference and set here.' + (S.sample ? ' Asking Claude to name it… (the small reference image is sent; your photo is not)' : '');
+    msg.textContent = 'Tone curve, grading wheels, colour mixer, grain and vignette were measured from the reference and set here.' + (S.sample ? ' Asking the assistant to name it… (the small reference image is sent; your photo is not)' : '');
     undoB.onclick = () => { goHist(hi0); closeDialog(); };
     const n = await nameLook(r.refCanvas, r.recipe); nm.value = n.name; desc.textContent = n.description || ''; save.disabled = false;
-    msg.textContent = 'Tone curve, grading wheels, colour mixer, grain and vignette were measured from the reference and set here.' + (n.byClaude ? ' Named by Claude.' : n.err ? ' ' + n.err : '');
+    msg.textContent = 'Tone curve, grading wheels, colour mixer, grain and vignette were measured from the reference and set here.' + (n.byClaude ? ' Named by the assistant.' : n.err ? ' ' + n.err : '');
     save.onclick = () => { const d = recipeDiff(P); delete d.geo; delete d.masks; delete d.spots; delete d.frame; delete d.text; S.presets.push({ name: nm.value.trim() || n.name, P: d, group: 'From references', note: n.description || '' }); store.set('presets', S.presets); renderPresets(); closeDialog(); toast('Saved: ' + (nm.value.trim() || n.name)); };
   });
 }
@@ -6526,7 +6545,7 @@ function openReference() {
 // ---- critique: two or three concrete suggestions, each a one-tap card ----------------------------------
 async function critique(host) {
   if (!S.sample || CL.busy) return; CL.busy = true;
-  host.hidden = false; host.textContent = ''; const st = el('div', 'crit-st', 'Claude is looking…'); const pv = el('div', 'crit-pv', sendNote(640)); host.append(st, pv);
+  host.hidden = false; host.textContent = ''; const st = el('div', 'crit-st', 'the assistant is looking…'); const pv = el('div', 'crit-pv', sendNote(640)); host.append(st, pv);
   const ctl = new AbortController(); const stop = el('button', 'chip', 'Stop'); stop.type = 'button'; stop.onclick = () => ctl.abort(); host.appendChild(stop);
   try {
     const blob = await renditionBlob(640);
@@ -6535,7 +6554,7 @@ async function critique(host) {
       + 'Reply with only JSON: [{"title": "at most 5 words", "why": "one sentence about this photo", "change": {"slider": absolute value, ...}}]. Use 1 to 4 sliders per suggestion.', { images: blob, signal: ctl.signal });
     const list = (Array.isArray(data) ? data : data && Array.isArray(data.suggestions) ? data.suggestions : []).slice(0, 3);
     host.textContent = '';
-    if (!list.length) { host.appendChild(el('div', 'crit-st', 'Claude had no suggestions this time.')); }
+    if (!list.length) { host.appendChild(el('div', 'crit-st', 'the assistant had no suggestions this time.')); }
     list.forEach((s, i) => {
       const ch = sanitizeChange(s && s.change); const keys = Object.keys(ch); if (!keys.length) return;
       const c = el('button', 'crit'); c.type = 'button'; c.dataset.i = i;
@@ -6556,7 +6575,7 @@ function sanitizeChange(c) {
 }
 const fmtChange = (k, v) => k === 'look' ? lookById(v).name : fmtVal(k, v);
 
-// ---- culling: the page measures sharpness and exposure, Claude judges moments and composition ------------
+// ---- culling: the page measures sharpness and exposure, the assistant judges moments and composition ------------
 const cullAvailable = () => !!S.sample;
 async function sharpExpo(img) {
   const blob = img.lib.thumb0; if (!blob) return { sharp: 0, expo: 0 };
@@ -6576,7 +6595,7 @@ async function cullDialog(list) {
   openDialog('Suggest picks', b, ft);
   const m = []; for (const img of list) m.push(await sharpExpo(img));
   const smax = Math.max(1e-6, ...m.map(v => v.sharp));
-  msg.textContent = 'Sending ' + list.length + ' tiny copies (256 px) to Claude to judge expression and composition. The originals stay on this device.';
+  msg.textContent = 'Sending ' + list.length + ' tiny copies (256 px) to the assistant to judge expression and composition. The originals stay on this device.';
   const blobs = []; for (const img of list) { const bm = await createImageBitmap(img.lib.thumb || img.lib.thumb0); const c = smallCanvas(bm, bm.width, bm.height, 256); if (bm.close) bm.close(); blobs.push(await blobOf(c, 0.8)); }
   let judged = null;
   try {
@@ -6588,15 +6607,15 @@ async function cullDialog(list) {
   } catch (e) { msg.textContent = clMsg(e) + ' Ranking by the page’s own measurements only.'; }
   const rows = list.map((img, i) => { const j = Array.isArray(judged) ? judged.find(x => x && Number(x.image) === i + 1) : null; const cs = j ? clamp(Number(j.score) / 10, 0, 1) : null; const tech = 0.5 * (m[i].sharp / smax) + 0.5 * m[i].expo; return { img, tech, cs, note: j && typeof j.note === 'string' ? j.note.slice(0, 80) : '', score: cs == null ? tech : 0.6 * cs + 0.4 * tech }; }).sort((a, b) => b.score - a.score);
   const nPick = Math.max(1, Math.round(rows.length / 3));
-  if (judged) msg.textContent = 'Ranked by Claude’s judgement (60%) and the measured sharpness and exposure (40%). The top ' + nPick + ' are suggested.';
-  rows.forEach((r, i) => { const row = el('div', 'cullr' + (i < nPick ? ' pick' : '')), im = el('img'); im.alt = r.img.name; im.src = r.img.lib.url || (r.img.lib.url = URL.createObjectURL(r.img.lib.thumb || r.img.lib.thumb0)); const tx = el('div'); tx.append(el('b', null, r.img.name), el('span', null, (r.note ? r.note + '  ·  ' : '') + 'sharp ' + Math.round(r.tech * 100) + (r.cs != null ? '  ·  Claude ' + Math.round(r.cs * 10) + '/10' : ''))); row.append(el('span', 'num', String(i + 1)), im, tx); out.appendChild(row); });
+  if (judged) msg.textContent = 'Ranked by the assistant’s judgement (60%) and the measured sharpness and exposure (40%). The top ' + nPick + ' are suggested.';
+  rows.forEach((r, i) => { const row = el('div', 'cullr' + (i < nPick ? ' pick' : '')), im = el('img'); im.alt = r.img.name; im.src = r.img.lib.url || (r.img.lib.url = URL.createObjectURL(r.img.lib.thumb || r.img.lib.thumb0)); const tx = el('div'); tx.append(el('b', null, r.img.name), el('span', null, (r.note ? r.note + '  ·  ' : '') + 'sharp ' + Math.round(r.tech * 100) + (r.cs != null ? '  ·  the assistant ' + Math.round(r.cs * 10) + '/10' : ''))); row.append(el('span', 'num', String(i + 1)), im, tx); out.appendChild(row); });
   go.disabled = false; go.onclick = () => { rows.forEach((r, i) => { r.img.lib.flag = i < nPick ? 1 : r.img.lib.flag === 1 ? 0 : r.img.lib.flag; libSave(r.img); libTile(r.img); }); closeDialog(); toast('Flagged ' + nPick + ' as picks'); };
   __last.cull = rows.map(r => ({ name: r.img.name, score: +r.score.toFixed(3), claude: r.cs }));
 }
 
 // ---- alt text and a caption, for export ------------------------------------------------------------------
 async function writeAlt(host, kit) { // alt text and a caption; as a post kit, also the best 4:5 crop
-  if (!S.sample) return; host.textContent = ''; host.hidden = false; const st = el('p', 'note', 'Claude is writing… ' + sendNote(640)); host.appendChild(st); const I = S.cur;
+  if (!S.sample) return; host.textContent = ''; host.hidden = false; const st = el('p', 'note', 'the assistant is writing… ' + sendNote(640)); host.appendChild(st); const I = S.cur;
   try {
     const blob = await renditionBlob(640);
     const r = await claudeJSON('Write for the attached photo: "alt": alt text for a screen reader (one sentence, at most 25 words, what is in the picture and its light, no "image of"), and "caption": a short social caption (at most 12 words, no hashtags, no emoji).' + (kit ? ' Also "crop": where the centre of the best 4:5 portrait crop for a feed post would be, as [x, y] from 0 to 1000 across and down the image.' : '') + '\nReply with only JSON: {"alt": "...", "caption": "..."' + (kit ? ', "crop": [500, 450]' : '') + '}', { images: blob, tier: 'quick' });
@@ -6605,8 +6624,8 @@ async function writeAlt(host, kit) { // alt text and a caption; as a post kit, a
       const cp = el('button', 'chip', 'Copy'); cp.type = 'button'; cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = 'Copied'; } catch (e) { ta.select(); cp.textContent = 'Selected'; } };
       const hd = el('div', 'altr-h'); hd.append(el('span', null, label), cp); row.append(hd, ta); host.appendChild(row); }
     const c = r && Array.isArray(r.crop) && r.crop.length >= 2 ? r.crop.map(Number) : null;
-    if (kit && c && c.every(Number.isFinite) && S.cur === I) { const b = el('button', 'chip'); b.type = 'button'; b.id = 'kit-crop'; b.append(icon('crop'), el('span', null, 'Use Claude’s 4:5 crop'));
-      b.onclick = () => { const g = P.geo; g.aspect = '4:5'; S.cropManual = true; const m = maxCrop(I, g), cx = clamp(c[0] / 1000, 0, 1), cy = clamp(c[1] / 1000, 0, 1); g.crop = fitCrop(I, g, [clamp(cx - m[2] / 2, 0, 1 - m[2]), clamp(cy - m[3] / 2, 0, 1 - m[3]), m[2], m[3]]); syncAll(); invalidate(0); commit('Claude: 4:5 crop'); b.disabled = true; b.lastChild.textContent = 'Cropped to 4:5'; };
+    if (kit && c && c.every(Number.isFinite) && S.cur === I) { const b = el('button', 'chip'); b.type = 'button'; b.id = 'kit-crop'; b.append(icon('crop'), el('span', null, 'Use the assistant’s 4:5 crop'));
+      b.onclick = () => { const g = P.geo; g.aspect = '4:5'; S.cropManual = true; const m = maxCrop(I, g), cx = clamp(c[0] / 1000, 0, 1), cy = clamp(c[1] / 1000, 0, 1); g.crop = fitCrop(I, g, [clamp(cx - m[2] / 2, 0, 1 - m[2]), clamp(cy - m[3] / 2, 0, 1 - m[3]), m[2], m[3]]); syncAll(); invalidate(0); commit('the assistant: 4:5 crop'); b.disabled = true; b.lastChild.textContent = 'Cropped to 4:5'; };
       host.appendChild(b); }
     __last.alt = r;
   } catch (e) { st.textContent = clMsg(e); }
@@ -6614,12 +6633,12 @@ async function writeAlt(host, kit) { // alt text and a caption; as a post kit, a
 // ---- a preset name from the settings alone (quick tier, text only) ---------------------------------------
 async function suggestPresetName(inp) {
   if (!S.sample) return; const d = recipeDiff(P); delete d.geo; delete d.masks; delete d.spots;
-  inp.placeholder = 'Claude is naming it…';
+  inp.placeholder = 'the assistant is naming it…';
   try { const r = await claudeJSON('Name a photo editing preset with these settings (2 or 3 words, evocative, like a mood or a place, no quotes, no brand names): ' + JSON.stringify(d).slice(0, 3000) + '\nReply with only JSON: {"name": "..."}', { tier: 'quick' }); if (r && typeof r.name === 'string' && !inp.value) inp.value = r.name.replace(/["<>]/g, '').trim().slice(0, 32); }
   catch (e) { toast(clMsg(e)); }
   inp.placeholder = 'Preset name';
 }
-// ---- looks Claude makes for this photo: the first cells of the strip, named after what is in it ----------
+// ---- looks the assistant makes for this photo: the first cells of the strip, named after what is in it ----------
 function claudeLookEntry(I, i, v) {
   const base = v.base && LOOKS.find(l => l.id === v.base && !l.mine && l.id !== 'none'), adj = {};
   if (v.values && typeof v.values === 'object') for (const k in v.values) { if (typeof DEF[k] !== 'number' || k === 'fxSeed' || k === 'lookAmt') continue; const n = Number(v.values[k]); if (!Number.isFinite(n)) continue; const r = rangeOf(k); adj[k] = clamp(n, r[0], r[1]); }
@@ -6634,7 +6653,7 @@ function registerClaudeLooks(I) { for (const L of (I && I.claudeLooks) || []) if
 async function claudeLooks() {
   if (!S.sample || CL.busy || !S.cur) return; CL.busy = true; const I = S.cur, ctl = new AbortController(); CL.lookCtl = ctl;
   const b = $('#chip-ideas') || $('#b-claude'); b.classList.add('busy'); endIntro(); hideInvite(true); if (S.stool !== 'looks') setSTool('looks');
-  cap('Claude is looking at this photo…');
+  cap('the assistant is looking at this photo…');
   try {
     const blob = await renditionBlob(640);
     const data = await claudeJSON('You are the colourist inside ' + APP_NAME + ', a photo editor. The attached image is the photo as it is now. Make three looks for this particular photo, each named after something in it (two or three words, like "Harbour Dusk" or "Her Red Coat"), each clearly different in mood.\n'
@@ -6642,7 +6661,7 @@ async function claudeLooks() {
       + 'Keep skin natural. Reply with only JSON: {"looks":[{"name":"...","why":"one short sentence","base":"pacific","values":{"exposure":0.2,"temp":8}}, ... three in all]}', { images: blob, signal: ctl.signal });
     const arr = (data && Array.isArray(data.looks) ? data.looks : Array.isArray(data) ? data : []).slice(0, 3).filter(v => v && typeof v === 'object');
     if (S.cur !== I) return;
-    if (!arr.length) { cap('Claude had no looks for this one.', null, true); return; }
+    if (!arr.length) { cap('the assistant had no looks for this one.', null, true); return; }
     for (const L of I.claudeLooks || []) { const k = LOOKS.indexOf(L); if (k > 0 && P.look !== L.id) { LOOKS.splice(k, 1); dbDel('looks', L.id); } }
     I.claudeLooks = arr.map((v, i) => claudeLookEntry(I, i, v)); registerClaudeLooks(I); persistPhotoLooks(I);   // kept in IndexedDB with the photo
     __last.claudeLooks = I.claudeLooks.map(l => l.name);
@@ -6653,7 +6672,7 @@ async function claudeLooks() {
   finally { CL.busy = false; b.classList.remove('busy'); }
 }
 
-// ---- point and say: tap the photo, then ask ("this, but warmer"); the tapped thing becomes a mask Claude can edit ----
+// ---- point and say: tap the photo, then ask ("this, but warmer"); the tapped thing becomes a mask the assistant can edit ----
 function armPoint() { if (!S.sample || !S.cur || !GL) return; S.pointArm = !S.pointArm; $('#ask-point').classList.toggle('on', S.pointArm); if (S.pointArm) hint(isPhone() ? 'Tap the part of the photo you mean' : 'Click the part of the photo you mean', 3000); }
 viewEl.addEventListener('pointerdown', async e => {
   if (!S.pointArm || e.button || e.target.closest('#ask,#toolbar2,#b-claude,#ghosttip,#crit,#cap')) return; e.stopImmediatePropagation(); e.preventDefault();
@@ -6670,11 +6689,11 @@ function pointNote() { // for the prompt
   const m = S.pointMask, i = m ? P.masks.indexOf(m) : -1; if (i < 0) return '';
   return '\nThe viewer pointed at something in the photo before asking. Mask index ' + i + ' ("Where you pointed") now covers it, with no adjustments yet. When the request says "this", "here" or "it", it means that thing: edit it with update_mask on index ' + i + ' rather than global sliders.\n';
 }
-function pointDone() { const m = S.pointMask; S.pointMask = null; $('#ask-in').placeholder = 'Ask Claude to retouch this photo'; if (!m) return; const i = P.masks.indexOf(m); if (i >= 0 && !Object.values(m.adj).some(v => v)) { P.masks.splice(i, 1); uploaded = []; S.sel = Math.min(S.sel, P.masks.length - 1); syncAll(); invalidate(1); } }
-// ---- one gentle suggestion when nothing has happened for a while (rule-based: it never calls Claude by itself) ----
+function pointDone() { const m = S.pointMask; S.pointMask = null; $('#ask-in').placeholder = 'Ask the assistant to retouch this photo'; if (!m) return; const i = P.masks.indexOf(m); if (i >= 0 && !Object.values(m.adj).some(v => v)) { P.masks.splice(i, 1); uploaded = []; S.sel = Math.min(S.sel, P.masks.length - 1); syncAll(); invalidate(1); } }
+// ---- one gentle suggestion when nothing has happened for a while (rule-based: it never calls the assistant by itself) ----
 let ghostT = 0;
 function ghostClear() { clearTimeout(ghostT); const g = $('#ghosttip'); if (g) { g.hidden = true; g.classList.remove('out'); } const d = document.querySelector('#b-claude .gdot'); if (d) d.hidden = true; }
-// the suggestion sits on the Claude button: a small dot, and one line just above it that fades after 8 s
+// the suggestion sits on the the assistant button: a small dot, and one line just above it that fades after 8 s
 function ghostArm() { ghostClear(); if (!S.cur || appEl.dataset.mode !== 'simple') return; const I = S.cur; if (I.ghosted || I.kind === 'demo') return;
   ghostT = setTimeout(() => { if (S.cur !== I || I.hi > 0 || appEl.dataset.mode !== 'simple' || S.stool !== 'looks' || showBusy || askBusy || S.claudeOpen || !$('#invite').hidden || document.hidden) return; I.ghosted = true;
     const sc = sceneGuess(I.stats), id = sc.night ? 'neon' : sc.backlit ? 'pacific' : I.stats.chroma > 0.06 ? 'goldenhr' : 'verde', L = lookById(id);
@@ -6685,8 +6704,8 @@ function ghostArm() { ghostClear(); if (!S.cur || appEl.dataset.mode !== 'simple
 // ============================================================================
 // S2. Match a vibe: any reference picture (a film still, a feed screenshot) becomes a look tile you keep.
 // The page measures the reference (tone percentiles, per-zone colour, chroma, per-band hue, grain, vignette) and
-// builds a look from it; with Claude, Claude sees the reference and the photo, refines the look with validated
-// slider deltas and names it. Looks you keep, and Claude's looks for a photo, live in IndexedDB (store "looks").
+// builds a look from it; with the assistant, the assistant sees the reference and the photo, refines the look with validated
+// slider deltas and names it. Looks you keep, and the assistant's looks for a photo, live in IndexedDB (store "looks").
 // ============================================================================
 const MY_FAM = 'Yours';
 function vibeName(d) { const g = d.grade.mid[1] ? d.grade.mid : d.grade.hi, warm = g[1] > 6 && (g[0] < 110 || g[0] > 320), cool = g[1] > 6 && g[0] > 160 && g[0] < 290, faded = d.curve.rgb[0][1] > 0.05;
@@ -6704,7 +6723,7 @@ function lookFromRecipe(d, id, name, tag) {
   if (d.grain) { L.fx.grain = d.grain; L.fx.grainSize = 30; L.fx.grainRough = 50; } if (d.vignette) L.fx.vignette = d.vignette;
   return L;
 }
-// Claude's refinement: slider deltas only, each validated against its range and capped, merged into the look
+// the assistant's refinement: slider deltas only, each validated against its range and capped, merged into the look
 function refineLook(L, r) {
   const out = { applied: [] }; if (!r || typeof r !== 'object') return out;
   const v = r.values && typeof r.values === 'object' ? r.values : {};
@@ -6730,7 +6749,7 @@ function lookFromRec(r) { // validate a stored look before it joins LOOKS
   L.forImg = r.forImg || null; L.added = r.added || 0; L.thumb = typeof r.thumb === 'string' && r.thumb.startsWith('data:image/') ? r.thumb : null;
   return L;
 }
-// at boot: the looks you kept join the strip (family "Yours"); Claude's looks wait for their photo
+// at boot: the looks you kept join the strip (family "Yours"); the assistant's looks wait for their photo
 async function loadSavedLooks() {
   let recs = []; if (LIB.db && LIB.db.objectStoreNames.contains('looks')) { try { recs = await libTx('looks', 'readonly', st => st.getAll()) || []; } catch (e) { recs = []; } }
   for (const v of LIB.memLooks.values()) recs.push(v);
@@ -6751,7 +6770,7 @@ function addProLookTile(L) {
   t.onclick = () => { if (P.look === L.id) return; P.look = L.id; P.lookAmt = LOOK_AMT0; P.lookMood = 0; syncAll(); invalidate(1); commit('Look: ' + L.name); };
   grid.appendChild(t);
 }
-// the whole flow, without UI: measure, build, refine with Claude when there is one, keep, apply
+// the whole flow, without UI: measure, build, refine with the assistant when there is one, keep, apply
 async function makeVibe(file, say) {
   say = say || (() => {});
   if (!S.cur || !S.cur.proxy) { say('Open a photo first.'); return null; }
@@ -6765,7 +6784,7 @@ async function makeVibe(file, say) {
   try { L.thumb = ref.canvas.toDataURL('image/jpeg', 0.7); } catch (e) {}
   let by = 'page', err = null, applied = [];
   if (S.sample) {
-    say('Claude is looking at the reference and your photo…');
+    say('the assistant is looking at the reference and your photo…');
     try {
       const refBlob = await blobOf(ref.canvas, 0.85), me = await renditionBlob(512);
       const r = await claudeJSON('Image 1 is a reference picture whose colour and mood a person wants. Image 2 is their photo. The editor measured the reference and built a look from it: '
@@ -6794,7 +6813,7 @@ function openVibe(file) {
     const hi0 = S.cur.hi, r = await makeVibe(f, t => { msg.textContent = t; }); if (!r) return;
     r.refCanvas.style.cssText = 'width:100%;height:auto;display:block;border-radius:4px'; cvHost.appendChild(r.refCanvas);
     nm.value = r.L.name; desc.textContent = r.L.tag || ''; keep.disabled = drop.disabled = false;
-    msg.textContent = 'Tone, split tone, saturation, colour bands, grain and vignette were measured from the picture.' + (r.by === 'claude' ? ' Claude saw both pictures, refined ' + (r.applied.length ? r.applied.join(', ') : 'nothing') + ' and named it.' : r.err ? ' ' + r.err : S.sample ? '' : ' (Without Claude the look is measured only.)') + ' It is saved in this browser.';
+    msg.textContent = 'Tone, split tone, saturation, colour bands, grain and vignette were measured from the picture.' + (r.by === 'claude' ? ' the assistant saw both pictures, refined ' + (r.applied.length ? r.applied.join(', ') : 'nothing') + ' and named it.' : r.err ? ' ' + r.err : S.sample ? '' : ' (Without the assistant the look is measured only.)') + ' It is saved in this browser.';
     const rename = () => { const v = nm.value.trim(); if (v && v !== r.L.name) { r.L.name = v.slice(0, 24); saveLook(r.L); if (SL) buildCells(); const t = document.querySelector('#look-grid [data-look="' + CSS.escape(r.L.id) + '"] span'); if (t) t.firstChild.textContent = r.L.name; } };
     keep.onclick = () => { rename(); closeDialog(); toast('Kept: ' + r.L.name + ' (in Looks, under ' + MY_FAM + ')'); };
     drop.onclick = async () => { goHist(hi0); await deleteLook(r.L.id); const t = document.querySelector('#look-grid [data-look="' + CSS.escape(r.L.id) + '"]'); if (t) t.remove(); if (SL) buildCells(); closeDialog(); };
@@ -6810,7 +6829,7 @@ function wireVibeDrop(host) {
 }
 // ---- edit a set: five to ten photos made to sit together as one carousel ----------------------------------
 // The page balances each photo on its own (exposure, white balance, tones), puts the hero's look on all of them and
-// pulls their palette (warmth, colourfulness) towards the hero or towards the set's median. Claude, when present,
+// pulls their palette (warmth, colourfulness) towards the hero or towards the set's median. the assistant, when present,
 // sees a numbered contact sheet and proposes the order, the cover and small per-photo touches; it is labelled as such.
 const SET_MAX = 10, SET_WK = 0.012;                       // 100 of temp ~ 1.2 log2 units of blue/red
 const warmOf = st => Math.log2(Math.max(1e-4, st.mean[2])) - Math.log2(Math.max(1e-4, st.mean[0]));
@@ -6880,7 +6899,7 @@ async function setPlanRule(list, hero) {
   const rest = items.filter(o => o !== cover).sort((x, y) => timed ? String(x.img.exif.taken).localeCompare(String(y.img.exif.taken)) : y.st.p50 - x.st.p50);
   return { items: [cover].concat(rest), hero: H.img, cover: cover.img, mode: hero ? 'hero' : 'median', by: 'page', why: timed ? 'by time taken' : 'light to dark' };
 }
-// a numbered contact sheet: one image, whatever Claude's image count
+// a numbered contact sheet: one image, whatever the assistant's image count
 async function setSheet(items) {
   const n = items.length, cols = n <= 4 ? 2 : n <= 9 ? 3 : 4, rows = Math.ceil(n / cols), cw = 300, ch = 220, c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * ch;
   const x = c.getContext('2d'); x.fillStyle = '#111'; x.fillRect(0, 0, c.width, c.height);
@@ -6891,7 +6910,7 @@ async function setSheet(items) {
   }
   return blobOf(c, 0.85);
 }
-// Claude: order, cover and small touches, validated and capped
+// the assistant: order, cover and small touches, validated and capped
 async function setPlanClaude(plan) {
   const n = plan.items.length, sheet = await setSheet(plan.items);
   const r = await claudeJSON('The contact sheet shows ' + n + ' photos, numbered 1 to ' + n + ', that will be posted together as one swipeable carousel. The page has already balanced them to sit together (same look, matched exposure, white balance and colour). '
@@ -6914,7 +6933,7 @@ async function setPlanClaude(plan) {
   for (let i = 0; i < n; i++) if (!seen.has(i)) ord.push(i);
   const c = idx(r.cover); if (c >= 0) { ord.splice(ord.indexOf(c), 1); ord.unshift(c); }
   plan.items = ord.map(i => plan.items[i]); plan.cover = plan.items[0].img; plan.by = 'claude';
-  plan.title = typeof r.title === 'string' ? r.title.replace(/\s+/g, ' ').trim().slice(0, 40) : ''; plan.applied = applied; plan.why = 'Claude’s order';
+  plan.title = typeof r.title === 'string' ? r.title.replace(/\s+/g, ' ').trim().slice(0, 40) : ''; plan.applied = applied; plan.why = 'the assistant’s order';
   return plan;
 }
 function setAccept(plan, which) {
@@ -6948,7 +6967,7 @@ async function openSet(list) {
   head.append(el('p', 'note', 'Every photo is balanced on its own, then given the same look and pulled towards one palette. Match to:'), pick);
   const say = el('p', 'note set-say'); say.hidden = true;
   b.append(head, car, say);
-  const ft = el('div', 'ft'), ask = el('button', 'btn', 'Ask Claude for order and cover'), ex = el('button', 'btn', 'Export carousel'), go = el('button', 'btn pri', 'Accept');
+  const ft = el('div', 'ft'), ask = el('button', 'btn', 'Ask the assistant for order and cover'), ex = el('button', 'btn', 'Export carousel'), go = el('button', 'btn pri', 'Accept');
   ask.type = ex.type = go.type = 'button'; ask.id = 'set-claude'; ex.id = 'set-export'; go.id = 'set-accept'; ask.hidden = !S.sample;
   ft.append(msg, ask, ex, go);
   openDialog('Edit ' + list.length + ' photos as a set', b, ft); dlgEl.querySelector('.box').classList.add('wide2');
@@ -6980,9 +6999,9 @@ async function openSet(list) {
     await slides();
   }
   ask.onclick = async () => {
-    if (!plan) return; ask.disabled = true; const g = gen; msg.textContent = 'Sending one 900 px contact sheet to Claude. The originals stay on this device…';
+    if (!plan) return; ask.disabled = true; const g = gen; msg.textContent = 'Sending one 900 px contact sheet to the assistant. The originals stay on this device…';
     try { await setPlanClaude(plan); if (g !== gen) return; plan.items.forEach(o => { o.after = null; }); use = new Set(plan.items); count();
-      say.hidden = false; say.textContent = 'Claude’s opinion' + (plan.title ? ', “' + plan.title + '”' : '') + ': cover ' + plan.cover.name + ', order as shown' + (plan.applied.length ? ', with ' + plan.applied.length + ' small corrections.' : '.') + ' Move slides or untick any you disagree with.';
+      say.hidden = false; say.textContent = 'the assistant’s opinion' + (plan.title ? ', “' + plan.title + '”' : '') + ': cover ' + plan.cover.name + ', order as shown' + (plan.applied.length ? ', with ' + plan.applied.length + ' small corrections.' : '.') + ' Move slides or untick any you disagree with.';
       msg.textContent = ''; __last.set = { by: 'claude', mode: plan.mode, hero: plan.hero.name, cover: plan.cover.name, order: plan.items.map(o => o.img.name), applied: plan.applied, title: plan.title };
       await slides(); }
     catch (e) { msg.textContent = clMsg(e) + ' The page’s own plan stays.'; }
@@ -7343,7 +7362,7 @@ const inFolder = img => { const f = LV.folder; if (!f) return true; const s = im
 // registered after 86-keys has defined the command list
 setTimeout(() => CMD_EXTRA.push(() => libVisible() ? [{ g: 'Library', name: 'Add folder…', keys: '', run: addFolder }, { g: 'Library', name: 'Test folder access', keys: '', run: () => { const r = folderSupport(); toast('Folder access: ' + r.path + '. Live picker ' + (r.live ? 'present' : 'absent') + (r.framed ? ', in a frame' : '') + '.', 4200); } }] : []), 0);
 // ============================================================================
-// Actions: Auto, copy/paste, share link, export, dialogs, Claude as retoucher
+// Actions: Auto, copy/paste, share link, export, dialogs, the assistant as retoucher
 // ============================================================================
 function runAuto() {
   if (!S.cur || !S.cur.stats) return; endIntro();
@@ -7373,7 +7392,7 @@ function openAbout() {
   const hb = (t, rest) => { const e = el('p'), s = el('b', null, t); e.append(s, document.createTextNode(' ' + rest)); b.appendChild(e); };
   hb('What is real.', GL ? 'Every slider drives a GPU pipeline that runs in this page: ' + (E.float ? '16-bit half-float' : '8-bit (this GPU cannot render to float)') + ' linear-light buffers, a filmic shoulder, OKLab colour work, a three-band detail pyramid, dark-channel dehaze, bilateral noise reduction, bloom and halation, and up to ' + MAXM + ' local masks that can be added, subtracted or intersected. Sky and Subject masks are computed from the picture in JavaScript. EXIF is read from the JPEG bytes here, and its orientation is honoured. Edits are a recipe; the pixels of your photo are never changed.' : 'This browser has no WebGL2, so the page is running a reduced canvas pipeline: tone, white balance, curves, looks, saturation, vignette, grain and crop. Masks, the colour mixer, detail and optics need WebGL2.');
   hb('What is simplified.', 'Photos open as 8-bit sRGB and are worked on at up to ' + SRC_MAX + ' px on the long edge; camera RAW files (Canon, Nikon, Sony, Fujifilm, Panasonic, OM System and Olympus, Pentax, Leica, Hasselblad, Phase One, Samsung, Sigma and DNG) are developed with the camera\'s white balance by FlashRaw, an open-source RAW decoder (MIT licence) that loads only when you open one. Where the GPU renders in float, a RAW is developed in half-float: the camera-style base curve is fitted to the decoder\'s own look for each file and keeps rising past display white, so Highlights, Whites and Exposure can bring back what the camera rendering blew out, and shadows lifted far keep their smooth gradations. A file whose look the fit cannot match closely, and every RAW on a GPU without float, is edited as an 8-bit rendering. There is no colour management beyond sRGB. Looks are original recipes with invented names, not copies of any product. Subject selection is a saliency estimate, not a trained segmenter. The three sample photographs are ordinary 8-bit JPEGs embedded in this page; procedural shader scenes stand in only when they cannot be decoded. Heal blends a source patch into up to ' + MAX_SPOTS + ' spots, and Clone copies one exactly; neither synthesises texture. Exports of your own photos are rendered in tiles at the original size. Lens blur uses the Subject mask as its only depth. Soft proof imitates a matte paper; it is not a measured printer profile. Auto level looks for one long horizontal edge. The edit replay is a WebM recorded from a canvas in this page.');
-  hb('Privacy.', 'A photo you open stays in this page. Nothing is uploaded. If an optional assistant is available in your view and you ask it to retouch, one small rendition (768 px) of the current edit goes to it with your request, and the page says so at that moment. Share links carry the recipe only.');
+  hb('Privacy.', 'A photo you open stays in this page. Nothing is uploaded. Share links carry the recipe only.');
   hb('Storage.', 'Photos you open are kept in this browser\u2019s own storage (IndexedDB) for the Library: the original file, a small thumbnail and the edit recipe, so they are there next time. They never leave this device. Delete a photo in the Library to remove its copy; clearing this site\u2019s data in the browser removes them all. Presets, snapshots and edits to the built-in photo are kept here too.' + (!LIB.db || LIB.full ? ' Right now this browser is not letting the page store photos, so the Library lasts only until the page closes.' : ''));
   p('Designed and built with care.').style.color = 'var(--t1)';
   openDialog('About ' + APP_NAME, b);
@@ -7433,7 +7452,7 @@ function composePair(after, before, layout, mark) {
 }
 const fileBase = () => S.cur.name.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'photo';
 const fmtBytes = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-// ---- Claude as retoucher -----------------------------------------------------------------------------
+// ---- the assistant as retoucher -----------------------------------------------------------------------------
 const __last = { export: null, ask: null };
 const ASK_SUG = ['Faded 70s postcard', 'Moody blue hour', 'Clean and bright', 'Surprise me'];
 const ASK_SUG_FOR = { portrait: ['Soft, warm skin', 'Quiet, soft portrait', 'Let the red blouse sing', 'Surprise me'], skyline: ['Make the yellow cab pop', 'Golden afternoon light', 'Moody city film', 'Surprise me'],
@@ -7441,7 +7460,7 @@ const ASK_SUG_FOR = { portrait: ['Soft, warm skin', 'Quiet, soft portrait', 'Let
   beach: ['Warm late-afternoon light', 'Deeper turquoise sea', 'Faded summer postcard', 'Surprise me'],
   camera: ['Moody black and white', 'Warm skin, cool shadows', 'Grainy flash film', 'Surprise me'] };
 let askCtl = null, askBusy = false, askRepairs = 0, askCool = 0, askNoImg = false, askNoTools = false, askLastText = '';
-// the Claude panel: one button on the photo opens and closes it; closed by default, remembered per viewer
+// the the assistant panel: one button on the photo opens and closes it; closed by default, remembered per viewer
 S.claudeOpen = store.get('claudeOpen', false) === true;
 function syncAskPanel() {
   const a = $('#ask'), b = $('#b-claude'); if (!a) return;
@@ -7453,7 +7472,7 @@ function syncAskPanel() {
 }
 function toggleClaude(force) {
   if (force == null && isPhone() && askShown() && S.claudeOpen) { askDismiss(); setTimeout(() => $('#ask-in').focus(), 30); return; }   // the reply is in the way of the field: put it away first
-  if (!S.sample) { developShow(); return; }   // without Claude the one button is the rule-based Fix it, and says so
+  if (!S.sample) { developShow(); return; }   // without the assistant the one button is the rule-based Fix it, and says so
   const was = S.claudeOpen; S.claudeOpen = force == null ? !S.claudeOpen : !!force; store.set('claudeOpen', S.claudeOpen);
   ghostClear(); syncAskPanel();
   const a = $('#ask');
@@ -7471,7 +7490,7 @@ function askUI(o) { // o: {busy, text, steps, btn:[label, fn], priv}
   // and a finished reply is one line docked at the bottom edge (Undo, Details, close) that hides itself after 6 s
   a.classList.add('pill'); a.classList.toggle('working', !!o.busy); st.classList.remove('open'); clearTimeout(askUI.t);
   const res = !o.busy && !!o.text; a.classList.toggle('res', res);
-  $('#ask-tx').textContent = o.busy ? (simple ? 'Claude is working' + (o.steps ? '' : '…') : lastLine(o.text) || 'Working…') : o.text || ''; if (o.steps != null) $('#ask-steps').textContent = o.steps;
+  $('#ask-tx').textContent = o.busy ? (simple ? 'the assistant is working' + (o.steps ? '' : '…') : lastLine(o.text) || 'Working…') : o.text || ''; if (o.steps != null) $('#ask-steps').textContent = o.steps;
   if (res) { askUI.full = { text: o.text, steps: o.steps != null ? o.steps : $('#ask-steps').textContent }; $('#ask-head').textContent = headline(o.text); }
   $('#ask-more').hidden = !res || (headline(o.text) === String(o.text).trim() && !(askUI.full && askUI.full.steps)); $('#ask-x').hidden = !res;
   const btn = $('#ask-btn'); if (o.btn) { btn.hidden = false; btn.textContent = res && o.btn[0] === 'Undo all' ? 'Undo' : o.btn[0]; btn.onclick = e => { e.stopPropagation(); o.btn[1](); }; } else btn.hidden = true;
@@ -7494,7 +7513,7 @@ function askDetails() {
   if (tail) parts[parts.length - 1] = parts[parts.length - 1].slice(0, tail.index);
   const ch = parts.map(x => x.trim()).filter(Boolean); if (ch.length) { b.appendChild(el('b', null, 'Changes')); const ul = el('ul'); ch.forEach(c => ul.appendChild(el('li', null, c))); b.appendChild(ul); }
   if (tail) b.appendChild(el('p', 'meta', tail[1]));
-  openDialog('Claude', b); dlgEl.classList.add('ask-d');
+  openDialog('the assistant', b); dlgEl.classList.add('ask-d');
 }
 // Fix it and Ideas always sit above the ask bar, whatever its height, so the bar never swallows their taps
 function placeFix() {
@@ -7513,7 +7532,7 @@ async function renditionBlob(long) {
   return canvasBlob(cv, 'image/jpeg', 0.86);
 }
 const fitWH = long => { const [ow, oh] = outSize(S.cur, P.geo), s = Math.min(1, long / Math.max(ow, oh)); return [Math.round(ow * s), Math.round(oh * s)]; };
-function renderedStats() { // tonal facts about the current result, for Claude to check its own work
+function renderedStats() { // tonal facts about the current result, for the assistant to check its own work
   const d = scopeFresh(); if (!d) return null; const { px } = d, h = new Uint32Array(256); let n = 0, r = 0, g = 0, b = 0, ch = 0, cl = 0;
   for (let i = 0; i < px.length; i += 4) { const y = (px[i] * 54 + px[i + 1] * 183 + px[i + 2] * 19) >> 8; h[y]++; n++; r += px[i]; g += px[i + 1]; b += px[i + 2]; if (px[i] >= 254 || px[i + 1] >= 254 || px[i + 2] >= 254) ch++; if (px[i] <= 1 && px[i + 1] <= 1 && px[i + 2] <= 1) cl++; }
   const pct = p => { let a = 0; for (let i = 0; i < 256; i++) { a += h[i]; if (a >= n * p) return Math.round(i / 2.55); } return 100; };
@@ -7524,11 +7543,11 @@ function stateForClaude() {
   return { settings_changed_from_neutral: o, crop_aspect: P.geo.aspect, straighten_degrees: P.geo.angle, masks: P.masks.map((m, i) => ({ index: i, type: m.type, name: m.name, on: m.on, invert: m.invert, adjustments: Object.fromEntries(Object.entries(m.adj).filter(([k, v]) => v !== 0)) })), rendered_result: renderedStats() };
 }
 const ADJ_DOC = 'exposure (-5..5 stops), contrast, highlights, shadows, whites, blacks, temp (+ warmer, - cooler), tint (+ magenta, - green), vibrance, saturation, texture, clarity, dehaze (all -100..100), sharpen (0..150), sharpMask (0..100), nr and nrColor (noise reduction 0..100), vignette (-100 darkens the corners), grain (0..100), grainSize, grainRough (0..100), halation (0..100, red glow around lights), bloom (0..100), ca (-100..100 colour fringing), lookAmt (0..100 strength of the film look)';
-// the editor's own functions, offered to Claude. Every call is validated, animated and lands in History.
+// the editor's own functions, offered to the assistant. Every call is validated, animated and lands in History.
 function makeTools(log) {
   let chain = Promise.resolve();
   const q = fn => (input, ctx) => { const run = chain.then(async () => { if (ctx && ctx.signal && ctx.signal.aborted) throw new Error('stopped'); return fn(input || {}); }); chain = run.catch(() => {}); return run; };
-  const done = async (label, target, ms) => { log(label); if (target) await tweenTo(target, ms || 520); syncAll(); invalidate(0); commit('Claude: ' + label); };
+  const done = async (label, target, ms) => { log(label); if (target) await tweenTo(target, ms || 520); syncAll(); invalidate(0); commit('the assistant: ' + label); };
   const adjIn = (src, lim) => { const out = {}; for (const k in src) { if (!(k in lim)) continue; const v = Number(src[k]); if (!Number.isFinite(v)) continue; out[k] = clamp(v, lim[k][0], lim[k][1]); } return out; };
   const scal = {}; for (const k in DEF) if (typeof DEF[k] === 'number') scal[k] = rangeOf(k);
   const madj = {}; MASK_ADJ.forEach(k => { madj[k] = k === 'exposure' ? [-4, 4] : [-100, 100]; });
@@ -7560,7 +7579,7 @@ function makeTools(log) {
         const adj = m.adj; m.adj = newAdj(); P.masks.push(m); S.sel = P.masks.length - 1; syncAll(); invalidate(1);
         log('Mask: ' + m.name); await new Promise(r => setTimeout(r, reduceMotion ? 0 : 450));
         const items = {}; for (const k in adj) items[k] = adj[k];
-        cancelTweens(true); await tweenMask(m, items, 520); commit('Claude: mask ' + m.name);
+        cancelTweens(true); await tweenMask(m, items, 520); commit('the assistant: mask ' + m.name);
         return { index: P.masks.length - 1, coverage_percent: cover, applied: adj };
       }) },
     { name: 'select_region', description: 'Selects one thing you can see in the photo (a person, the red car, a lamp) as a mask with its own adjustments: you give where it is, the page grows an edge-aware selection from your points. Coordinates are 0..1000 across the width and down the height of the image you were shown, origin top-left. boxes: tight boxes around it [[x0,y0,x1,y1]]; inside: 3 to 8 points on it; outside: 2 to 6 points just beside it. adjustments: same names as add_mask. Returns the coverage.',
@@ -7572,11 +7591,11 @@ function makeTools(log) {
         const fg = pts(i.inside), bg = pts(i.outside); if (!fg.length && !boxes.length) throw new Error('give inside points or a box');
         const r = growRegion(S.cur, fg, bg, boxes); if (r.cover < 0.002) throw new Error('the selection came out empty; give points closer to the middle of it');
         log('Select: ' + String(i.name).slice(0, 30)); const m = await placeGrown(r, String(i.name || 'Selection')); if (!m) throw new Error('no room for another mask');
-        const adj = adjIn(i.adjustments || {}, madj); if (Object.keys(adj).length) { cancelTweens(true); await tweenMask(m, adj, 520); commit('Claude: ' + m.name); }
+        const adj = adjIn(i.adjustments || {}, madj); if (Object.keys(adj).length) { cancelTweens(true); await tweenMask(m, adj, 520); commit('the assistant: ' + m.name); }
         return { index: P.masks.indexOf(m), coverage_percent: Math.round(r.cover * 100), applied: adj };
       }) },
     { name: 'update_mask', description: 'Changes an existing mask by index: adjustments (same names as add_mask), amount 0..100, invert, or remove: true.', inputSchema: { type: 'object', properties: { index: { type: 'number' }, adjustments: { type: 'object', additionalProperties: { type: 'number' } }, amount: { type: 'number' }, invert: { type: 'boolean' }, remove: { type: 'boolean' } }, required: ['index'] },
-      execute: q(async i => { const ix = Math.round(Number(i.index)), m = P.masks[ix]; if (!m) throw new Error('no mask at that index'); if (i.remove) { P.masks.splice(ix, 1); uploaded = []; S.sel = Math.min(S.sel, P.masks.length - 1); await done('Remove mask ' + m.name); return { removed: true }; } if (typeof i.invert === 'boolean') m.invert = i.invert; if (i.amount != null) m.opacity = num(i.amount, 0, 100, m.opacity); S.sel = ix; const a = adjIn(i.adjustments || {}, madj); log('Mask ' + m.name + ': ' + (short(a) || 'updated')); await tweenMask(m, a, 480); syncAll(); commit('Claude: mask ' + m.name); return { applied: a }; }) },
+      execute: q(async i => { const ix = Math.round(Number(i.index)), m = P.masks[ix]; if (!m) throw new Error('no mask at that index'); if (i.remove) { P.masks.splice(ix, 1); uploaded = []; S.sel = Math.min(S.sel, P.masks.length - 1); await done('Remove mask ' + m.name); return { removed: true }; } if (typeof i.invert === 'boolean') m.invert = i.invert; if (i.amount != null) m.opacity = num(i.amount, 0, 100, m.opacity); S.sel = ix; const a = adjIn(i.adjustments || {}, madj); log('Mask ' + m.name + ': ' + (short(a) || 'updated')); await tweenMask(m, a, 480); syncAll(); commit('the assistant: mask ' + m.name); return { applied: a }; }) },
     { name: 'set_geometry', description: 'Straightens or reframes. straighten: degrees -45..45 (positive rotates the picture clockwise). aspect: one of orig, free, 1:1, 4:5, 5:4, 3:2, 2:3, 16:9, 9:16 (centred crop).', inputSchema: { type: 'object', properties: { straighten: { type: 'number' }, aspect: { type: 'string' } } },
       execute: q(async i => { const g = P.geo; if (i.aspect != null) { if (!ASPECTS.some(a => a[0] === i.aspect)) throw new Error('unknown aspect'); g.aspect = i.aspect; S.cropManual = false; } if (i.straighten != null) g.angle = num(i.straighten, -45, 45, g.angle); g.crop = fitCrop(S.cur, g, maxCrop(S.cur, g)); await done('Geometry'); renderStrip(); return { applied: { straighten: g.angle, aspect: g.aspect } }; }) }
   ];
@@ -7596,8 +7615,8 @@ function buildPrompt(text, withImage, withTools) {
   return s;
 }
 const ASK_ERR = {
-  rate_limited: 'Claude is busy, or you have reached a usage limit. Try again in a little while.', refused: 'Claude declined that request. Try wording it differently.', session_expired: 'Your Claude session has expired. Sign in again, then retry.',
-  image_rejected: 'Claude could not read the rendition of this photo.', empty_completion: 'Claude returned nothing. Try a simpler request.', prompt_too_large: 'That request is too long. Shorten it and try again.', upstream_error: 'The connection to Claude dropped before it finished.'
+  rate_limited: 'the assistant is busy, or you have reached a usage limit. Try again in a little while.', refused: 'the assistant declined that request. Try wording it differently.', session_expired: 'Your the assistant session has expired. Sign in again, then retry.',
+  image_rejected: 'the assistant could not read the rendition of this photo.', empty_completion: 'the assistant returned nothing. Try a simpler request.', prompt_too_large: 'That request is too long. Shorten it and try again.', upstream_error: 'The connection to the assistant dropped before it finished.'
 };
 async function askClaude(text) {
   text = String(text || '').trim(); if (!text || !S.sample) return;
@@ -7614,7 +7633,7 @@ async function askClaude(text) {
   try {
     let lim = null; try { lim = await sample.limits(); } catch (e) {}
     const canImg = !!(lim && lim.images) && (!Array.isArray(lim.images.mediaTypes) || lim.images.mediaTypes.includes('image/jpeg')) && !askNoImg, canTools = !!(lim && lim.tools) && !askNoTools;
-    askUI({ busy: true, text: 'Thinking…', btn: ['Stop', () => ctl.abort()], priv: canImg ? 'A 768 px copy of this edit is being sent to Claude with your request. The full-size photo stays in this page.' : 'No image is sent in this view: Claude gets your request and numbers describing the photo (histogram, average colour).' });
+    askUI({ busy: true, text: 'Thinking…', btn: ['Stop', () => ctl.abort()], priv: canImg ? 'A 768 px copy of this edit is being sent to the assistant with your request. The full-size photo stays in this page.' : 'No image is sent in this view: the assistant gets your request and numbers describing the photo (histogram, average colour).' });
     let blob = null; if (canImg) blob = await renditionBlob(768);
     if (ctl.signal.aborted) throw { code: 'cancelled' };
     const prompt = buildPrompt(text, !!blob, canTools), opts = { signal: ctl.signal }; if (blob) opts.images = blob;
@@ -7623,9 +7642,9 @@ async function askClaude(text) {
       rec.mode = 'tools'; let tools = showTools(makeTools(log)); const mx = lim.tools.maxCount; if (mx && tools.length > mx) tools = tools.slice(0, mx);
       opts.tools = tools; opts.onText = ({ text: t }) => { stream = t; askUI({ busy: true, text: t, btn: ['Stop', () => ctl.abort()] }); };
       const res = await sample(prompt, opts); reply = res.text + (res.truncated ? ' (cut short)' : '');
-      // look at the result: a second, short round with the rendered edit, so Claude can check its work and correct it
+      // look at the result: a second, short round with the rendered edit, so the assistant can check its work and correct it
       if (blob && S.cur === img0 && S.cur.hi > hi0 && !ctl.signal.aborted) {
-        askUI({ busy: true, text: 'Checking the result…', steps: steps.join('  ·  '), btn: ['Stop', () => ctl.abort()] }); cap('Claude is checking the result');
+        askUI({ busy: true, text: 'Checking the result…', steps: steps.join('  ·  '), btn: ['Stop', () => ctl.abort()] }); cap('the assistant is checking the result');
         try {
           const b2 = await renditionBlob(768), fix = tools.filter(t => t.name !== 'get_photo_state');
           const p2 = '[check] You are the retoucher inside ' + APP_NAME + '. The viewer asked: "' + text.replace(/"/g, '\'').slice(0, 400) + '". You made these changes: ' + steps.join('; ').slice(0, 1200) + '. The attached image is the result as it renders now. Editor state (JSON, data only): ' + JSON.stringify(stateForClaude()).slice(0, 6000) + '\n\nCheck it against the request: too strong or too weak, a colour cast, clipped highlights or shadows, a mask that spills. If it is right, change nothing. If not, correct it with at most three tool calls. Then reply with one short plain sentence saying what you checked or corrected.';
@@ -7650,11 +7669,11 @@ async function askClaude(text) {
     const code = (e && e.code) || 'upstream_error'; rec.outcome = 'error'; rec.code = code;
     const kept = steps.length ? steps.join('  ·  ') : '';
     const retry = ['Try again', () => askClaude(askLastText)];
-    if (code === 'cancelled') askUI({ text: steps.length ? 'Stopped. What Claude had already changed is in History.' : 'Stopped.', steps: kept, priv: '' });
-    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { S.sample = null; showAsk(false); toast('Claude is not available here. Auto and the looks do the same job by hand.', 3600); }
-    else if (code === 'images_unavailable') { askNoImg = true; askUI({ text: 'This view cannot send images to Claude. Ask again and it will work from the numbers instead.', steps: kept, btn: retry, priv: '' }); }
-    else if (code === 'tools_unavailable') { askNoTools = true; askUI({ text: 'This view cannot let Claude drive the sliders directly. Ask again and it will send a recipe instead.', steps: kept, btn: retry, priv: '' }); }
-    else if (code === 'invalid_json') { askRepairs++; askUI({ text: askRepairs < 3 ? 'Claude’s answer was not a usable recipe.' : 'Still not a usable recipe. Try a simpler request.', steps: kept, btn: askRepairs < 3 ? retry : null, priv: '' }); }
+    if (code === 'cancelled') askUI({ text: steps.length ? 'Stopped. What the assistant had already changed is in History.' : 'Stopped.', steps: kept, priv: '' });
+    else if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(code)) { S.sample = null; showAsk(false); toast('the assistant is not available here. Auto and the looks do the same job by hand.', 3600); }
+    else if (code === 'images_unavailable') { askNoImg = true; askUI({ text: 'This view cannot send images to the assistant. Ask again and it will work from the numbers instead.', steps: kept, btn: retry, priv: '' }); }
+    else if (code === 'tools_unavailable') { askNoTools = true; askUI({ text: 'This view cannot let the assistant drive the sliders directly. Ask again and it will send a recipe instead.', steps: kept, btn: retry, priv: '' }); }
+    else if (code === 'invalid_json') { askRepairs++; askUI({ text: askRepairs < 3 ? 'the assistant’s answer was not a usable recipe.' : 'Still not a usable recipe. Try a simpler request.', steps: kept, btn: askRepairs < 3 ? retry : null, priv: '' }); }
     else if (code === 'rate_limited') { askCool = Date.now() + 20000; askUI({ text: ASK_ERR.rate_limited, steps: kept, priv: '' }); }
     else if (code === 'refused') askUI({ text: ASK_ERR.refused, steps: kept, priv: '' });
     else askUI({ text: (ASK_ERR[code] || ASK_ERR.upstream_error) + (steps.length ? ' The steps listed were applied and are in History.' : ''), steps: kept, btn: code === 'upstream_error' || !ASK_ERR[code] ? retry : null, priv: '' });
@@ -7956,7 +7975,7 @@ function exportReward(r, name, info, delivered) {
   const th = el('canvas'); const k = Math.min(1, 220 / Math.max(src.width, src.height)); th.width = Math.round(src.width * k); th.height = Math.round(src.height * k); th.getContext('2d').drawImage(src, 0, 0, th.width, th.height);
   const tx = el('div', 'rtx'); tx.append(el('b', null, delivered ? 'Sent' : 'Saved'), el('span', null, name), el('span', 'num', info));
   const acts = el('div', 'racts');
-  if (S.sample && claudeOK()) { const cap = el('button', 'btn pri'); cap.type = 'button'; cap.id = 'reward-cap'; cap.append(icon('sparkle'), el('span', null, 'Post kit')); cap.title = 'Claude writes a caption and alt text, and finds the best 4:5 crop'; const out = el('div', 'rcap'); out.hidden = true;
+  if (S.sample && claudeOK()) { const cap = el('button', 'btn pri'); cap.type = 'button'; cap.id = 'reward-cap'; cap.append(icon('sparkle'), el('span', null, 'Post kit')); cap.title = 'the assistant writes a caption and alt text, and finds the best 4:5 crop'; const out = el('div', 'rcap'); out.hidden = true;
     cap.onclick = () => { cap.disabled = true; writeAlt(out, true).then(() => { cap.hidden = true; }); }; acts.appendChild(cap); card.appendChild(out); }
   const again = el('button', 'btn ln', 'Another size'); again.type = 'button'; again.onclick = () => { card.remove(); openExport(); };
   const x = ibtn('x', 'Close', () => card.remove()); x.classList.add('rx');
@@ -7986,7 +8005,7 @@ function ctaChips(host) { // the two performing buttons, as chips in the ask bar
 }
 function ideas() { if (appEl.dataset.mode === 'simple') { claudeLooks(); return; } const c = $('#crit'); if (!c.hidden && !CL.busy) { c.hidden = true; return; } critique(c); }
 function syncCta() {
-  const c = $('#cta'); if (!c) return; c.hidden = true; c.textContent = ''; return;   // retired in round 5: everything Claude offers is behind the one Claude button
+  const c = $('#cta'); if (!c) return; c.hidden = true; c.textContent = ''; return;   // retired in round 5: everything the assistant offers is behind the one the assistant button
   const askOn = !$('#ask').hidden, show = !askOn && !S.intro && !showBusy && S.tool === 'view' && !S.ctaOff && !!S.cur && appEl.dataset.mode !== 'simple' && $('#invite').hidden && !(S.cur.kind === 'user' && S.cur.hi > 0) && !S.cull && !$('#reward');   // once your own photo has an edit, the prompts get out of the way
   if (show && !c.firstChild) {
     const b = (cls, label, fn, id) => { const x = el('button', 'btn ' + cls, label); x.type = 'button'; x.id = id; x.onclick = fn; c.appendChild(x); return x; };
@@ -8082,7 +8101,7 @@ async function developShow2() {
     cap(f.caption, null, true);
   } finally { S.flash = false; showBusy = false; S.show = false; if (S.splitOn && !S.intro) { S.splitOn = false; schedule(); } invalidate(1); syncCta(); }
 }
-// Claude's tools, slowed to the pace of an eye and narrated on the photo
+// the assistant's tools, slowed to the pace of an eye and narrated on the photo
 const TOOL_SAY = { set_adjustments: 'Moving the sliders', set_tone_curve: 'Shaping the tone curve', set_color_mixer: 'Adjusting one colour', set_color_grading: 'Tinting shadows and highlights', apply_look: 'Applying a look', add_mask: 'Drawing a mask', update_mask: 'Refining a mask', set_geometry: 'Reframing' };
 function showTools(tools) {
   return tools.map(t => { if (t.name === 'get_photo_state') return t;
@@ -8130,12 +8149,12 @@ async function threeVersions() {
   const d = openDialog('Three versions', body); d.querySelector('.box').classList.add('wide');
   const ctl = new AbortController(), I = S.cur; let closed = false; const obs = new MutationObserver(() => { if (!d.isConnected) { closed = true; ctl.abort(); obs.disconnect(); } }); obs.observe(appEl, { childList: true });
   let vers = null, by = 'engine';
-  if (S.sample) { note.textContent = 'Asking Claude for three takes on this photo…';
+  if (S.sample) { note.textContent = 'Asking the assistant for three takes on this photo…';
     try { vers = await claudeVersions(ctl.signal); by = 'claude'; } catch (e) { if (closed) return; const c = e && e.code; if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(c)) { S.sample = null; showAsk(false); } } }
   if (closed || S.cur !== I) return;
   if (!vers) vers = ruleVersions();
   __last.versions = { by, names: vers.map(v => v.name) };
-  note.textContent = (by === 'claude' ? 'Proposed by Claude from a small copy of the photo.' : S.sample ? 'Claude did not return usable versions, so these come from the built-in engine.' : 'Worked out here from the photo’s histogram and colour.') + ' Pick one to apply it as a single History step.';
+  note.textContent = (by === 'claude' ? 'Proposed by the assistant from a small copy of the photo.' : S.sample ? 'the assistant did not return usable versions, so these come from the built-in engine.' : 'Worked out here from the photo’s histogram and colour.') + ' Pick one to apply it as a single History step.';
   const [ow, oh] = outSize(I, P.geo), long = isPhone() ? 520 : 640, s = Math.min(1, long / Math.max(ow, oh)), w = Math.round(ow * s), h = Math.round(oh * s);
   for (const v of vers) { const bt = el('button', 'ver'); bt.type = 'button'; const cv = el('canvas'); cv.width = w; cv.height = h; bt.append(cv, el('b', null, v.name), el('span', null, v.note));
     bt.onclick = () => { closeDialog(); applyDevelop(v.d, 'Version: ' + v.name); }; grid.appendChild(bt); v.cv = cv; }
@@ -8169,7 +8188,7 @@ async function exportReplay(btn, msg, body) {
     const hold = async (p, label, ms) => { const t0 = performance.now(); do { paint(p, label); await new Promise(r => setTimeout(r, 80)); } while (performance.now() - t0 < ms); };
     const raw = rawOf(P); paint(raw, 'As shot'); rec.start(); await hold(raw, 'As shot', 800);
     let prev = raw;
-    for (let i = 0; i < steps.length; i++) { const cur = fix(steps[i].P), label = steps[i].label.replace(/^(Claude|Develop|Fix it): /, '');
+    for (let i = 0; i < steps.length; i++) { const cur = fix(steps[i].P), label = steps[i].label.replace(/^(the assistant|Develop|Fix it): /, '');
       for (let k = 1; k <= 5; k++) { paint(lerpP(prev, cur, k / 5), label); await new Promise(r => setTimeout(r, 70)); }
       await hold(cur, label, 380); prev = cur; msg.textContent = 'Recording the replay… ' + Math.round((i + 1) / steps.length * 100) + '%'; }
     await hold(prev, 'Edited in ' + APP_NAME, 1100);
@@ -8305,7 +8324,7 @@ function commands() {
     { g: 'View', name: 'Simple mode', keys: '', run: () => setMode('simple'), when: pro },
     { g: 'View', name: 'Pro mode', keys: '', run: () => setMode('pro'), when: () => !pro() },
     { g: 'View', name: 'Light or dark theme', keys: '', run: () => setTheme(appEl.dataset.theme === 'light' ? 'dark' : 'light') },
-    { g: 'Claude', name: 'Open or close Claude', keys: '/', run: () => toggleClaude(), when: () => !!S.sample && !lib() },
+    { g: 'the assistant', name: 'Open or close the assistant', keys: '/', run: () => toggleClaude(), when: () => !!S.sample && !lib() },
     { g: 'Looks', name: 'Match a vibe from a picture…', keys: '', run: () => openVibe(), when: () => has() && !lib() },
     { g: 'Library', name: 'Select all', keys: MODK + ' A', run: () => { setLibSelecting(true); libFiltered().forEach(i => LV.sel.add(i)); for (const i of LV.tiles.keys()) libTile(i); renderLibFoot(); }, when: lib },
     { g: 'Library', name: 'Edit as a set…', keys: '', run: () => openSet([...LV.sel]), when: () => sel() && LV.sel.size >= 2 },
@@ -8475,9 +8494,9 @@ function moreBtn(img, cls) {
 function openKeys() {
   const b = el('div', 'keysheet');
   const G = [
-    ['Anywhere', [[MODK + ' K', 'Command palette: every action'], ['?', 'This sheet'], ['/', 'Open or close Claude'], ['G', 'Library'], ['Esc', 'Close, cancel, back']]],
+    ['Anywhere', [[MODK + ' K', 'Command palette: every action'], ['?', 'This sheet'], ['/', 'Open or close the assistant'], ['G', 'Library'], ['Esc', 'Close, cancel, back']]],
     ['Compare', [['Space', 'Before / after (tap toggles, hold peeks)'], ['\\', 'Hold to peek at the original'], ['Y', 'Before / after split'], ['J', 'Clipping warnings'], ['Z', 'Fit or 100%'], [MODK + ' 0  ' + MODK + ' 1', 'Fit, 100%'], ['H', 'Hold and drag to pan; tap: histogram or waveform']]],
-    ['Tools (Pro)', [['V', 'Move and zoom'], ['Del  Ctrl J', 'Layers: delete, duplicate the selected layer'], ['Ctrl [  ]', 'Layers: send back, bring forward'], ['R', 'Crop and straighten'], ['W', 'White balance picker'], ['K', 'Brush mask (K is Claude in Simple)'], ['M  Shift M', 'Linear, radial gradient'], ['T', 'Touch to adjust'], ['B', 'Paint light and shadow'], ['[  ]', 'Brush size'], ['X', 'Brush erase'], ['O', 'Mask overlay']]],
+    ['Tools (Pro)', [['V', 'Move and zoom'], ['Del  Ctrl J', 'Layers: delete, duplicate the selected layer'], ['Ctrl [  ]', 'Layers: send back, bring forward'], ['R', 'Crop and straighten'], ['W', 'White balance picker'], ['K', 'Brush mask (K is the assistant in Simple)'], ['M  Shift M', 'Linear, radial gradient'], ['T', 'Touch to adjust'], ['B', 'Paint light and shadow'], ['[  ]', 'Brush size'], ['X', 'Brush erase'], ['O', 'Mask overlay']]],
     ['Edit', [['A', 'Auto tone'], [MODK + ' Z', 'Undo'], [MODK + ' Shift Z', 'Redo'], [MODK + ' Shift C', 'Copy edits, by group'], [MODK + ' Shift V', 'Paste edits, by group'], ['E', 'Export'], [MODK + ' S', 'Save project in the Library'], ['F2', 'Rename (in the Library, on the hovered photo)']]],
     ['Sliders', [['Tab', 'Move between sliders'], ['← →', 'Step'], ['Shift ← →', 'Five steps'], ['Alt ← →', 'Finest step'], ['Page Up  Page Down', 'Ten steps'], ['Home', 'Back to the default'], ['Enter or a digit', 'Type a value'], ['Double-click', 'Reset']]],
     ['Rate and cull', [['C', 'Cull: one photo at a time'], ['0 – 5', 'Stars'], ['P  X  U', 'Pick, reject, clear'], ['6 – 9', 'Colour label'], ['N', 'Auto-advance'], ['← →', 'Previous, next photo']]]
@@ -8494,7 +8513,7 @@ window.addEventListener('keydown', e => {
 }, true);
 // ---- compare and survey, for culling ----------------------------------------------------------------------------
 // Compare: the select on the left, a candidate on the right, zoom and pan locked together. Survey: up to twelve tiled,
-// drop the ones that lose. Both show a measured sharpness badge; Claude's view of eyes and picks is shown as its opinion.
+// drop the ones that lose. Both show a measured sharpness badge; the assistant's view of eyes and picks is shown as its opinion.
 // focus sharpness: the original decoded at 1200 px, Laplacian variance per block; the focus region is the sharpest
 // eighth of the frame, so a soft background behind a sharp subject does not count against it
 async function focusSharp(img) {
@@ -8535,7 +8554,7 @@ async function cmpRender(img, long) {
   const cv = img === S.cur ? await libCanvas(img, P, long) : await withPhoto(img, () => libCanvas(img, img.P, long));
   if (cv) img._cmp = { key, cv }; return cv;
 }
-// Claude: closed eyes and picks, from one contact sheet
+// the assistant: closed eyes and picks, from one contact sheet
 async function claudeCull(list) {
   const items = []; for (const img of list) items.push({ img, after: await cmpRender(img, 300) });
   const sheet = await setSheet(items);
@@ -8547,8 +8566,8 @@ async function claudeCull(list) {
 }
 function claudeBadges(host, o) {
   if (!o) return;
-  if (o.eyes === 'closed') host.appendChild(Object.assign(el('span', 'cbadge cl warn', 'Eyes closed?'), { title: 'Claude’s opinion' }));
-  if (o.pick) host.appendChild(Object.assign(el('span', 'cbadge cl pick', 'Claude’s pick'), { title: 'Claude’s opinion' }));
+  if (o.eyes === 'closed') host.appendChild(Object.assign(el('span', 'cbadge cl warn', 'Eyes closed?'), { title: 'the assistant’s opinion' }));
+  if (o.pick) host.appendChild(Object.assign(el('span', 'cbadge cl pick', 'the assistant’s pick'), { title: 'the assistant’s opinion' }));
 }
 // ---- the overlay shared by both views ------------------------------------------------------------------------------
 let CV = null;
@@ -8568,7 +8587,7 @@ async function openCompare(list) {
   sh.v.classList.add('compare'); sh.hint.textContent = '← →  next candidate  ·  ↑  make it the select  ·  P / X  pick or reject the select  ·  Z  zoom';
   const pane = role => { const p = el('div', 'cmp-pane ' + role), cv = el('canvas'), lab = el('div', 'cmp-lab'), bad = el('div', 'cmp-badges'); p.append(cv, lab, bad); sh.body.appendChild(p); return { p, cv, lab, bad }; };
   const A = pane('sel'), B = pane('cand');
-  const swap = el('button', 'btn', 'Swap'), next = el('button', 'btn', 'Next candidate'), pick = el('button', 'btn pri', 'Pick the select'), ask = el('button', 'btn', 'Ask Claude: eyes and picks'), zb = el('button', 'btn', 'Zoom');
+  const swap = el('button', 'btn', 'Swap'), next = el('button', 'btn', 'Next candidate'), pick = el('button', 'btn pri', 'Pick the select'), ask = el('button', 'btn', 'Ask the assistant: eyes and picks'), zb = el('button', 'btn', 'Zoom');
   [swap, next, pick, ask, zb].forEach(b => { b.type = 'button'; }); swap.id = 'cmp-swap'; next.id = 'cmp-next'; pick.id = 'cmp-pick'; ask.id = 'cmp-claude'; zb.id = 'cmp-zoom'; ask.hidden = !S.sample;
   const say = el('span', 'msg'); sh.foot.append(say, zb, ask, swap, next, pick);
   const srcs = new Map();
@@ -8605,7 +8624,7 @@ async function openCompare(list) {
       zoomTo(st.z === 1 ? 3 : 1, [clamp((e.clientX - r.left - (r.width - dw) / 2) / dw, 0, 1), clamp((e.clientY - r.top - (r.height - dh) / 2) / dh, 0, 1)]); });
     P_.p.addEventListener('wheel', e => { e.preventDefault(); zoomTo(clamp(Math.round(st.z * (e.deltaY < 0 ? 1.25 : 0.8) * 100) / 100, 1, 8)); }, { passive: false });
   }
-  ask.onclick = async () => { ask.disabled = true; say.textContent = 'Sending one small contact sheet to Claude…'; try { st.claude = await claudeCull(st.list); say.textContent = 'Badges marked Claude are Claude’s opinion, not a measurement.'; labels(); } catch (e) { say.textContent = clMsg(e); } ask.disabled = false; };
+  ask.onclick = async () => { ask.disabled = true; say.textContent = 'Sending one small contact sheet to the assistant…'; try { st.claude = await claudeCull(st.list); say.textContent = 'Badges marked the assistant are the assistant’s opinion, not a measurement.'; labels(); } catch (e) { say.textContent = clMsg(e); } ask.disabled = false; };
   CV.key = e => {
     if (!CV || CV.kind !== 'compare' || document.querySelector('.dlg,#pal')) return; const k = e.key;
     const map = { ArrowRight: () => step(1), ArrowLeft: () => step(-1), ArrowUp: doSwap, ArrowDown: doSwap, p: () => { flagOf(st.sel, 1); labels(); }, x: () => { flagOf(st.sel, -1); labels(); }, z: () => zb.onclick(), Escape: closeCmp };
@@ -8621,7 +8640,7 @@ async function openSurvey(list) {
   const sh = cmpShell('Survey'), st = { list: list.slice(), badges: null, claude: null };
   CV = Object.assign(sh, { kind: 'survey', st, back: document.activeElement }); sh.v.classList.add('survey');
   sh.hint.textContent = 'Drop the ones that lose: × or Delete on a focused photo  ·  P pick  ·  Enter compare the last two';
-  const say = el('span', 'msg'), ask = el('button', 'btn', 'Ask Claude: eyes and picks'), pickAll = el('button', 'btn pri', 'Pick the remaining'); ask.type = pickAll.type = 'button'; ask.id = 'srv-claude'; pickAll.id = 'srv-pick'; ask.hidden = !S.sample;
+  const say = el('span', 'msg'), ask = el('button', 'btn', 'Ask the assistant: eyes and picks'), pickAll = el('button', 'btn pri', 'Pick the remaining'); ask.type = pickAll.type = 'button'; ask.id = 'srv-claude'; pickAll.id = 'srv-pick'; ask.hidden = !S.sample;
   sh.foot.append(say, ask, pickAll);
   const tiles = new Map();
   const grid = () => { // the column count that makes the tiles largest
@@ -8641,7 +8660,7 @@ async function openSurvey(list) {
   grid(); new ResizeObserver(() => CV && grid()).observe(sh.body);
   // sharper previews replace the thumbnails as they render
   (async () => { for (const img of st.list.slice()) { const cv = await cmpRender(img, 900); if (!CV || !tiles.get(img) || !cv) continue; const im = tiles.get(img).querySelector('img'); im.src = cv.toDataURL('image/jpeg', 0.88); } })();
-  ask.onclick = async () => { ask.disabled = true; say.textContent = 'Sending one small contact sheet to Claude…'; try { st.claude = await claudeCull(st.list); say.textContent = 'Badges marked Claude are Claude’s opinion, not a measurement.'; st.list.forEach(badgeOf); } catch (e) { say.textContent = clMsg(e); } ask.disabled = false; };
+  ask.onclick = async () => { ask.disabled = true; say.textContent = 'Sending one small contact sheet to the assistant…'; try { st.claude = await claudeCull(st.list); say.textContent = 'Badges marked the assistant are the assistant’s opinion, not a measurement.'; st.list.forEach(badgeOf); } catch (e) { say.textContent = clMsg(e); } ask.disabled = false; };
   pickAll.onclick = () => { for (const img of st.list) { img.lib.flag = 1; libSave(img); libTile(img); } toast('Picked ' + st.list.length); closeCmp(); };
   CV.key = e => { if (!CV || CV.kind !== 'survey' || document.querySelector('.dlg,#pal')) return; if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeCmp(); } else if (e.key === 'Enter' && st.list.length >= 2) { e.preventDefault(); e.stopImmediatePropagation(); const l = st.list.slice(-2); openCompare(l); } };
   window.addEventListener('keydown', CV.key, true); CV.drop = drop;
@@ -8653,8 +8672,8 @@ CMD_EXTRA.push(() => {
 });
 // ---- conversational batch editing in the library -------------------------------------------------------------------
 // "warm up everything from the beach by a touch", "make the indoor ones match the third", "export the 4-star ones at
-// 2048". Claude sees a numbered contact sheet and the metadata and answers with a plan of operations over the photo
-// numbers; without Claude a small phrase reader handles the simple cases. The plan is shown, per photo, before and
+// 2048". the assistant sees a numbered contact sheet and the metadata and answers with a plan of operations over the photo
+// numbers; without the assistant a small phrase reader handles the simple cases. The plan is shown, per photo, before and
 // after; nothing changes until Apply, and the whole batch is one undo.
 const BATCH_MAX = 40, BATCH_OPS = ['adjust', 'set', 'look', 'match', 'auto', 'rate', 'flag', 'album', 'export'];
 const BATCH_KEYS = ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'temp', 'tint', 'vibrance', 'saturation', 'texture', 'clarity', 'dehaze', 'vignette', 'grain', 'lookAmt', 'lookMood', 'sharpen', 'nr'];
@@ -8698,7 +8717,7 @@ function batchValidate(r, n) {
   }
   return { summary: typeof (r && r.summary) === 'string' ? r.summary.replace(/\s+/g, ' ').trim().slice(0, 200) : '', ops };
 }
-// without Claude: a few plain phrases
+// without the assistant: a few plain phrases
 const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, last: -1 };
 function batchRules(text, list) {
   const t = ' ' + String(text).toLowerCase().replace(/[’']/g, '') + ' ', n = list.length; let ph = list.map((_, i) => i + 1);
@@ -8806,14 +8825,14 @@ async function openBatch(text) {
   const b = el('div', 'batch'), say = el('p', 'note'), opsEl = el('div', 'b-ops'), rowsEl = el('div', 'b-rows'); b.append(say, opsEl, rowsEl);
   const ft = el('div', 'ft'), msg = el('span', 'msg'), go = el('button', 'btn pri', 'Apply'); go.type = 'button'; go.id = 'batch-go'; go.disabled = true; ft.append(msg, go);
   openDialog('“' + text.slice(0, 60) + (text.length > 60 ? '…' : '') + '”', b, ft); dlgEl.querySelector('.box').classList.add('wide2');
-  say.textContent = S.sample ? 'Sending one contact sheet of ' + list.length + ' small thumbnails and their details to Claude. The originals stay on this device…' : 'Reading the request…';
+  say.textContent = S.sample ? 'Sending one contact sheet of ' + list.length + ' small thumbnails and their details to the assistant. The originals stay on this device…' : 'Reading the request…';
   let plan = null, by = 'page';
   if (S.sample) { try { plan = await batchPlanClaude(text, list); by = 'claude'; } catch (e) { say.textContent = clMsg(e) + ' Trying the simple phrase reader instead.'; } }
   if (!plan || !plan.ops.length) { const r = batchRules(text, list); if (r.ops.length) { plan = r; by = 'page'; } }
   if (!dlgEl) return;
-  if (!plan || !plan.ops.length) { say.textContent = (by === 'claude' ? 'Claude did not find anything to change for that.' : 'Without Claude only simple requests work: warmer or cooler, brighter or darker, more or less contrast or colour, a look name, auto, match the third one, rate them 4 stars, export at 2048.') + ' Nothing was changed.'; __last.batch = { by, ops: [] }; return; }
+  if (!plan || !plan.ops.length) { say.textContent = (by === 'claude' ? 'the assistant did not find anything to change for that.' : 'Without the assistant only simple requests work: warmer or cooler, brighter or darker, more or less contrast or colour, a look name, auto, match the third one, rate them 4 stars, export at 2048.') + ' Nothing was changed.'; __last.batch = { by, ops: [] }; return; }
   const rows = await batchPreview(plan, list); if (!dlgEl) return;
-  say.textContent = (by === 'claude' ? 'Claude’s plan: ' + (plan.summary || 'as below').replace(/[.\s]+$/, '') : 'Read as: ' + plan.ops.map(o => o.op).join(', ')) + '. Untick any photo to leave it out; nothing changes until Apply.';
+  say.textContent = (by === 'claude' ? 'the assistant’s plan: ' + (plan.summary || 'as below').replace(/[.\s]+$/, '') : 'Read as: ' + plan.ops.map(o => o.op).join(', ')) + '. Untick any photo to leave it out; nothing changes until Apply.';
   for (const o of plan.ops) opsEl.appendChild(el('span', 'lchip', o.op[0].toUpperCase() + o.op.slice(1) + ' · ' + o.photos.length + (o.photos.length === 1 ? ' photo' : ' photos')));
   const use = new Set(rows);
   const cnt = () => { go.textContent = 'Apply to ' + use.size + (use.size === 1 ? ' photo' : ' photos'); go.disabled = !use.size; };
@@ -8829,7 +8848,7 @@ async function openBatch(text) {
 }
 CMD_EXTRA.push(() => libVisible() ? [{ g: 'Library', name: 'Undo the last batch', keys: MODK + ' Z', run: batchUndo, when: () => LIBU.length > 0 }].filter(c => c.when()) : []);
 // ---- masks, refined: edges against the full-resolution picture, feather and edge shift, a refine brush that snaps,
-// overlay modes, and a skin detector. A rough mask (Claude's boxes and points grown in the page, a detector, a brush)
+// overlay modes, and a skin detector. A rough mask (the assistant's boxes and points grown in the page, a detector, a brush)
 // becomes a mask whose edge follows the hair, the leaves and the roofline.
 const REFINE_LONG = 1280;      // the guide is read from the full-resolution source at this long edge (the raster is 768^2)
 function refinePlanes(img) {
@@ -9488,24 +9507,7 @@ function buildLayersSection() {
   ta.onkeydown = e => e.stopPropagation(); ta.oninput = () => { const L = L0(); if (L) { L.t = ta.value; schedule(); } }; ta.onchange = () => commit('Text edited');
   const fo = el('select', 'lsel-s'); fo.style.width = '100%'; TEXT_FONTS.forEach(([id, n]) => { const o = el('option', null, n); o.value = id; fo.appendChild(o); }); fo.onkeydown = e => e.stopPropagation();
   fo.onchange = () => { lyEdit(L => { L.font = fo.value; }, 'Typeface'); const L = L0(); if (L) try { document.fonts.load(fontFor(L, 40), L.t || 'A').then(() => { lySig = ''; schedule(); }); } catch (e) {} };
-  const TSTY = [
-    // name, font, fill, gradient end, outline colour, outline, shadow, size, letter spacing, glow
-    ['Clean', 'sans', '#ffffff', '', '#000000', 0, 1, 0.08, 0, ''], ['Impact', 'anton', '#ffffff', '', '#000000', 1.6, 1, 0.12, 0, ''], ['Viral', 'anton', '#ffd400', '', '#000000', 2.2, 1, 0.13, 0, ''], ['Poster', 'bebas', '#f5f1e8', '', '#000000', 0, 1, 0.14, 0.08, ''],
-    ['Gold', 'serif', '#f6dd9b', '#b9873a', '#000000', 0, 1, 0.1, 0.02, ''], ['Rose', 'dmserif', '#ffd9d0', '#d98e7b', '#000000', 0, 1, 0.1, 0.02, ''], ['Chrome', 'mont', '#ffffff', '#8a94a6', '#000000', 0, 1, 0.09, 0.03, ''], ['Airy', 'sans', '#ffffff', '', '#000000', 0, 1, 0.07, 0.32, ''],
-    ['Neon Pink', 'pop', '#ffe3f1', '', '#ff2e88', 0, 0, 0.09, 0.05, '#ff2e88'], ['Neon Blue', 'pop', '#e6f8ff', '', '#2fb6ff', 0, 0, 0.09, 0.05, '#2fb6ff'], ['Fire', 'anton', '#fff2a0', '#ff4d1a', '#000000', 0, 0, 0.12, 0.02, '#ff6a00'], ['Ice', 'pop', '#ffffff', '#7fd3ff', '#000000', 0, 0, 0.09, 0.04, '#7fd3ff'],
-    ['Sunset', 'pacifico', '#ffd27a', '#ff5f6d', '#000000', 0, 1, 0.1, 0, ''], ['Mint', 'pop', '#d6ffe9', '#4fd1a1', '#000000', 0, 1, 0.09, 0.03, ''], ['Editorial', 'corm', '#f4efe6', '', '#000000', 0, 0, 0.11, 0.06, ''], ['Ink', 'mont', '#111111', '', '#ffffff', 0, 0, 0.09, 0.02, ''],
-    ['Retro', 'lobster', '#ffcf5a', '', '#b3261e', 1.6, 1, 0.1, 0.01, ''], ['Comic', 'bangers', '#ffffff', '', '#1b1b1b', 1.8, 1, 0.11, 0.04, ''], ['Marker', 'marker', '#ffe14a', '', '#000000', 1.4, 0, 0.09, 0, ''], ['Alert', 'mont', '#ff3b30', '', '#ffffff', 1.4, 1, 0.1, 0, ''],
-    ['Cinema', 'cinzel', '#f1e6cf', '', '#000000', 0, 1, 0.09, 0.14, ''], ['Cyber', 'orbit', '#9dfcff', '#4d7cff', '#000000', 0, 0, 0.08, 0.1, '#35e0ff'], ['Script', 'dancing', '#ffffff', '', '#000000', 0, 1, 0.12, 0, ''], ['Note', 'mono', '#c9f27a', '', '#000000', 0, 0, 0.07, 0.04, '']];
-  const stGrid = el('div', 'tsty');
-  TSTY.forEach(([nm, font, fill, grad, stroke, sw, sh, fs, ls, glow]) => {
-    const b = el('button', 'tsty-b'); b.type = 'button'; b.title = nm; b.setAttribute('aria-label', 'Text style ' + nm);
-    const a = el('span', 'tsty-a', 'Aa'); const f = TEXT_FONTS.find(q => q[0] === font); a.style.font = f[2].replace('{s}', '24').replace(/^italic /, 'italic ');
-    if (grad) { a.style.backgroundImage = 'linear-gradient(180deg,' + fill + ' 20%,' + grad + ' 95%)'; a.style.webkitBackgroundClip = 'text'; a.style.backgroundClip = 'text'; a.style.webkitTextFillColor = 'transparent'; } else a.style.color = fill;
-    const fx = []; if (glow) fx.push('drop-shadow(0 0 5px ' + glow + ')'); if (sw) fx.push('drop-shadow(0 0 0.6px ' + stroke + ')', 'drop-shadow(0 0 1px ' + stroke + ')'); else if (sh) fx.push('drop-shadow(0 2px 4px rgba(0,0,0,.6))'); if (fx.length) a.style.filter = fx.join(' ');
-    b.append(a, el('span', 'tsty-n', nm));
-    b.onclick = () => { lyEdit(L => { L.font = font; L.fill = fill; L.grad = grad; L.stroke = stroke; L.sw = sw; L.shadow = !!sh; L.fs = fs; L.ls = ls; L.glow = glow; }, 'Text style: ' + nm); const L = L0(); if (L) try { document.fonts.load(fontFor(L, 40), L.t || 'A').then(() => { lySig = ''; schedule(); }); } catch (e) {} };
-    stGrid.appendChild(b);
-  });
+  const stBox = styleBox(S2 => { lyEdit(L => { L.font = S2.font; L.fill = S2.fill; L.grad = S2.grad; L.stroke = S2.stroke; L.sw = S2.sw; L.shadow = !!S2.sh; L.fs = S2.fs; L.ls = S2.ls; L.glow = S2.glow; }, 'Text style: ' + S2.nm); const L = L0(); if (L) try { document.fonts.load(fontFor(L, 40), L.t || 'A').then(() => { lySig = ''; schedule(); }); } catch (e) {} });
   const lsS = slider({ id: 'ly-ls', label: 'Letter spacing', name: 'Letter spacing', min: -5, max: 60, step: 1, def: 0, get: () => L0() ? Math.round((L0().ls || 0) * 100) : 0, set: v => { const L = L0(); if (L) { L.ls = v / 100; schedule(); } } });
   const hueShift = (hex, d) => { const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, bl = parseInt(hex.slice(5, 7), 16) / 255, mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), l = (mx + mn) / 2, dd = mx - mn; let h = 0, sa = 0;
     if (dd) { sa = l > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn); h = mx === r ? ((g - bl) / dd + 6) % 6 : mx === g ? (bl - r) / dd + 2 : (r - g) / dd + 4; h *= 60; }
@@ -9515,7 +9517,7 @@ function buildLayersSection() {
   fxRow.append(chip('Glow', null, () => L0() && L0().glow, () => lyEdit(L => { L.glow = L.glow ? '' : (L.fill || '#ffffff'); }, 'Text glow')),
     chip('Gradient', null, () => L0() && L0().grad, () => lyEdit(L => { L.grad = L.grad ? '' : hueShift(L.fill || '#ffffff', 40); }, 'Text gradient')));
   syncers.push(() => lsS.sync && lsS.sync());
-  txWrap.append(sub('Text'), ta, sub('Styles'), stGrid, lsS, fxRow); pr.appendChild(txWrap); const foRow = row('Typeface', fontPick(fo));
+  txWrap.append(sub('Text'), ta, stBox, lsS, fxRow); pr.appendChild(txWrap); const foRow = row('Typeface', fontPick(fo));
   // actions
   pr.appendChild(sub('Arrange'));
   const act = el('div', 'row'); act.style.cssText = 'flex-wrap:wrap;gap:6px;margin:4px 0';
@@ -9742,7 +9744,7 @@ function wire() {
   // ask box
   const ai = $('#ask-in');
   ai.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); askClaude(ai.value); } if (e.key === 'Escape') { ai.blur(); if (S.claudeOpen) toggleClaude(false); } });
-  ai.addEventListener('focus', () => { if (!askBusy) { $('#ask-sug').hidden = false; placeFix(); $('#ask-priv').hidden = false; $('#ask-priv').textContent = 'Asking sends your request and a small (768 px) copy of this edit to Claude. The full-size photo stays in this page.'; } });
+  ai.addEventListener('focus', () => { if (!askBusy) { $('#ask-sug').hidden = false; placeFix(); $('#ask-priv').hidden = false; $('#ask-priv').textContent = 'Asking sends your request and a small (768 px) copy of this edit to the assistant. The full-size photo stays in this page.'; } });
   ai.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== ai) { if (!askBusy) $('#ask-priv').hidden = true; } }, 120); });
   $('#ask-point').onclick = () => armPoint();
   document.addEventListener('pointerdown', e => { if ($('#ghosttip').hidden && ghostT) ghostArm(); }, true);   // any touch restarts the idle clock
@@ -9863,6 +9865,33 @@ setTimeout(() => { if (window.__app) window.__app.libx = { libExport, libImport 
 
 
 // ---- the colour picker and the typeface list (replace the plain system pop-ups) ----
+
+const TSTY_LIST = [
+  // name, font, fill, gradient end, outline colour, outline, shadow, size, letter spacing, glow
+  ['Clean', 'sans', '#ffffff', '', '#000000', 0, 1, 0.08, 0, ''], ['Impact', 'anton', '#ffffff', '', '#000000', 1.6, 1, 0.12, 0, ''], ['Viral', 'anton', '#ffd400', '', '#000000', 2.2, 1, 0.13, 0, ''], ['Poster', 'bebas', '#f5f1e8', '', '#000000', 0, 1, 0.14, 0.08, ''],
+  ['Gold', 'serif', '#f6dd9b', '#b9873a', '#000000', 0, 1, 0.1, 0.02, ''], ['Rose', 'dmserif', '#ffd9d0', '#d98e7b', '#000000', 0, 1, 0.1, 0.02, ''], ['Chrome', 'mont', '#ffffff', '#8a94a6', '#000000', 0, 1, 0.09, 0.03, ''], ['Airy', 'sans', '#ffffff', '', '#000000', 0, 1, 0.07, 0.32, ''],
+  ['Neon Pink', 'pop', '#ffe3f1', '', '#ff2e88', 0, 0, 0.09, 0.05, '#ff2e88'], ['Neon Blue', 'pop', '#e6f8ff', '', '#2fb6ff', 0, 0, 0.09, 0.05, '#2fb6ff'], ['Fire', 'anton', '#fff2a0', '#ff4d1a', '#000000', 0, 0, 0.12, 0.02, '#ff6a00'], ['Ice', 'pop', '#ffffff', '#7fd3ff', '#000000', 0, 0, 0.09, 0.04, '#7fd3ff'],
+  ['Sunset', 'pacifico', '#ffd27a', '#ff5f6d', '#000000', 0, 1, 0.1, 0, ''], ['Mint', 'pop', '#d6ffe9', '#4fd1a1', '#000000', 0, 1, 0.09, 0.03, ''], ['Editorial', 'corm', '#f4efe6', '', '#000000', 0, 0, 0.11, 0.06, ''], ['Ink', 'mont', '#111111', '', '#ffffff', 0, 0, 0.09, 0.02, ''],
+  ['Retro', 'lobster', '#ffcf5a', '', '#b3261e', 1.6, 1, 0.1, 0.01, ''], ['Comic', 'bangers', '#ffffff', '', '#1b1b1b', 1.8, 1, 0.11, 0.04, ''], ['Marker', 'marker', '#ffe14a', '', '#000000', 1.4, 0, 0.09, 0, ''], ['Alert', 'mont', '#ff3b30', '', '#ffffff', 1.4, 1, 0.1, 0, ''],
+  ['Cinema', 'cinzel', '#f1e6cf', '', '#000000', 0, 1, 0.09, 0.14, ''], ['Cyber', 'orbit', '#9dfcff', '#4d7cff', '#000000', 0, 0, 0.08, 0.1, '#35e0ff'], ['Script', 'dancing', '#ffffff', '', '#000000', 0, 1, 0.12, 0, ''], ['Note', 'mono', '#c9f27a', '', '#000000', 0, 0, 0.07, 0.04, '']];
+// a "Styles" bar with an arrow; the tiles open and close beneath it
+function styleBox(pick, opts) {
+  opts = opts || {}; const box = el('div', 'tsty-box'), head = el('button', 'tsty-h'), arrow = icon('chev'), wrap = el('div', 'tsty-w'), inner = el('div'), grid = el('div', 'tsty');
+  head.type = 'button'; head.setAttribute('aria-expanded', 'false'); head.append(el('span', null, 'Styles'), el('em', null, TSTY_LIST.length + ' looks'), arrow);
+  TSTY_LIST.forEach(([nm, font, fill, grad, stroke, sw, sh, fs, ls, glow]) => {
+    const b = el('button', 'tsty-b'); b.type = 'button'; b.title = nm; b.setAttribute('aria-label', 'Text style ' + nm);
+    const a = el('span', 'tsty-a', 'Aa'); const f = TEXT_FONTS.find(q => q[0] === font); a.style.font = f[2].replace('{s}', '24').replace(/^italic /, 'italic ');
+    if (grad) { a.style.backgroundImage = 'linear-gradient(180deg,' + fill + ' 20%,' + grad + ' 95%)'; a.style.webkitBackgroundClip = 'text'; a.style.backgroundClip = 'text'; a.style.webkitTextFillColor = 'transparent'; } else a.style.color = fill;
+    const fx = []; if (glow) fx.push('drop-shadow(0 0 5px ' + glow + ')'); if (sw) fx.push('drop-shadow(0 0 0.6px ' + stroke + ')', 'drop-shadow(0 0 1px ' + stroke + ')'); else if (sh) fx.push('drop-shadow(0 2px 4px rgba(0,0,0,.6))'); if (fx.length) a.style.filter = fx.join(' ');
+    b.append(a, el('span', 'tsty-n', nm));
+    b.onclick = () => pick({ nm, font, fill, grad, stroke, sw, sh, fs, ls, glow });
+    grid.appendChild(b);
+  });
+  inner.appendChild(grid); wrap.appendChild(inner); box.append(head, wrap);
+  const set = on => { box.classList.toggle('open', on); wrap.classList.toggle('open', on); head.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  head.onclick = () => set(!wrap.classList.contains('open'));
+  return box;
+}
 function fontPick(sel) {
   const w = el('div', 'fpk'), btn = el('button', 'fpk-b'), lab = el('span', 'fpk-n'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'listbox'); btn.append(lab, icon('chev'));
   const cur = () => TEXT_FONTS.find(f => f[0] === sel.value) || TEXT_FONTS[0];
