@@ -735,7 +735,8 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 #app[data-mode="pro"] .simple-only{display:none!important}
 #app[data-mode="simple"] #scope,#app[data-mode="simple"] #toolbar2{display:none!important}
 #simple .spanel{height:196px;position:relative;overflow:hidden}
-#simple .spane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:4px 0 6px}
+#simple .spane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;padding:4px 0 6px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+#simple .spane>*{flex:none}
 #simple .spane.off{opacity:0;pointer-events:none;visibility:hidden}
 #simple .spane.ghost{pointer-events:none;z-index:2}
 #simple .stools{display:flex;justify-content:space-around;height:62px;border-top:1px solid var(--ln);padding:0 max(4px,env(safe-area-inset-right,0px)) 0 max(4px,env(safe-area-inset-left,0px))}
@@ -9889,7 +9890,7 @@ function styleBox(pick, opts) {
   });
   inner.appendChild(grid); wrap.appendChild(inner); box.append(head, wrap);
   const set = on => { box.classList.toggle('open', on); wrap.classList.toggle('open', on); head.setAttribute('aria-expanded', on ? 'true' : 'false'); };
-  head.onclick = () => set(!wrap.classList.contains('open'));
+  head.onclick = () => { const on = !wrap.classList.contains('open'); set(on); if (on) setTimeout(() => { try { grid.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 360); };
   return box;
 }
 function fontPick(sel) {
