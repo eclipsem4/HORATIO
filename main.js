@@ -11,7 +11,8 @@ function createWindow() {
   Menu.setApplicationMenu(null);
   win.once('ready-to-show', () => win.show());
   setTimeout(() => { if (!win.isDestroyed() && !win.isVisible()) win.show(); }, 3000);
-  win.loadFile(path.join(__dirname, 'app', 'index.html'));
+  // the Microsoft Store package opens the page with ?store=1 (it then shows only the finished modes)
+  win.loadFile(path.join(__dirname, 'app', 'index.html'), process.windowsStore ? { query: { store: '1' } } : undefined);
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
 }
 
