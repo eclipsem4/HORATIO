@@ -5,7 +5,7 @@ module.exports = Object.assign({}, base, {
   win: { icon: 'build/icon.ico', target: [{ target: 'appx', arch: ['x64', 'arm64'] }] },
   appx: {
     applicationId: 'Horatio',
-    displayName: 'Horatio',
+    displayName: process.env.STORE_DISPLAY_NAME || 'Horatio Photo Studio',
     identityName: process.env.STORE_IDENTITY_NAME || 'Placeholder.Horatio',
     publisher: process.env.STORE_PUBLISHER || 'CN=00000000-0000-0000-0000-000000000000',
     publisherDisplayName: process.env.STORE_PUBLISHER_NAME || 'Horatio',

@@ -1,6 +1,6 @@
 # Microsoft Store listing (copy and paste into Partner Center)
 
-**Name:** Horatio
+**Name to reserve:** Horatio Photo Studio (if taken, Horatio)
 **Category:** Photo & video (Photo editing)
 **Privacy policy URL:** https://github.com/eclipsem4/HORATIO/blob/main/PRIVACY.md
 **Price:** Free
@@ -17,6 +17,7 @@ Horatio is a photo studio for Windows that keeps everything on your computer.
 - Layers: text with 22 typefaces and 24 ready-made styles, shapes, photo layers with crop and adjustments, and Edit points to reshape any shape.
 - Looks and light leaks: presets, saved looks and film-style effects.
 - Simple and Pro modes: a calm, quick editor or the full set of controls. Ultra is coming soon.
+- Export: one-tap presets (YouTube thumbnail, web, email, under 2 MB), size and quality controls.
 - Backup: Export and Import your whole library in one file.
 - Private: no account, no tracking. Your photos never leave your device.
 - Runs natively on Intel/AMD and on Windows on ARM.

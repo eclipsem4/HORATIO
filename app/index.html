@@ -66,6 +66,7 @@
 
 .tsty{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
 
+.epre{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}.epre-l{font:600 10px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-right:2px}
 .tsty-box{margin:6px 0 4px}
 .tsty-h{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border-radius:10px;background:var(--bg0);border:1px solid var(--ln2);color:var(--t2);font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .16s,color .16s,background .16s}
 .tsty-h:hover{border-color:rgba(240,180,92,.55);color:var(--t1)}
@@ -7908,6 +7909,10 @@ function openExport() {
   const multi = el('button', 'linkb'); multi.type = 'button'; multi.id = 'exp-story'; multi.textContent = 'Story with 2 to 4 photos'; multi.onclick = () => openStory();
   const dims = el('span', 'num edims'); dims.id = 'exp-dims';
   const sumRow = el('div', 'esum'); sumRow.append(dims, el('span', 'sp'), multi); b.appendChild(sumRow);
+  const PRE = [['YouTube thumbnail', { fmt: 'jpg', q: 88, size: { mode: 'long', long: 1280 } }], ['Web, 2048 px', { fmt: 'jpg', q: 85, size: { mode: 'long', long: 2048 } }], ['Email, 1200 px', { fmt: 'jpg', q: 80, size: { mode: 'long', long: 1200 } }], ['Under 2 MB', { fmt: 'jpg', q: 90, size: { mode: 'bytes', mb: 2 } }], ['Best quality', { fmt: 'png', size: { mode: 'full' } }]];
+  const preRow = el('div', 'epre'); preRow.append(el('span', 'epre-l', 'Presets'));
+  PRE.forEach(([nm, o]) => { const c = el('button', 'chip'); c.type = 'button'; c.textContent = nm; c.onclick = () => { EXP.target = 'file'; EXP.fmt = o.fmt; if (o.q) EXP.q = o.q; EXP.size = Object.assign({}, EXP.size, o.size); save(); upd(); try { toast(nm + ' applied', 1400); } catch (e) {} }; preRow.appendChild(c); });
+  b.appendChild(preRow);
   // More: the file settings
   const more = el('details', 'emore'); more.id = 'exp-more'; const sm = el('summary', null, 'More settings'); more.appendChild(sm); b.appendChild(more);
   const row = (label, c) => { const r = el('div', 'frow'); r.append(el('span', null, label), c); more.appendChild(r); return r; };
@@ -9048,6 +9053,7 @@ function lyClean(arr) { // anything that arrives from outside (a link, storage) 
     sw: num(l.sw, 0, 20, 0), radius: num(l.radius, 0, 100, 0), fh: !!l.fh, fv: !!l.fv, shadow: !!l.shadow, src: l.src, ar: num(l.ar, 0.05, 20, 1),
     pts: Array.isArray(l.pts) && l.pts.length >= 3 && l.type !== 'text' && l.type !== 'line' && l.type !== 'arrow' ? l.pts.slice(0, 64).map(p => { const v = (a) => Array.isArray(a) ? [num(a[0], -3, 3, 0), num(a[1], -3, 3, 0)] : null; p = p || {}; return { x: num(p.x, -3, 3, 0), y: num(p.y, -3, 3, 0), a: v(p.a), b: v(p.b), s: !!p.s }; }) : null,
     cl: num(l.cl, 0, 0.95, 0), cr: num(l.cr, 0, 0.95, 0), ct: num(l.ct, 0, 0.95, 0), cb: num(l.cb, 0, 0.95, 0), ab: num(l.ab, -100, 100, 0), ac: num(l.ac, -100, 100, 0), as: num(l.as, -100, 100, 0), aw: num(l.aw, -100, 100, 0), ah: num(l.ah, -180, 180, 0), abl: num(l.abl, 0, 100, 0), ag: num(l.ag, 0, 100, 0), ase: num(l.ase, 0, 100, 0), ainv: !!l.ainv,
+    shc: col(l.shc, '#000000'), shb: num(l.shb, 0, 100, 14), shd: num(l.shd, 0, 60, 7), sha: num(l.sha, -180, 360, 90), sho: num(l.sho, 0, 100, 55), gs: num(l.gs, 0, 100, 30),
     ls: num(l.ls, -0.1, 1, 0), glow: l.glow ? col(l.glow, '#ffffff') : '', grad: l.grad ? col(l.grad, '#ffffff') : '',
     t: typeof l.t === 'string' ? l.t.slice(0, 200) : 'Text', font: TEXT_FONTS.some(f => f[0] === l.font) ? l.font : 'sans', fs: num(l.fs, 0.005, 0.6, 0.08)
   }));
@@ -9058,18 +9064,21 @@ function lyBox(L, u) { // the layer's box in px, where u is the photo width in p
   if (L.type === 'text') { const px = Math.max(4, L.fs * u); lyMc.font = fontFor(L, px); if ('letterSpacing' in lyMc) lyMc.letterSpacing = ((L.ls || 0) * px).toFixed(1) + 'px'; const ls = String(L.t || ' ').split('\n'); let w = 0; for (const s of ls) w = Math.max(w, lyMc.measureText(s || ' ').width); return [w + px * 0.3, px * 1.2 * ls.length]; }
   return [Math.max(1, L.w * u), Math.max(1, L.h * u)];
 }
+const hexA = (h, a) => { const n = parseInt(String(h || '#000000').slice(1), 16) || 0; return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 function lyDraw(x, L, ph, blend) { // ph: the photo rectangle [x, y, w, h] in the units of x
+  if (L.glow && L.type !== 'text' && !L.__g) { const G = Object.assign({}, L, { __g: 1, shadow: false }); lyDraw(x, G, ph, blend); lyDraw(x, G, ph, blend); }
   const u = ph[2], [W, H] = lyBox(L, u), sw = L.sw / 100 * u;
   x.save(); x.translate(ph[0] + L.x * ph[2], ph[1] + L.y * ph[3]); x.rotate(L.rot * Math.PI / 180);
   x.globalAlpha = clamp(L.op, 0, 100) / 100; if (blend) x.globalCompositeOperation = blend;
-  if (L.shadow) { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = u * 0.014; x.shadowOffsetX = 0; x.shadowOffsetY = u * 0.007; }
+  if (L.__g) { x.shadowColor = L.glow; x.shadowBlur = u * (L.gs == null ? 30 : L.gs) / 1000; x.shadowOffsetX = x.shadowOffsetY = 0; }
+  else if (L.shadow) { const an = (L.sha == null ? 90 : L.sha) * Math.PI / 180, ds = u * (L.shd == null ? 7 : L.shd) / 1000; x.shadowColor = hexA(L.shc, (L.sho == null ? 55 : L.sho) / 100); x.shadowBlur = u * (L.shb == null ? 14 : L.shb) / 1000; x.shadowOffsetX = Math.cos(an) * ds; x.shadowOffsetY = Math.sin(an) * ds; }
   x.scale(L.fh ? -1 : 1, L.fv ? -1 : 1); x.lineJoin = 'round'; x.lineCap = 'round';
   const fillIt = () => { if (L.fill) { x.fillStyle = L.fill; x.fill(); } }, strokeIt = () => { if (sw > 0) { x.strokeStyle = L.stroke; x.lineWidth = sw; x.stroke(); } };
   if (L.pts && L.type !== 'image' && L.type !== 'text' && L.type !== 'line' && L.type !== 'arrow') { x.beginPath(); lyPathPts(x, L.pts, W, H); fillIt(); strokeIt(); x.restore(); return; }
   switch (L.type) {
     case 'image': {
       const im = LYIMG.get(L.src); if (!im) break; const r = Math.min(W, H) / 2 * L.radius / 100, bp = () => { x.beginPath(); if (L.pts) lyPathPts(x, L.pts, W, H); else rrect(x, -W / 2, -H / 2, W, H, r); };
-      if (L.shadow) { bp(); x.fillStyle = '#000'; x.fill(); }
+      if (L.shadow || L.__g) { bp(); x.fillStyle = '#000'; x.fill(); }
       x.save(); x.shadowColor = 'transparent'; bp(); x.clip(); const pr = lyProc(L, im); x.drawImage(pr.cv, pr.sx, pr.sy, pr.sw, pr.sh, -W / 2, -H / 2, W, H); x.restore();
       if (sw > 0) { x.shadowColor = 'transparent'; bp(); strokeIt(); } break; }
     case 'rect': x.beginPath(); rrect(x, -W / 2, -H / 2, W, H, Math.min(W, H) / 2 * L.radius / 100); fillIt(); strokeIt(); break;
@@ -9083,7 +9092,7 @@ function lyDraw(x, L, ph, blend) { // ph: the photo rectangle [x, y, w, h] in th
       const px = Math.max(4, L.fs * u), ls = String(L.t || '').split('\n'); x.font = fontFor(L, px); x.textAlign = 'center'; x.textBaseline = 'middle'; if ('letterSpacing' in x) x.letterSpacing = ((L.ls || 0) * px).toFixed(1) + 'px';
       const TH = px * 1.2 * ls.length; let fs0 = L.fill; if (L.fill && L.grad) { const g = x.createLinearGradient(0, -TH / 2, 0, TH / 2); g.addColorStop(0.15, L.fill); g.addColorStop(0.95, L.grad); fs0 = g; }
       ls.forEach((s, j) => { const yy = (j - (ls.length - 1) / 2) * px * 1.2; if (sw > 0) { x.strokeStyle = L.stroke; x.lineWidth = sw * 2; x.lineJoin = 'round'; x.miterLimit = 2; x.strokeText(s, 0, yy); }
-        if (L.fill) { if (L.glow) { x.save(); x.shadowColor = L.glow; x.shadowBlur = px * 0.38; x.shadowOffsetX = x.shadowOffsetY = 0; x.fillStyle = fs0; x.fillText(s, 0, yy); x.fillText(s, 0, yy); x.restore(); } x.fillStyle = fs0; x.fillText(s, 0, yy); } }); break; }
+        if (L.fill) { if (L.glow) { x.save(); x.shadowColor = L.glow; x.shadowBlur = px * (L.gs == null ? 30 : L.gs) / 80; x.shadowOffsetX = x.shadowOffsetY = 0; x.fillStyle = fs0; x.fillText(s, 0, yy); x.fillText(s, 0, yy); x.restore(); } x.fillStyle = fs0; x.fillText(s, 0, yy); } }); break; }
   }
   x.restore();
 }
@@ -9504,6 +9513,12 @@ function buildLayersSection() {
   const fillRow = colRow('Fill', 'fill', true), strokeRow = colRow('Stroke', 'stroke', false);
   const swS = slider({ id: 'ly-sw', label: 'Stroke size', name: 'Stroke size', min: 0, max: 10, step: 0.1, dec: 1, def: 0, get: () => L0() ? L0().sw : 0, set: v => { const L = L0(); if (L) { L.sw = v; schedule(); } } }); pr.appendChild(swS);
   const shRow = el('div', 'row'); shRow.style.margin = '4px 0 6px'; shRow.appendChild(chip('Drop shadow', null, () => L0() && L0().shadow, () => lyEdit(L => { L.shadow = !L.shadow; }, 'Drop shadow'))); pr.appendChild(shRow);
+  const fxS = (id, label, key, min, max, step, def) => slider({ id: 'ly-' + id, label, name: label, min, max, step, dec: 0, def, get: () => L0() && L0()[key] != null ? L0()[key] : def, set: v => { const L = L0(); if (L) { L[key] = v; schedule(); } } });
+  const shWrap = el('div'), shS = [fxS('shb', 'Shadow blur', 'shb', 0, 100, 1, 14), fxS('shd', 'Shadow distance', 'shd', 0, 60, 1, 7), fxS('sha', 'Shadow angle', 'sha', -180, 360, 1, 90), fxS('sho', 'Shadow strength', 'sho', 0, 100, 1, 55)];
+  shWrap.append(colRow('Shadow colour', 'shc', false), ...shS); pr.appendChild(shWrap);
+  const glRow = el('div', 'row'); glRow.style.margin = '4px 0 6px'; glRow.appendChild(chip('Glow', null, () => L0() && L0().glow, () => lyEdit(L => { L.glow = L.glow ? '' : '#ffd36a'; }, 'Glow'))); pr.appendChild(glRow);
+  const glWrap = el('div'), glS = fxS('gs', 'Glow size', 'gs', 0, 100, 1, 30); glWrap.append(colRow('Glow colour', 'glow', false), glS); pr.appendChild(glWrap);
+  syncers.push(() => { const L = L0(); shWrap.style.display = L && L.shadow ? '' : 'none'; glRow.style.display = !L || L.type === 'text' ? 'none' : ''; glWrap.style.display = L && L.glow ? '' : 'none'; if (L) { shS.forEach(q => q.sync && q.sync()); glS.sync && glS.sync(); } });
   // text
   const txWrap = el('div'); const ta = el('textarea'); ta.id = 'ly-text'; ta.rows = 2; ta.maxLength = 200; ta.setAttribute('aria-label', 'Layer text'); ta.style.cssText = 'width:100%;resize:vertical;background:var(--bg0);border:1px solid var(--ln2);border-radius:3px;padding:6px 8px;user-select:text;-webkit-user-select:text;font:13px var(--f);color:var(--t1)';
   ta.onkeydown = e => e.stopPropagation(); ta.oninput = () => { const L = L0(); if (L) { L.t = ta.value; schedule(); } }; ta.onchange = () => commit('Text edited');
@@ -9755,7 +9770,8 @@ function wire() {
   const onResize = () => { layout(); S.pan = [0, 0]; if (S.zoom != null) clampPan(); invalidate(2); };
   if (window.ResizeObserver) new ResizeObserver(() => { invalidate(2); }).observe(viewEl);
   window.addEventListener('resize', onResize); phoneMQ.addEventListener ? phoneMQ.addEventListener('change', onResize) : phoneMQ.addListener(onResize);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); else { try { if (S.cur && S.cur.dbid) libSave(S.cur, true); } catch (e) {} } });
+  window.addEventListener('pagehide', () => { try { if (S.cur && S.cur.dbid) libSave(S.cur, true); } catch (e) {} });
   document.addEventListener('pointerdown', e => { const m = $('#menu'); if (m && !m.contains(e.target)) m.remove(); });
   if (GL) {
     E.onlost = () => { busy(true, 'The graphics context was lost. Restoring…', 0); };
@@ -9997,6 +10013,7 @@ function openMenu() {
 }
 function setTheme(t) { appEl.dataset.theme = t === 'light' ? 'light' : 'dark'; store.set('theme', appEl.dataset.theme); const b = $('#b-theme'); if (b) b.classList.toggle('on', t === 'light'); document.querySelectorAll('#simple .dialw').forEach(d => d.draw && d.draw()); schedule(); }
 function boot() {
+  try { if (!store.get('tipSeen', false)) { let n = 0; const iv = setInterval(() => { n++; if (n > 600) clearInterval(iv); else if (S.cur && !libVisible() && !document.querySelector('.dlg,#dlg:not([hidden])')) { clearInterval(iv); store.set('tipSeen', true); setTimeout(() => toast('Tip: press Ctrl+K to find any tool, and ? for all shortcuts', 5200), 900); } }, 1000); } } catch (e) {}
   try { if (/[?&]store=1\b/.test(location.search)) { const u = document.querySelector('#mode-seg .ultra'); if (u) u.remove(); } } catch (e) {}
   { const sp0 = document.getElementById('splash'); if (sp0) sp0.remove(); }
   setTheme(store.get('theme', 'dark'));
