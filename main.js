@@ -35,5 +35,14 @@ ipcMain.handle('fs:save', async (e, dir, filename, bytes) => {
   } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
 });
 
+// the cut-out engine files (app/hm) are read here, so the page never needs file:// fetch rights
+ipcMain.handle('hm:read', async (e, rel) => {
+  try {
+    const name = path.basename(String(rel || ''));
+    if (!/^[\w.\-]+$/.test(name)) return null;
+    return new Uint8Array(fs.readFileSync(path.join(__dirname, 'app', 'hm', name)));
+  } catch (err) { return null; }
+});
+
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());

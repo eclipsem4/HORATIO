@@ -2171,3 +2171,13 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
+
+## Background removal (cut-out) engine
+
+The cut-out tool runs entirely on this device, with no network use.
+
+- ONNX Runtime Web (Microsoft), MIT licence: the engine that runs the models.
+- U2-Net (u2netp), Apache License 2.0: the Fast detail model.
+- IS-Net (DIS, quantised), Apache License 2.0: the Precise detail model.
+
+Licence texts: https://opensource.org/license/mit and https://www.apache.org/licenses/LICENSE-2.0
