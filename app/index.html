@@ -1865,7 +1865,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.l
 @keyframes hmPing{to{box-shadow:0 0 0 9px rgba(240,180,92,0)}}
 .hm-st.hm-cd{animation:none}
 #splash{display:none!important}
-</style>
+</style><style>#lib.booting>*:not(.lhd){visibility:hidden}html,body{background:#09090a}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-heal" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" stroke-dasharray="2 1.6"/><path d="M8 5.6v4.8M5.600 8h4.800"/></symbol>
@@ -7874,7 +7874,7 @@ function buildFramePane(host) {
   for (const T of TPL) { const b = el('button', 'ftile tpl'); b.type = 'button'; b.dataset.tpl = T.id; b.setAttribute('aria-label', 'Template: ' + T.name); b.append(templateTile(T), el('span', null, T.name)); b.onclick = () => { applyTemplate(T); S.fsub = 'style'; syncFrameSub(); }; sr.appendChild(b); }
   sr.appendChild(el('i', 'fsep'));
   for (const [id, name] of FRAME_STYLES) { const b = el('button', 'ftile'); b.type = 'button'; b.title = name; b.setAttribute('aria-label', 'Frame: ' + name); const cv = frameTile(id); b.append(cv, el('span', null, name));
-    b.onclick = () => { P.frame.style = id; if (id !== 'none' && P.frame.size < 2 && id !== 'film') P.frame.size = 5; syncAll(); invalidate(2); commit('Frame: ' + name); S.fsub = id === 'color' ? 'color' : 'style'; syncFrameSub(); }; sr.appendChild(b); syncers.push(() => b.classList.toggle('on', P.frame.style === id && !P.text.length)); }
+    b.onclick = () => { P.frame.style = id; if (id === 'none') dropTemplateText(); if (id !== 'none' && P.frame.size < 2 && id !== 'film') P.frame.size = 5; syncAll(); invalidate(2); commit('Frame: ' + name); S.fsub = id === 'color' ? 'color' : 'style'; syncFrameSub(); }; sr.appendChild(b); syncers.push(() => b.classList.toggle('on', P.frame.style === id && !P.text.length)); }
   const fr = el('div', 'srow');
   for (const [id, name] of FRAME_ASPECTS) { const c = el('button', 'chip', name); c.type = 'button'; c.onclick = () => { P.frame.aspect = id; syncAll(); invalidate(2); commit('Format ' + name); }; syncers.push(() => c.classList.toggle('on', P.frame.aspect === id)); fr.appendChild(c); }
   const dt = el('button', 'chip'); dt.type = 'button'; dt.append(icon('date'), el('span', null, 'Date')); dt.onclick = () => { P.frame.date = !P.frame.date; syncAll(); schedule(); commit(P.frame.date ? 'Date stamp on' : 'Date stamp off'); }; syncers.push(() => dt.classList.toggle('on', P.frame.date)); fr.appendChild(dt);
@@ -7925,6 +7925,12 @@ const TPL = [
   { id: 'dateback', name: 'Date back', frame: { style: 'none', aspect: 'fit', date: true }, text: [] },
   { id: 'story', name: 'Story card', frame: { style: 'color', color: '#e9dcc6', size: 5, aspect: '9:16' }, text: [{ t: 'a little update', font: 'serif', size: 6.5, y: 0.1, color: '#2a2420' }, { t: '@yourname', font: 'sans', size: 2.8, y: 0.93, color: '#2a2420', ls: 0.14 }] }
 ];
+// choosing the plain border also removes the words a template put on the photo (text the person typed themselves stays)
+function dropTemplateText() {
+  const own = new Set(); for (const T of TPL) for (const t of T.text) own.add(t.t);
+  const keep = P.text.filter(t => !own.has(t.t));
+  if (keep.length !== P.text.length) { P.text = keep; S.textSel = keep.length ? 0 : -1; }
+}
 function applyTemplate(T) {
   P.frame = Object.assign(JSON.parse(JSON.stringify(DEF.frame)), T.frame);
   P.text = T.text.map(t => Object.assign({ x: 0.5, align: 'center', ls: 0, up: false }, t));
@@ -7957,7 +7963,7 @@ function buildFrameSection() {
   const b = section('frame', 'Frame and text', { home: 'r:frame', short: 'Frame', keys: ['frame', 'text'], reset: () => { P.frame = JSON.parse(JSON.stringify(DEF.frame)); P.text = []; S.textSel = -1; syncAll(); invalidate(2); commit('Frame reset'); } });
   const row = (label, c) => { const r = el('div', 'frow sm'); r.append(el('span', null, label), c); b.appendChild(r); return r; };
   { const tr = el('div', 'srow pro ftiles'); for (const T of TPL) { const bt = el('button', 'ftile tpl'); bt.type = 'button'; bt.append(templateTile(T), el('span', null, T.name)); bt.onclick = () => applyTemplate(T); tr.appendChild(bt); } b.appendChild(sub('Templates')); b.appendChild(tr); }
-  row('Border', seg(FRAME_STYLES.map(([id, n]) => [id, n]), () => P.frame.style, v => { P.frame.style = v; if (v !== 'none' && P.frame.size < 2 && v !== 'film') P.frame.size = 5; syncAll(); invalidate(2); commit('Frame: ' + v); })).classList.add('wrap');
+  row('Border', seg(FRAME_STYLES.map(([id, n]) => [id, n]), () => P.frame.style, v => { P.frame.style = v; if (v === 'none') dropTemplateText(); if (v !== 'none' && P.frame.size < 2 && v !== 'film') P.frame.size = 5; syncAll(); invalidate(2); commit('Frame: ' + v); })).classList.add('wrap');
   row('Format', seg(FRAME_ASPECTS.map(([id, n]) => [id, n]), () => P.frame.aspect, v => { P.frame.aspect = v; syncAll(); invalidate(2); commit('Format ' + v); }));
   b.appendChild(slider({ id: 'frame-size', label: 'Width', min: 0, max: 30, step: 0.5, dec: 1, def: 5, get: () => P.frame.size, set: v => { P.frame.size = v; schedule(); } }));
   const cr = el('div', 'srow pro'); FRAME_COLORS.forEach(c => { const x = el('button', 'sw'); x.type = 'button'; x.style.background = c; x.setAttribute('aria-label', 'Frame colour ' + c); x.onclick = () => { P.frame.color = c; if (P.frame.style !== 'color') P.frame.style = 'color'; syncAll(); schedule(); commit('Frame colour'); }; syncers.push(() => x.classList.toggle('on', P.frame.style === 'color' && P.frame.color === c)); cr.appendChild(x); }); row('Colour', cr);
@@ -14318,11 +14324,15 @@ function boot2() {
   // the three sample photographs decode first (a few tens of ms); the procedural scenes are only a fallback and a test fixture
   let fromHash = false; const h = location.hash;
   layout(); renderPresets();
+  // open the Library straight away (its header shows at once, the photos fill in when the store has been read), so the empty editor never shows first
+  try { openLibrary(); if (LIB.el) LIB.el.classList.add('booting'); } catch (e) { console.warn(e); }
+  const unwait = () => { try { if (LIB.el) LIB.el.classList.remove('booting'); } catch (e) {} };
   const ready = libBoot().then(() => {
+    unwait();
     if (h && /^#p-/.test(h)) importPresetCode(h);
     $('#b-claude').hidden = false; syncClaudeUI();
     if (!S.cur) openLibrary();
-  }, e => { console.warn(e); $('#b-claude').hidden = false; if (!S.cur) openLibrary(); });
+  }, e => { unwait(); console.warn(e); $('#b-claude').hidden = false; if (!S.cur) openLibrary(); });
   LIB.ready = ready;
   if (!GL) toast('This browser has no WebGL2: running the reduced canvas pipeline', 4200);
   // capabilities arrive later, or never; the page is complete without them
