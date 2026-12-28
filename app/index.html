@@ -1864,6 +1864,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.l
 .hm-st.hm-cd::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#f0b45c;box-shadow:0 0 0 0 rgba(240,180,92,.6);animation:hmPing 1.2s ease-out infinite}
 @keyframes hmPing{to{box-shadow:0 0 0 9px rgba(240,180,92,0)}}
 .hm-st.hm-cd{animation:none}
+#splash{display:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3394,6 +3395,7 @@ const DEF = {
   redeye: [],    // red-eye and pet-eye fixes: {x, y, r, p}
   liq: [],       // liquify strokes: [x0, y0, x1, y1, radius, mode, strength]
   spots: [],     // heal spots: {x, y, r, dx, dy, g} in source coordinates
+  wm: { on: false, kind: 'text', text: '\u00a9 Your name', pos: 8, size: 6, op: 60, mar: 3, tile: false, ang: -30, gap: 3, col: '#ffffff', img: null },
   frame: { style: 'none', size: 5, color: '#f3efe6', aspect: 'fit', date: false, dateText: '', rad: 0, prad: 0, shadow: 0, line: 0, mat: 0, matc: '#ffffff' },
   text: [],      // text layers: {t, font, size, x, y, color, align}
   layers: []     // object layers: photos, shapes, text (see the Layers section)
@@ -3985,6 +3987,9 @@ function sanitizeRecipe(d, base) {
     if (typeof f.color === 'string' && /^#[0-9a-f]{6}$/i.test(f.color)) F.color = f.color.toLowerCase();
     if (FRAME_ASPECTS.some(x => x[0] === f.aspect)) F.aspect = f.aspect; F.rad = num(f.rad, 0, 30, 0); F.prad = num(f.prad, 0, 30, 0); F.shadow = num(f.shadow, 0, 100, 0); F.line = num(f.line, 0, 100, 0); F.mat = num(f.mat, 0, 20, 0); if (typeof f.matc === 'string' && /^#[0-9a-f]{6}$/i.test(f.matc)) F.matc = f.matc.toLowerCase();
     F.date = !!f.date; if (typeof f.dateText === 'string') F.dateText = f.dateText.replace(/[^0-9 '.\/-]/g, '').slice(0, 12); }
+  if (d.wm && typeof d.wm === 'object') { const w = d.wm, W = P.wm; W.on = !!w.on; W.kind = w.kind === 'image' ? 'image' : 'text'; if (typeof w.text === 'string') W.text = w.text.slice(0, 60);
+    W.pos = Math.round(num(w.pos, 0, 8, 8)); W.size = num(w.size, 1, 40, 6); W.op = num(w.op, 5, 100, 60); W.mar = num(w.mar, 0, 20, 3); W.tile = !!w.tile; W.ang = num(w.ang, -90, 90, -30); W.gap = num(w.gap, 0, 20, 3);
+    if (typeof w.col === 'string' && /^#[0-9a-f]{6}$/i.test(w.col)) W.col = w.col.toLowerCase(); W.img = typeof w.img === 'string' && /^data:image\/(png|jpeg|webp|svg\+xml);base64,/.test(w.img) && w.img.length < 400000 ? w.img : null; }
   if (Array.isArray(d.layers)) P.layers = lyClean(d.layers);
   if (Array.isArray(d.text)) P.text = d.text.slice(0, 4).filter(t => t && typeof t === 'object' && typeof t.t === 'string').map(t => ({ t: t.t.slice(0, 80), font: TEXT_FONTS.some(f => f[0] === t.font) ? t.font : 'sans', size: num(t.size, 2, 30, 7), x: num(t.x, 0, 1, 0.5), y: num(t.y, 0, 1, 0.85), color: typeof t.color === 'string' && /^#[0-9a-f]{6}$/i.test(t.color) ? t.color.toLowerCase() : '#ffffff', align: ['left', 'center', 'right'].includes(t.align) ? t.align : 'center', ls: num(t.ls, 0, 0.6, 0), up: !!t.up }));
   if (Array.isArray(d.masks)) { P.masks = []; for (const s of d.masks.slice(0, MAXM)) { const m = sanitizeMask(s); if (m) P.masks.push(m); } }
@@ -4702,10 +4707,33 @@ function imgFromRec(r) {
   img.lib = libMeta({ rating: clamp(r.rating | 0, 0, 5), flag: clamp(r.flag | 0, -1, 1), label: LABELS.some(l => l[0] === r.label) ? r.label : '', albums: Array.isArray(r.albums) ? r.albums.map(String) : [], added: r.added || Date.now(), blob: r.fsrc ? null : (r.blob || r.id), fsrc: r.fsrc && typeof r.fsrc.root === 'string' && typeof r.fsrc.path === 'string' ? { root: r.fsrc.root, path: r.fsrc.path } : null, missing: !!r.missing, pending: !!r.fsrc && !r.thumb0, vcOf: r.vcOf || null, thumb: r.thumb || null, thumb0: r.thumb0 || null, stale: !r.thumb });
   return img;
 }
+// photos placed on layers live in memory (LYIMG); they are stored next to the original so they come back after the app is closed
+const LYSAVED = new Set();
+const lySrcsOf = (P, o) => { (P && Array.isArray(P.layers) ? P.layers : []).forEach(l => { if (l && l.type === 'image' && typeof l.src === 'string' && !/^tex:/.test(l.src)) o.add(l.src); }); return o; };
+const lyIdsOf = x => { const o = new Set(); lySrcsOf(x.P, o); (x.snaps || []).forEach(sn => lySrcsOf(sn && sn.P, o)); return o; };
+async function lySaveImgs(img) {
+  try {
+    for (const id of lyIdsOf(img)) {
+      if (LYSAVED.has(id)) continue; const im = LYIMG.get(id); if (!im) continue;
+      const b = await new Promise(res => { try { im.cv.toBlob(res, 'image/png'); } catch (e) { res(null); } });
+      if (b && await dbPut('blobs', b, 'ly:' + id)) LYSAVED.add(id);
+    }
+  } catch (e) { console.warn('layer photos', e); }
+}
+async function lyLoadFor(r) {
+  try {
+    for (const id of lyIdsOf(r)) {
+      if (LYIMG.has(id)) { LYSAVED.add(id); continue; }
+      const b = await dbGet('blobs', 'ly:' + id); if (!(b instanceof Blob)) continue;
+      const bm = await createImageBitmap(b), cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0); if (bm.close) bm.close();
+      LYIMG.set(id, { cv }); lyImgVer++; LYSAVED.add(id);
+    }
+  } catch (e) { console.warn('layer photos', e); }
+}
 function libSave(img, now) {
   if (!img || !img.dbid) return;
   clearTimeout(LIB.saveT.get(img.dbid));
-  const go = () => { LIB.saveT.delete(img.dbid); if (img.lib.fsrc) sidecarQueue(img); return dbPut('photos', recOf(img)); };
+  const go = async () => { LIB.saveT.delete(img.dbid); if (img.lib.fsrc) sidecarQueue(img); await lySaveImgs(img); return dbPut('photos', recOf(img)); };
   if (now) return go(); LIB.saveT.set(img.dbid, setTimeout(go, 600));
 }
 const smallCanvas = (src, sw, sh, long) => { const s = long / Math.max(sw, sh), c = document.createElement('canvas'); c.width = Math.max(8, Math.round(sw * s)); c.height = Math.max(8, Math.round(sh * s)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); return c; };
@@ -4748,7 +4776,7 @@ async function libBoot() {
   LIB.db = await libOpenDB();
   if (!LIB.db) { LIB.note = 'This browser is not letting the page store photos: they are kept until you close the page.'; }
   const recs = (await dbAll()).filter(r => r && r.id && r.w && r.h).sort((a, b) => (b.added || 0) - (a.added || 0));
-  for (const r of recs) { try { S.lib.push(imgFromRec(r)); } catch (e) { console.warn('skipped a damaged record', e); } }
+  for (const r of recs) { try { await lyLoadFor(r); S.lib.push(imgFromRec(r)); } catch (e) { console.warn('skipped a damaged record', e); } }
   try { await loadSavedLooks(); } catch (e) { console.warn('saved looks', e); }
   try { await loadFolders(); } catch (e) { console.warn('folders', e); }
   syncLibNote(); syncLibButton();
@@ -12625,7 +12653,8 @@ function buildLyAlignSection() {
 }
 
 // ---- Ultra: frame details, watermark, caption from photo data, collage -------------------------------------------------------------
-S.wm = Object.assign({ on: false, kind: 'text', text: '\u00a9 Your name', pos: 8, size: 6, op: 60, mar: 3, tile: false, ang: -30, gap: 3, col: '#ffffff', img: null }, store.get('wm', {}));
+// the watermark belongs to the photo it was set on; the last text or logo used is only remembered so it can be switched on again
+Object.defineProperty(S, 'wm', { get: () => P.wm, set: v => { P.wm = v; }, configurable: true });
 let wmImgEl = null, wmImgSrc = null;
 const wmOn = () => !!(S.wm && S.wm.on && (S.wm.kind === 'text' ? (S.wm.text || '').trim() : S.wm.img));
 function wmEnsure() {
@@ -12661,10 +12690,10 @@ function buildFramePlusSection() {
 }
 function buildWmarkSection() {
   const b = section('wmark', 'Watermark and signature', { home: 'r:ultra-only', short: 'Watermark', shut: true });
-  b.appendChild(el('p', 'note', 'A text mark or your own logo or signature, placed on every photo you export. It is saved on this device, not in the edit, so it follows you from photo to photo.'));
-  const save = () => { store.set('wm', S.wm); schedule(); };
+  b.appendChild(el('p', 'note', 'A text mark or your own logo or signature, placed on this photo only. It is saved with this photo\u2019s edit. A new photo starts without one, and your last text or logo is remembered so you can switch it on again.'));
+  const save = () => { store.set('wm', Object.assign({}, S.wm, { on: false })); schedule(); commit('Watermark', 'wm'); };
   const row = (l, w) => { const f = el('div', 'frow sm'); f.append(el('span', null, l), w); b.appendChild(f); };
-  row('Watermark', seg([[false, 'Off'], [true, 'On']], () => S.wm.on, v => { S.wm.on = v; save(); }));
+  row('Watermark', seg([[false, 'Off'], [true, 'On']], () => S.wm.on, v => { if (v && !wmOn()) { const t = store.get('wm', {}); if (t && (t.img || (t.text && t.text !== S.wm.text))) Object.assign(S.wm, t, { on: true }); } S.wm.on = v; save(); syncAll(); }));
   row('Type', seg([['text', 'Text'], ['image', 'Image']], () => S.wm.kind, v => { S.wm.kind = v; if (v === 'image') wmEnsure(); save(); }));
   const ti = el('input'); ti.type = 'text'; ti.id = 'wm-text'; ti.maxLength = 60; ti.className = 'tin'; ti.style.cssText = 'width:100%;margin:2px 0 8px'; ti.oninput = () => { S.wm.text = ti.value; save(); }; syncers.push(() => { if (document.activeElement !== ti) ti.value = S.wm.text; }); b.appendChild(ti);
   const up = el('button', 'chip', 'Choose a logo or signature'); up.type = 'button'; up.id = 'wm-img';
@@ -14021,6 +14050,7 @@ const LIBX = {
       items.push({ s: 'photos', k, v: ser(v) });
       const bk = v.blob || v.id; let b = null; try { b = await libTx('blobs', 'readonly', o => o.get(bk)); } catch (e) {}
       if (b instanceof Blob) items.push({ s: 'blobs', k: bk, v: ser(b) });
+      for (const id of lyIdsOf(v)) { let lb = null; try { lb = await libTx('blobs', 'readonly', o => o.get('ly:' + id)); } catch (e) {} if (lb instanceof Blob) items.push({ s: 'blobs', k: 'ly:' + id, v: ser(lb) }); }
     }
     for (const [k, v] of await this.all('looks')) if (v) items.push({ s: 'looks', k, v: ser(v) });
     const prefs = {}; try { const pre = STORE_SLUG + '.'; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pre) && !/\.(lastPhoto|force|saveDir)$/.test(k)) prefs[k.slice(pre.length)] = localStorage.getItem(k); } } catch (e) {}
@@ -14078,13 +14108,13 @@ async function libImport(file) {
         if (have.has(r.id)) { skipped++; continue; }
         await dbPut('photos', r); have.add(r.id); fresh.add(r.blob || r.id); newRecs.push(r); added++;
       } else if (it.s === 'blobs') {
-        if (!fresh.has(it.k)) continue;
+        if (!fresh.has(it.k) && !(typeof it.k === 'string' && /^ly:img/.test(it.k))) continue;
         const b = de(it.v); if (b instanceof Blob) await dbPut('blobs', b, it.k);
       } else if (it.s === 'looks') {
         if (haveLooks.has(String(it.k))) continue; const r = de(it.v); if (r) { await dbPut('looks', r); haveLooks.add(String(it.k)); }
       }
     }
-    for (const r of newRecs) { try { S.lib.push(imgFromRec(r)); } catch (e) { console.warn('skipped a damaged record', e); } }
+    for (const r of newRecs) { try { await lyLoadFor(r); S.lib.push(imgFromRec(r)); } catch (e) { console.warn('skipped a damaged record', e); } }
     S.lib.sort((a, b) => (b.lib.added || 0) - (a.lib.added || 0));
     try { const p = hdr.prefs || {}; for (const k of Object.keys(p)) { if (/^[\w-]+$/.test(k) && localStorage.getItem(STORE_SLUG + '.' + k) == null && typeof p[k] === 'string') localStorage.setItem(STORE_SLUG + '.' + k, p[k]); } } catch (e) {}
     try { await loadSavedLooks(); } catch (e) {}
@@ -14248,7 +14278,9 @@ function openMenu() {
 function setTheme(t) { appEl.dataset.theme = t === 'light' ? 'light' : 'dark'; store.set('theme', appEl.dataset.theme); const b = $('#b-theme'); if (b) b.classList.toggle('on', t === 'light'); document.querySelectorAll('#simple .dialw').forEach(d => d.draw && d.draw()); schedule(); }
 function boot() {
   const sp = document.getElementById('splash');
-  if (!sp || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (sp) sp.remove(); boot2(); return; }
+  // no opening animation: the app goes straight to the Library
+  if (sp) sp.remove(); boot2(); return;
+  /* eslint-disable no-unreachable */
   // full intro once a day, a short one after that; click or any key skips it
   const day = new Date().toDateString(), quick = store.get('introDay', '') === day; store.set('introDay', day);
   if (quick) sp.classList.add('quick');
